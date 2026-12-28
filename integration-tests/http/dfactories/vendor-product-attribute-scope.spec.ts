@@ -391,6 +391,73 @@ medusaIntegrationTestRunner({
         expect(res.status).toBe(400)
       })
 
+      const variantOf = async (productId: string) => {
+        const { data } = await query().graph({
+          entity: "variant",
+          fields: ["id"],
+          filters: { product_id: productId },
+        })
+        return (data as { id: string }[])[0].id
+      }
+
+      it("refuses an operator's new product that takes another product's text value", async () => {
+        const material = await globalAttribute("Material", AttributeType.TEXT)
+        const pv = await publishVictim(material)
+
+        const res = await api
+          .post(
+            `/admin/products`,
+            {
+              title: "Operator copy",
+              status: "draft",
+              variants: [{ title: "Default" }],
+              attributes: [{ id: material, value_ids: [pv.row.id] }],
+            },
+            adminHeaders,
+          )
+          .catch((e) => e.response)
+
+        expect((await linkedValues(pv.id)).map((v) => v.name)).toContain("Oak")
+        expect(await productsLinking(pv.row.id)).toEqual([pv.id])
+        expect(res.status).toBe(400)
+      })
+
+      it("refuses a store's variant batch that takes another product's text value", async () => {
+        const material = await globalAttribute("Material", AttributeType.TEXT)
+        const pv = await publishVictim(material)
+        const pa = await draft("Attacker draft")
+
+        const res = await api
+          .post(
+            `/vendor/products/${pa}/variants/${await variantOf(pa)}/attributes/batch`,
+            { add: [{ id: material, value_ids: [pv.row.id] }] },
+            attacker,
+          )
+          .catch((e) => e.response)
+
+        expect((await linkedValues(pv.id)).map((v) => v.name)).toContain("Oak")
+        expect(await productsLinking(pv.row.id)).toEqual([pv.id])
+        expect(res.status).toBe(400)
+      })
+
+      it("refuses the operator's variant batch that takes another product's text value", async () => {
+        const material = await globalAttribute("Material", AttributeType.TEXT)
+        const pv = await publishVictim(material)
+        const pa = await draft("Attacker draft")
+
+        const res = await api
+          .post(
+            `/admin/products/${pa}/variants/${await variantOf(pa)}/attributes/batch`,
+            { add: [{ id: material, value_ids: [pv.row.id] }] },
+            adminHeaders,
+          )
+          .catch((e) => e.response)
+
+        expect((await linkedValues(pv.id)).map((v) => v.name)).toContain("Oak")
+        expect(await productsLinking(pv.row.id)).toEqual([pv.id])
+        expect(res.status).toBe(400)
+      })
+
       it("takes a select's own values only", async () => {
         const color = await globalAttribute(
           "Color",

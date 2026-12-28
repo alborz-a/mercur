@@ -1,3 +1,4 @@
+import { TomanCurrencyInput } from "@mercurjs/dashboard-shared"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   InformationCircleSolid,
@@ -10,7 +11,6 @@ import {
   Badge,
   Button,
   clx,
-  CurrencyInput,
   Divider,
   Heading,
   IconButton,
@@ -329,7 +329,7 @@ const ConditionalPriceItem = ({
                   </div>
                   <div className="flex flex-col gap-y-1">
                     <Form.Control>
-                      <CurrencyInput
+                      <TomanCurrencyInput
                         {...latinDigitInput}
                         className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
                         placeholder={formatValue({
@@ -449,7 +449,7 @@ const OperatorInput = <
         {!isNull && (
           <div className="flex flex-col gap-y-1">
             <Form.Control>
-              <CurrencyInput
+              <TomanCurrencyInput
                 {...latinDigitInput}
                 className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
                 placeholder={formatValue({
@@ -523,7 +523,7 @@ const ReadOnlyConditions = ({
                 )}
               </Label>
             </div>
-            <CurrencyInput
+            <TomanCurrencyInput
               {...latinDigitInput}
               className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
               symbol={currency.symbol_native}
@@ -544,7 +544,7 @@ const ReadOnlyConditions = ({
                   )}
                 </Label>
               </div>
-              <CurrencyInput
+              <TomanCurrencyInput
                 {...latinDigitInput}
                 className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
                 symbol={currency.symbol_native}
@@ -566,7 +566,7 @@ const ReadOnlyConditions = ({
                   )}
                 </Label>
               </div>
-              <CurrencyInput
+              <TomanCurrencyInput
                 {...latinDigitInput}
                 className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
                 symbol={currency.symbol_native}

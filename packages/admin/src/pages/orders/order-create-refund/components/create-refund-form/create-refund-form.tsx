@@ -1,11 +1,10 @@
-import { useIdempotencyKey, usePermissionGate } from "@mercurjs/dashboard-shared";
+import { TomanCurrencyInput, useIdempotencyKey, usePermissionGate } from "@mercurjs/dashboard-shared";
 import { useEffect, useMemo, useState } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HttpTypes } from "@medusajs/types";
 import {
   Button,
-  CurrencyInput,
   Heading,
   Label,
   Select,
@@ -236,7 +235,7 @@ export const CreateRefundForm = ({ order }: CreateRefundFormProps) => {
                     </Form.Label>
 
                     <Form.Control data-testid="order-create-refund-amount-control">
-                      <CurrencyInput
+                      <TomanCurrencyInput
                         {...latinDigitInput}
                         {...field}
                         min={0}

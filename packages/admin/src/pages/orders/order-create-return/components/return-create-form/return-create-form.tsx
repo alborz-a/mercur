@@ -1,4 +1,4 @@
-import { usePermissionGate } from "@mercurjs/dashboard-shared"
+import { TomanCurrencyInput, usePermissionGate } from "@mercurjs/dashboard-shared"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { PencilSquare } from "@medusajs/icons"
 import {
@@ -10,7 +10,6 @@ import {
 import {
   Alert,
   Button,
-  CurrencyInput,
   Heading,
   IconButton,
   Switch,
@@ -712,7 +711,7 @@ export const ReturnCreateForm = ({
                     </IconButton>
                   )}
                   {isShippingPriceEdit ? (
-                    <CurrencyInput
+                    <TomanCurrencyInput
                       {...latinDigitInput}
                       id="js-shipping-input"
                       onBlur={() => {

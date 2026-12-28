@@ -5,7 +5,6 @@ import {
   Alert,
   Badge,
   clx,
-  CurrencyInput,
   Divider,
   Heading,
   InlineTip,
@@ -16,7 +15,7 @@ import {
 import { useWatch } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 
-import { usePermissionGate } from "@mercurjs/dashboard-shared";
+import { TomanCurrencyInput, usePermissionGate } from "@mercurjs/dashboard-shared";
 
 import { ConditionalTooltip } from "../../../../../components/common/conditional-tooltip";
 import { Form } from "../../../../../components/common/form";
@@ -599,7 +598,7 @@ const Root = ({ currentTemplate }: PromotionDetailsTabProps) => {
 
                     <Form.Control data-testid="promotion-create-form-value-control">
                       {isFixedValueType ? (
-                        <CurrencyInput
+                        <TomanCurrencyInput
                           {...latinDigitInput}
                           {...field}
                           min={0}

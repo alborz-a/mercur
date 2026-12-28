@@ -16,7 +16,7 @@ type ValueChangeValues = {
 
 export type TomanCurrencyInputProps = Omit<
   CurrencyInputProps,
-  "onValueChange" | "onChange" | "onBlur"
+  "onValueChange" | "onChange"
 > & {
   onValueChange?: (
     value: string,
@@ -29,8 +29,9 @@ export type TomanCurrencyInputProps = Omit<
  * CurrencyInput for money fields. IRR is shown and typed in toman; every
  * output (onValueChange) is rial text, so form state and payloads stay in rial.
  * Non-IRR codes pass straight through to CurrencyInput.
- * onChange and onBlur are not forwarded for IRR (their events carry toman text);
- * use onValueChange.
+ * onChange is not forwarded for IRR (its event carries toman text); use
+ * onValueChange. onBlur is forwarded for all codes; its event carries toman text
+ * for IRR, so read the rial value from state, not e.target.value.
  */
 export const TomanCurrencyInput = forwardRef<
   HTMLInputElement,
@@ -44,11 +45,11 @@ export const TomanCurrencyInput = forwardRef<
       defaultValue,
       onValueChange,
       onChange: _onChange,
-      onBlur: _onBlur,
       min,
       max,
       decimalScale,
       decimalsLimit,
+      onBlur,
       ...rest
     },
     ref
@@ -84,6 +85,7 @@ export const TomanCurrencyInput = forwardRef<
           max={max}
           decimalScale={decimalScale}
           decimalsLimit={decimalsLimit}
+          onBlur={onBlur}
           onValueChange={onValueChange as CurrencyInputProps["onValueChange"]}
         />
       )
@@ -120,6 +122,7 @@ export const TomanCurrencyInput = forwardRef<
         max={tomanBound(max)}
         decimalScale={1}
         decimalsLimit={1}
+        onBlur={onBlur}
         onValueChange={handleValueChange as CurrencyInputProps["onValueChange"]}
       />
     )

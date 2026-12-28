@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useIdempotencyKey } from '@mercurjs/dashboard-shared';
+import { TomanCurrencyInput, useIdempotencyKey } from '@mercurjs/dashboard-shared';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AdminOrder, AdminPayment } from '@medusajs/types';
 import {
   Button,
   clx,
-  CurrencyInput,
   Divider,
   Label,
   RadioGroup,
@@ -262,7 +261,7 @@ export const OrderBalanceSettlementForm = ({ order }: { order: AdminOrder }) => 
                         <Form.Label>{t('fields.amount')}</Form.Label>
 
                         <Form.Control>
-                          <CurrencyInput
+                          <TomanCurrencyInput
                             {...latinDigitInput}
                             {...field}
                             min={0}
@@ -322,7 +321,7 @@ export const OrderBalanceSettlementForm = ({ order }: { order: AdminOrder }) => 
                         <Form.Label>{t('fields.amount')}</Form.Label>
 
                         <Form.Control>
-                          <CurrencyInput
+                          <TomanCurrencyInput
                             {...latinDigitInput}
                             {...field}
                             min={0}

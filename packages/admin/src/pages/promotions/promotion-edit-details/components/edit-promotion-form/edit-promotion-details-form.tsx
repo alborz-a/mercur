@@ -4,7 +4,6 @@ import type {
 } from "@medusajs/types"
 import {
   Button,
-  CurrencyInput,
   Divider,
   InlineTip,
   Input,
@@ -20,6 +19,7 @@ import * as zod from "zod"
 import {
   FormExtensionZone,
   useExtendableForm,
+  TomanCurrencyInput,
 } from "@mercurjs/dashboard-shared"
 
 import { Form } from "../../../../../components/common/form"
@@ -524,7 +524,7 @@ return (
                         </Form.Label>
                         <Form.Control data-testid="promotion-edit-details-form-value-control">
                           {isFixedValueType ? (
-                            <CurrencyInput
+                            <TomanCurrencyInput
                               {...latinDigitInput}
                               min={0}
                               onValueChange={(val) => onChange(val)}

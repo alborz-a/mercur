@@ -1,9 +1,9 @@
+import { TomanCurrencyInput } from "@mercurjs/dashboard-shared"
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PencilSquare } from "@medusajs/icons";
 import { AdminExchange, AdminOrder, AdminOrderPreview } from "@medusajs/types";
 import {
   Button,
-  CurrencyInput,
   Heading,
   IconButton,
   Switch,
@@ -393,7 +393,7 @@ export const ExchangeCreateForm = ({
                   )}
 
                   {isInboundShippingPriceEdit ? (
-                    <CurrencyInput
+                    <TomanCurrencyInput
                       {...latinDigitInput}
                       id="js-inbound-shipping-input"
                       onBlur={() => {
@@ -470,7 +470,7 @@ export const ExchangeCreateForm = ({
                   )}
 
                   {isOutboundShippingPriceEdit ? (
-                    <CurrencyInput
+                    <TomanCurrencyInput
                       {...latinDigitInput}
                       id="js-outbound-shipping-input"
                       onBlur={() => {

@@ -1,5 +1,4 @@
 import {
-  CurrencyInput,
   Divider,
   Heading,
   Input,
@@ -8,6 +7,7 @@ import {
   Text,
   Textarea,
 } from "@medusajs/ui"
+import { TomanCurrencyInput } from "@mercurjs/dashboard-shared"
 import { useEffect } from "react"
 import { Path, PathValue, UseFormReturn, useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
@@ -321,7 +321,7 @@ export const CreateCampaignFormFields = <T extends CampaignFormFields | WithNest
           name={`${fieldScope}budget.limit` as Path<T>}
           render={({ field: { onChange, value, ...field } }) => {
             return (
-              <Form.Item>
+              <Form.Item onBlur={field.onBlur}>
                 <Form.Label
                   optional
                   tooltip={
@@ -335,7 +335,7 @@ export const CreateCampaignFormFields = <T extends CampaignFormFields | WithNest
 
                 <Form.Control>
                   {isTypeSpend ? (
-                    <CurrencyInput
+                    <TomanCurrencyInput
                       {...latinDigitInput}
                       min={0}
                       onValueChange={(value) =>

@@ -10,7 +10,6 @@ import {
 import {
   Button,
   clx,
-  CurrencyInput,
   Heading,
   Hint,
   IconButton,
@@ -19,6 +18,7 @@ import {
   toast,
   usePrompt,
 } from "@medusajs/ui"
+import { TomanCurrencyInput } from "@mercurjs/dashboard-shared"
 import { useEffect, useMemo, useState } from "react"
 import { useFieldArray, useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
@@ -785,9 +785,7 @@ export const ReturnCreateForm = ({
                     </IconButton>
                   )}
                   {isShippingPriceEdit ? (
-                    <CurrencyInput
-                      {...latinDigitInput}
-                      id="js-shipping-input"
+                    <span
                       onBlur={() => {
                         let actionId: string | undefined
 
@@ -813,6 +811,10 @@ export const ReturnCreateForm = ({
                         }
                         setIsShippingPriceEdit(false)
                       }}
+                    >
+                    <TomanCurrencyInput
+                      {...latinDigitInput}
+                      id="js-shipping-input"
                       symbol={
                         currencies[order.currency_code.toUpperCase()]
                           ?.symbol_native ?? ""
@@ -827,6 +829,7 @@ export const ReturnCreateForm = ({
                       value={customShippingAmount.value}
                       disabled={showPlaceholder}
                     />
+                    </span>
                   ) : (
                     getStylizedAmount(shippingTotal, order.currency_code)
                   )}

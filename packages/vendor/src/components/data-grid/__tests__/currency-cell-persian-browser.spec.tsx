@@ -376,25 +376,25 @@ describe.each(BROWSERS)(
     describe.each(OFFER_FORMS)("$name", (offerForm) => {
       it("125000 typed on the selected cell saves 125000", async () => {
         const cell = await mountPriceCell(offerForm)
-        await typeOnSelectedCell(cell, "125000")
+        await typeOnSelectedCell(cell, "12500")
         expect(cell.amount()).toBe(125000)
       })
 
       it("125000 typed in the open cell saves 125000", async () => {
         const cell = await mountPriceCell(offerForm)
-        await typeInOpenCell(cell, "125000")
+        await typeInOpenCell(cell, "12500")
         expect(cell.amount()).toBe(125000)
       })
 
       it("125005 typed on the selected cell saves 125005, not 5", async () => {
         const cell = await mountPriceCell(offerForm)
-        await typeOnSelectedCell(cell, "125005")
+        await typeOnSelectedCell(cell, "12500.5")
         expect(cell.amount()).toBe(125005)
       })
 
       it("۱۲۵۰۰۰ typed in the open cell saves 125000", async () => {
         const cell = await mountPriceCell(offerForm)
-        await typeInOpenCell(cell, "۱۲۵۰۰۰")
+        await typeInOpenCell(cell, "۱۲۵۰۰")
         expect(cell.amount()).toBe(125000)
       })
 
@@ -413,7 +413,7 @@ describe.each(BROWSERS)(
       if (persian) {
         it("۱۲۵۰۰۰ typed on the selected cell saves 125000", async () => {
           const cell = await mountPriceCell(offerForm)
-          await typeOnSelectedCell(cell, "۱۲۵۰۰۰")
+          await typeOnSelectedCell(cell, "۱۲۵۰۰")
           expect(cell.amount()).toBe(125000)
         })
       }

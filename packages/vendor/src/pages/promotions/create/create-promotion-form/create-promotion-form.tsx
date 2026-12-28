@@ -14,7 +14,6 @@ import {
   Badge,
   Button,
   clx,
-  CurrencyInput,
   Divider,
   Heading,
   Input,
@@ -24,6 +23,7 @@ import {
   Text,
   toast
 } from '@medusajs/ui';
+import { TomanCurrencyInput } from '@mercurjs/dashboard-shared';
 import { useForm, useWatch } from 'react-hook-form';
 import { Trans, useTranslation } from 'react-i18next';
 import { z } from 'zod';
@@ -778,7 +778,7 @@ export const CreatePromotionForm = () => {
                           const currencyCode = form.getValues().application_method.currency_code;
 
                           return (
-                            <Form.Item className="basis-1/2">
+                            <Form.Item className="basis-1/2" onBlur={field.onBlur}>
                               <Form.Label
                                 tooltip={
                                   currencyCode || !isFixedValueType
@@ -791,7 +791,7 @@ export const CreatePromotionForm = () => {
 
                               <Form.Control>
                                 {isFixedValueType ? (
-                                  <CurrencyInput
+                                  <TomanCurrencyInput
                                     {...latinDigitInput}
                                     {...field}
                                     min={0}

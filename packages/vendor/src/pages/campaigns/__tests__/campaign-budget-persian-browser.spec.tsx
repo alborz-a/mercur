@@ -138,14 +138,14 @@ describe.each(BROWSERS)("a campaign budget typed in a $locale browser", (browser
   describe("edit budget", () => {
     it("125000 saves a spend limit of 125000", async () => {
       const host = await render(<EditCampaignBudgetForm campaign={campaign} />)
-      await typeInto(input(host, "limit"), "125000")
+      await typeInto(input(host, "limit"), "12500")
       await submit(host)
       expect(sent.payloads).toEqual([{ budget: { limit: 125000 } }])
     })
 
     it("125005 saves 125005, not 5", async () => {
       const host = await render(<EditCampaignBudgetForm campaign={campaign} />)
-      await typeInto(input(host, "limit"), "125005")
+      await typeInto(input(host, "limit"), "12500.5")
       await submit(host)
       expect(sent.payloads).toEqual([{ budget: { limit: 125005 } }])
     })
@@ -160,7 +160,7 @@ describe.each(BROWSERS)("a campaign budget typed in a $locale browser", (browser
     if (browser.persian) {
       it("۱۲۵۰۰۰ saves 125000", async () => {
         const host = await render(<EditCampaignBudgetForm campaign={campaign} />)
-        await typeInto(input(host, "limit"), "۱۲۵۰۰۰")
+        await typeInto(input(host, "limit"), "۱۲۵۰۰")
         await submit(host)
         expect(sent.payloads).toEqual([{ budget: { limit: 125000 } }])
       })
@@ -170,13 +170,13 @@ describe.each(BROWSERS)("a campaign budget typed in a $locale browser", (browser
   describe("create campaign", () => {
     it("125000 sets a spend limit of 125000", async () => {
       const host = await render(<CreateCampaign />)
-      await typeInto(input(host, "budget.limit"), "125000")
+      await typeInto(input(host, "budget.limit"), "12500")
       expect(createForm?.getValues("budget.limit")).toBe(125000)
     })
 
     it("125005 sets 125005, not 5", async () => {
       const host = await render(<CreateCampaign />)
-      await typeInto(input(host, "budget.limit"), "125005")
+      await typeInto(input(host, "budget.limit"), "12500.5")
       expect(createForm?.getValues("budget.limit")).toBe(125005)
     })
   })

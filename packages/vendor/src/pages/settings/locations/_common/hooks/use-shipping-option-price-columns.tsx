@@ -145,6 +145,7 @@ export const createDataGridPriceColumns = <
           return getFieldName(context, region.id)
         },
         type: "number",
+        currency: region.currency_code,
         header: () => (
           <div className="flex w-full items-center justify-between gap-3">
             <span className="truncate" title={translatedRegionName}>

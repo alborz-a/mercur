@@ -3,13 +3,13 @@ import { useEffect } from 'react';
 import { AdminPromotion } from '@medusajs/types';
 import {
   Button,
-  CurrencyInput,
   Divider,
   Input,
   RadioGroup,
   Text,
   toast,
 } from '@medusajs/ui';
+import { TomanCurrencyInput } from '@mercurjs/dashboard-shared';
 import i18n from 'i18next';
 import { useWatch } from 'react-hook-form';
 import { Trans, useTranslation } from 'react-i18next';
@@ -332,7 +332,7 @@ export const EditPromotionDetailsForm = ({ promotion }: EditPromotionFormProps) 
                     name="value"
                     render={({ field: { onChange, value, ...field } }) => {
                       return (
-                        <Form.Item>
+                        <Form.Item onBlur={field.onBlur}>
                           <Form.Label>
                             {isFixedValueType
                               ? t('promotions.form.value.title')
@@ -340,7 +340,7 @@ export const EditPromotionDetailsForm = ({ promotion }: EditPromotionFormProps) 
                           </Form.Label>
                           <Form.Control>
                             {isFixedValueType ? (
-                              <CurrencyInput
+                              <TomanCurrencyInput
                                 {...latinDigitInput}
                                 {...field}
                                 min={0}

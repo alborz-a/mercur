@@ -10,7 +10,6 @@ import {
   Badge,
   Button,
   clx,
-  CurrencyInput,
   Divider,
   Heading,
   IconButton,
@@ -18,6 +17,7 @@ import {
   Text,
   Tooltip,
 } from "@medusajs/ui"
+import { TomanCurrencyInput } from "@mercurjs/dashboard-shared"
 import { Accordion as RadixAccordion } from "radix-ui"
 import React, { Fragment, ReactNode, useRef, useState } from "react"
 import {
@@ -318,7 +318,7 @@ const ConditionalPriceItem = ({
           name={`prices.${index}.amount`}
           render={({ field: { value, onChange, ...props } }) => {
             return (
-              <Form.Item>
+              <Form.Item onBlur={props.onBlur}>
                 <div className="grid grid-cols-2 items-start gap-x-2 p-3">
                   <div className="flex h-8 items-center">
                     <Form.Label>
@@ -329,7 +329,7 @@ const ConditionalPriceItem = ({
                   </div>
                   <div className="flex flex-col gap-y-1">
                     <Form.Control>
-                      <CurrencyInput
+                      <TomanCurrencyInput
                         {...latinDigitInput}
                         className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
                         placeholder={formatValue({
@@ -438,7 +438,7 @@ const OperatorInput = <
   const isNull = value === null
 
   return (
-    <Form.Item>
+    <Form.Item onBlur={props.onBlur}>
       <div className="grid grid-cols-2 items-start gap-x-2 p-3">
         <div className="flex h-8 items-center gap-x-1">
           <IconButton size="2xsmall" variant="transparent" onClick={action}>
@@ -449,7 +449,7 @@ const OperatorInput = <
         {!isNull && (
           <div className="flex flex-col gap-y-1">
             <Form.Control>
-              <CurrencyInput
+              <TomanCurrencyInput
                 {...latinDigitInput}
                 className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
                 placeholder={formatValue({
@@ -523,7 +523,7 @@ const ReadOnlyConditions = ({
                 )}
               </Label>
             </div>
-            <CurrencyInput
+            <TomanCurrencyInput
               {...latinDigitInput}
               className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
               symbol={currency.symbol_native}
@@ -544,7 +544,7 @@ const ReadOnlyConditions = ({
                   )}
                 </Label>
               </div>
-              <CurrencyInput
+              <TomanCurrencyInput
                 {...latinDigitInput}
                 className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
                 symbol={currency.symbol_native}
@@ -566,7 +566,7 @@ const ReadOnlyConditions = ({
                   )}
                 </Label>
               </div>
-              <CurrencyInput
+              <TomanCurrencyInput
                 {...latinDigitInput}
                 className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
                 symbol={currency.symbol_native}

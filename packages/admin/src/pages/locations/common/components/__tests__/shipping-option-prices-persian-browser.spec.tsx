@@ -142,15 +142,15 @@ describe.each(BROWSERS)("a shipping price typed in a $locale browser", (browser)
   beforeEach(() => simulateBrowser(browser))
 
   describe("the shipping option price grid", () => {
-    it("125000 typed on the selected cell saves 125000", async () => {
+    it("12500 typed on the selected cell saves 125000", async () => {
       const cell = await mountShippingPrice()
-      await typeOnSelectedCell(cell, "125000")
+      await typeOnSelectedCell(cell, "12500")
       expect(Number(cell.value())).toBe(125000)
     })
 
-    it("125005 typed in the open cell saves 125005, not 5", async () => {
+    it("12500.5 typed in the open cell saves 125005, not 5", async () => {
       const cell = await mountShippingPrice()
-      await typeInto(cell.input, "125005")
+      await typeInto(cell.input, "12500.5")
       expect(Number(cell.value())).toBe(125005)
     })
 
@@ -162,19 +162,19 @@ describe.each(BROWSERS)("a shipping price typed in a $locale browser", (browser)
     })
 
     if (browser.persian) {
-      it("۱۲۵۰۰۰ typed on the selected cell saves 125000", async () => {
+      it("۱۲۵۰۰ typed on the selected cell saves 125000", async () => {
         const cell = await mountShippingPrice()
-        await typeOnSelectedCell(cell, "۱۲۵۰۰۰")
+        await typeOnSelectedCell(cell, "۱۲۵۰۰")
         expect(Number(cell.value())).toBe(125000)
       })
     }
   })
 
   describe("the conditional prices drawer", () => {
-    it("a price of 125000 from an order total of 1000000 saves both", async () => {
+    it("a price of 12500 from an order total of 100000 saves both", async () => {
       const host = await render(<ConditionalPrices />)
-      await typeInto(named(host, "prices.0.amount"), "125000")
-      await typeInto(named(host, "prices.0.gte"), "1000000")
+      await typeInto(named(host, "prices.0.amount"), "12500")
+      await typeInto(named(host, "prices.0.gte"), "100000")
       await save(host)
       const rules = shippingForm?.getValues(
         "conditional_region_prices.reg_1",

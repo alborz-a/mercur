@@ -49,6 +49,13 @@ const currencyInputNames = (source: string) => {
       names.add("CurrencyInput")
     }
   }
+  for (const [, named] of source.matchAll(
+    /import\s*\{([^}]*)\}\s*from\s*["']@mercurjs\/dashboard-shared["']/g,
+  )) {
+    if (/\bTomanCurrencyInput\b/.test(named)) {
+      names.add("TomanCurrencyInput")
+    }
+  }
   return names
 }
 

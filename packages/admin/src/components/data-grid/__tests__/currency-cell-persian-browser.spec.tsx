@@ -271,21 +271,21 @@ describe.each(BROWSERS)(
       expect(new Intl.NumberFormat().format(125000)).toBe(browser.sample)
     })
 
-    it("125000 typed on the selected cell saves 125000", async () => {
+    it("12500 typed on the selected cell saves 125000", async () => {
       const cell = await mountPriceCell()
-      await typeOnSelectedCell(cell, "125000")
+      await typeOnSelectedCell(cell, "12500")
       expect(cell.amount()).toBe(125000)
     })
 
-    it("125000 typed in the open cell saves 125000", async () => {
+    it("12500 typed in the open cell saves 125000", async () => {
       const cell = await mountPriceCell()
-      await typeInOpenCell(cell, "125000")
+      await typeInOpenCell(cell, "12500")
       expect(cell.amount()).toBe(125000)
     })
 
-    it("125005 typed on the selected cell saves 125005, not 5", async () => {
+    it("12500.5 typed on the selected cell saves 125005, not 5", async () => {
       const cell = await mountPriceCell()
-      await typeOnSelectedCell(cell, "125005")
+      await typeOnSelectedCell(cell, "12500.5")
       expect(cell.amount()).toBe(125005)
     })
 
@@ -301,15 +301,15 @@ describe.each(BROWSERS)(
     // keeps only ASCII digits). In a Persian browser a Persian keyboard is the
     // normal input.
     if (persian) {
-      it("۱۲۵۰۰۰ typed on the selected cell saves 125000", async () => {
+      it("۱۲۵۰۰ typed on the selected cell saves 125000", async () => {
         const cell = await mountPriceCell()
-        await typeOnSelectedCell(cell, "۱۲۵۰۰۰")
+        await typeOnSelectedCell(cell, "۱۲۵۰۰")
         expect(cell.amount()).toBe(125000)
       })
 
-      it("۱۲۵۰۰۰ typed in the open cell saves 125000", async () => {
+      it("۱۲۵۰۰ typed in the open cell saves 125000", async () => {
         const cell = await mountPriceCell()
-        await typeInOpenCell(cell, "۱۲۵۰۰۰")
+        await typeInOpenCell(cell, "۱۲۵۰۰")
         expect(cell.amount()).toBe(125000)
       })
     }

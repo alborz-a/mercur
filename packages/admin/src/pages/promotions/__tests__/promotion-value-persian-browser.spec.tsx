@@ -101,22 +101,22 @@ afterEach(async () => {
 describe.each(BROWSERS)("a fixed promotion value typed in a $locale browser", (browser) => {
   beforeEach(() => simulateBrowser(browser))
 
-  it("125000 sets 125000", async () => {
+  it("12500 sets 125000", async () => {
     const host = await render(<Details />)
-    await typeInto(valueInput(host), "125000")
+    await typeInto(valueInput(host), "12500")
     expect(value()).toBe(125000)
   })
 
-  it("125005 sets 125005, not 5", async () => {
+  it("12500.5 sets 125005, not 5", async () => {
     const host = await render(<Details />)
-    await typeInto(valueInput(host), "125005")
+    await typeInto(valueInput(host), "12500.5")
     expect(value()).toBe(125005)
   })
 
   if (browser.persian) {
-    it("۱۲۵۰۰۰ sets 125000", async () => {
+    it("۱۲۵۰۰ sets 125000", async () => {
       const host = await render(<Details />)
-      await typeInto(valueInput(host), "۱۲۵۰۰۰")
+      await typeInto(valueInput(host), "۱۲۵۰۰")
       expect(value()).toBe(125000)
     })
   }

@@ -60,22 +60,22 @@ afterEach(async () => {
 describe.each(BROWSERS)("a fixed commission typed in a $locale browser", (browser) => {
   beforeEach(() => simulateBrowser(browser))
 
-  it("125000 sets 125000", async () => {
+  it("12500 sets 125000", async () => {
     const host = await render(<FixedCommission />)
-    await typeInto(amountInput(host), "125000")
+    await typeInto(amountInput(host), "12500")
     expect(commission?.getValues("fixed_values.irr")).toBe(125000)
   })
 
-  it("125005 sets 125005, not 5", async () => {
+  it("12500.5 sets 125005, not 5", async () => {
     const host = await render(<FixedCommission />)
-    await typeInto(amountInput(host), "125005")
+    await typeInto(amountInput(host), "12500.5")
     expect(commission?.getValues("fixed_values.irr")).toBe(125005)
   })
 
   if (browser.persian) {
-    it("۱۲۵۰۰۰ sets 125000", async () => {
+    it("۱۲۵۰۰ sets 125000", async () => {
       const host = await render(<FixedCommission />)
-      await typeInto(amountInput(host), "۱۲۵۰۰۰")
+      await typeInto(amountInput(host), "۱۲۵۰۰")
       expect(commission?.getValues("fixed_values.irr")).toBe(125000)
     })
   }

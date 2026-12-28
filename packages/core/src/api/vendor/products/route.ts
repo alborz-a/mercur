@@ -10,6 +10,7 @@ import {
   createProductsWorkflow,
   type CreateProductsWorkflowInput,
 } from "../../../workflows/product/workflows/create-products"
+import { assertScalarValuesNotOnOtherProduct } from "../../utils/assert-scalar-values-not-on-other-product"
 import {
   annotatePendingChanges,
   assertProductAttributesNotInternal,
@@ -89,6 +90,16 @@ export const POST = async (
   await assertProductAttributesNotInternal(
     req.scope,
     (payload.attributes ?? []).flatMap((ref) => ("id" in ref ? [ref.id] : []))
+  )
+
+  await assertScalarValuesNotOnOtherProduct(
+    req.scope,
+    null,
+    (payload.attributes ?? []).flatMap((ref) =>
+      "id" in ref
+        ? [{ id: ref.id, value_ids: (ref as { value_ids?: string[] }).value_ids }]
+        : [],
+    ),
   )
 
   const productInput = {

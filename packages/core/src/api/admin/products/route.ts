@@ -14,6 +14,7 @@ import {
   withoutLinkedAttributeValues,
   wrapProductVariantsWithOffers,
 } from "../../utils"
+import { assertScalarValuesNotOnOtherProduct } from "../../utils/assert-scalar-values-not-on-other-product"
 import { AdminCreateProductType, AdminGetProductsParamsType } from "./validators"
 
 export const GET = async (
@@ -67,6 +68,16 @@ export const POST = async (
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
 
   const { additional_data, ...productData } = req.validatedBody
+
+  await assertScalarValuesNotOnOtherProduct(
+    req.scope,
+    null,
+    (productData.attributes ?? []).flatMap((ref) =>
+      "id" in ref
+        ? [{ id: ref.id, value_ids: (ref as { value_ids?: string[] }).value_ids }]
+        : [],
+    ),
+  )
 
   const { result } = await createProductsWorkflow(req.scope).run({
     input: {

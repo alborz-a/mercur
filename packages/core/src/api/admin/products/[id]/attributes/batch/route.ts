@@ -5,6 +5,7 @@ import {
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { HttpTypes, ProductAttributeBatchInput } from "@mercurjs/types"
 
+import { assertScalarValuesNotOnOtherProduct } from "../../../../../utils/assert-scalar-values-not-on-other-product"
 import { createAndLinkProductAttributesToProductWorkflow } from "../../../../../../workflows/product-attribute"
 import { productAttributeBatchResponseFields } from "../../../../../utils"
 import { AdminBatchProductAttributesType } from "../../../validators"
@@ -20,6 +21,16 @@ export const POST = async (
     req.validatedBody as ProductAttributeBatchInput & {
       additional_data?: Record<string, unknown>
     }
+
+  await assertScalarValuesNotOnOtherProduct(req.scope, productId, [
+    ...(add ?? []).flatMap((ref) => ("id" in ref ? [ref] : [])),
+    ...(update ?? []).map((ref) => ({
+      id: ref.id,
+      value_ids: [...(ref.value_ids ?? []), ...(ref.add ?? [])].filter(
+        (a): a is string => typeof a === "string",
+      ),
+    })),
+  ])
 
   await createAndLinkProductAttributesToProductWorkflow(req.scope).run({
     input: { product_id: productId, add, remove, update, additional_data },

@@ -33,7 +33,9 @@ vi.mock("../../../components/tabbed-form/tabbed-form", async () => {
     await vi.importActual<typeof import("react-hook-form")>("react-hook-form")
   return { useTabbedForm: useFormContext }
 })
-vi.mock("@mercurjs/dashboard-shared", () => ({
+vi.mock("@mercurjs/dashboard-shared", async () => ({
+  // Real exports (TomanCurrencyInput) so IRR converts typed toman.
+  ...(await vi.importActual<typeof import("@mercurjs/dashboard-shared")>("@mercurjs/dashboard-shared")),
   SwitchBox: () => null,
   // An operator whose role may edit promotions.
   usePermissionGate: () => ({ denied: false }),

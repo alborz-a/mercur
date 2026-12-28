@@ -46,8 +46,9 @@ vi.mock("react-i18next", () => ({
   }),
   Trans: ({ i18nKey }: { i18nKey: string }) => <>{i18nKey}</>,
 }))
-vi.mock("@mercurjs/dashboard-shared", () => ({
-  isTomanCurrency: () => false,
+vi.mock("@mercurjs/dashboard-shared", async () => ({
+  // Real isTomanCurrency: IRR must convert typed toman to rial.
+  ...(await vi.importActual<typeof import("@mercurjs/dashboard-shared")>("@mercurjs/dashboard-shared")),
   formatTomanAmount: String,
   getTomanLabel: () => "",
 }))

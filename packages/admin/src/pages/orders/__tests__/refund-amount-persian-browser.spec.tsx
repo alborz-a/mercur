@@ -41,17 +41,18 @@ globalThis.ResizeObserver ??= class {
 const refunds = vi.hoisted(() => ({ sent: [] as { amount: number }[] }))
 
 vi.mock("react-i18next", () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({ t: (key: string) => key, i18n: { language: "fa" } }),
 }))
 vi.mock("react-router-dom", () => ({
   useSearchParams: () => [new URLSearchParams({ paymentId: PAYMENT_ID })],
 }))
-vi.mock("@mercurjs/dashboard-shared", () => ({
+vi.mock("@mercurjs/dashboard-shared", async () => ({
+  // Real exports (TomanCurrencyInput, isTomanCurrency) so IRR converts typed toman.
+  ...(await vi.importActual<typeof import("@mercurjs/dashboard-shared")>("@mercurjs/dashboard-shared")),
   // An operator whose role may refund.
   usePermissionGate: () => ({ denied: false }),
   // Real hook returns (intent) => key; stub returns a fixed key.
   useIdempotencyKey: () => () => "test-idempotency-key",
-  isTomanCurrency: () => false,
   formatTomanAmount: String,
   getTomanLabel: () => "",
 }))

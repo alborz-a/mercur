@@ -5,6 +5,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import { HttpTypes as VendorHttpTypes } from "@mercurjs/types"
+import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
 
 import { resolveOfferedRemovals } from "../../../../../workflows/product-edit/steps/check-offered-removals"
 import { ensureSellerOwnsProduct } from "../../../products/helpers"
@@ -27,6 +28,27 @@ export const POST = async (
     ...(add ?? []),
     ...(remove ?? []),
   ])
+  // A product another store also sells is not linkable, even by its maker.
+  if (add?.length) {
+    const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
+    const { data: links } = await query.graph({
+      entity: "product_seller",
+      fields: ["product_id", "seller_id"],
+      filters: { product_id: add },
+    })
+    const shared = add.filter((product_id) =>
+      links.some(
+        (link: { product_id: string | null; seller_id: string | null }) =>
+          link.product_id === product_id && link.seller_id !== sellerId
+      )
+    )
+    if (shared.length) {
+      throw new MedusaError(
+        MedusaError.Types.NOT_FOUND,
+        `Product with id: ${shared.join(", ")} was not found`
+      )
+    }
+  }
   // Nor may the maker take it off a channel another store sells it through.
   await resolveOfferedRemovals(req.scope, {
     variants: [],

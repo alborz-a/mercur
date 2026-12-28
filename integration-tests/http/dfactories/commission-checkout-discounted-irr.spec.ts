@@ -30,17 +30,10 @@ type PricedLine = {
   adjustments?: { amount: number }[]
 }
 
-// The formula production (2.3.1, c9e772425) charges: the rate on what the
-// seller keeps, i.e. the line less the discount the marketplace bears (all of
-// it for a promotion with no promotion_cost record), rounded to a whole Rial.
-const commissionIn231 = (line: PricedLine) => {
-  const discount = (line.adjustments ?? []).reduce(
-    (sum, adjustment) => sum + Number(adjustment.amount),
-    0
-  )
-  const base = Math.max(0, Number(line.subtotal) - discount)
-  return Math.round((base * RATE) / 100)
-}
+// The official rule: a promotion with no promotion_cost record is borne by the
+// seller, so the commission is the rate on the full line, to a whole Rial.
+const commissionIn231 = (line: PricedLine) =>
+  Math.round((Number(line.subtotal) * RATE) / 100)
 
 medusaIntegrationTestRunner({
   testSuite: ({ getContainer, api, dbConnection }) => {
@@ -171,7 +164,7 @@ medusaIntegrationTestRunner({
         return { item, shippingMethod, itemLine, shippingLine }
       }
 
-      it("charges the rate on what the seller keeps, to a whole Rial", async () => {
+      it("charges the rate on the full line without a cost record, to a whole Rial", async () => {
         const { item, shippingMethod, itemLine, shippingLine } =
           await checkoutWithPromotion({
             code: "IRR10",
@@ -188,12 +181,12 @@ medusaIntegrationTestRunner({
         expect(Number(shippingLine.amount)).toEqual(
           commissionIn231(shippingMethod)
         )
-        // (123457 - 12345.7) * 10% = 11111.13; 500 * 10% = 50.
-        expect(Number(itemLine.amount)).toEqual(11111)
+        // 123457 * 10% = 12345.7, rounded to 12346; 500 * 10% = 50.
+        expect(Number(itemLine.amount)).toEqual(12346)
         expect(Number(shippingLine.amount)).toEqual(50)
       })
 
-      it("charges the freight on what the seller keeps of it, to a whole Rial", async () => {
+      it("charges the freight in full without a cost record, to a whole Rial", async () => {
         const { shippingMethod, itemLine, shippingLine } =
           await checkoutWithPromotion({
             code: "IRRSHIP7",
@@ -209,8 +202,8 @@ medusaIntegrationTestRunner({
           (shippingMethod.adjustments ?? []).map(({ amount }) => Number(amount))
         ).toEqual([35])
 
-        // (500 - 35) * 10% = 46.5, rounded to 47; 123457 * 10% = 12345.7.
-        expect(Number(shippingLine.amount)).toEqual(47)
+        // 500 * 10% = 50; 123457 * 10% = 12345.7, rounded to 12346.
+        expect(Number(shippingLine.amount)).toEqual(50)
         expect(Number(itemLine.amount)).toEqual(12346)
       })
     })

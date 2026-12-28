@@ -48,6 +48,9 @@ import {
 } from "../steps"
 import {
     allocateCreditLines,
+    buildOrderCommissionContexts,
+    CommissionCartItem,
+    CommissionCartShippingMethod,
     completeCartFields,
     isAdjustmentInSellerScope,
     prepareAdjustmentsData,
@@ -294,7 +297,7 @@ export const completeCartWithSplitOrdersWorkflow = createWorkflow(
 
             const orderStatusResult = setOrderStatus.getResult()
 
-            const { ordersToCreate, sellerOrdersMap, orderLineOfferPairs } = transform({ cart: cartData.data, shippingOptionsData: shippingOptionsData.data, orderStatusResult, promotionSellerIds }, ({ cart, shippingOptionsData, orderStatusResult, promotionSellerIds }) => {
+            const { ordersToCreate, sellerOrdersMap, orderLineOfferPairs, orderLineIdByCartItemId } = transform({ cart: cartData.data, shippingOptionsData: shippingOptionsData.data, orderStatusResult, promotionSellerIds }, ({ cart, shippingOptionsData, orderStatusResult, promotionSellerIds }) => {
                 const statusResult = orderStatusResult as SetOrderStatusHookResult
                 const sellerIdOfPromotion = (promotionId?: string | null) =>
                     promotionId ? ((promotionSellerIds as PromotionSellerIds)[promotionId] ?? null) : null
@@ -323,6 +326,7 @@ export const completeCartWithSplitOrdersWorkflow = createWorkflow(
                     order_line_item_id: string
                     offer_id: string
                 }> = []
+                const orderLineIdByCartItemId: Record<string, string> = {}
 
                 const sellerIds = Array.from(cartSellerIds)
                 const itemsOfSeller = (sellerId: string) =>
@@ -381,6 +385,7 @@ export const completeCartWithSplitOrdersWorkflow = createWorkflow(
                             idPrefix: "ordli",
                         }
                         const lineItem = prepareLineItemData(input)
+                        orderLineIdByCartItemId[item.id] = lineItem.id
                         // createOrders returns order.items in no defined order, so pair by
                         // the line id generated here, not by position.
                         const offerId = (item as { offer?: { id: string } | null }).offer?.id
@@ -470,6 +475,7 @@ export const completeCartWithSplitOrdersWorkflow = createWorkflow(
                     sellerOrdersMap,
                     ordersToCreate,
                     orderLineOfferPairs,
+                    orderLineIdByCartItemId,
                 }
             })
 
@@ -493,14 +499,22 @@ export const completeCartWithSplitOrdersWorkflow = createWorkflow(
 
             const createdOrders = createOrdersStep(ordersToCreate)
 
-            // Built from the orders, not the cart: the marketplace-borne share of
-            // each discount (promotion_cost) is read off the order adjustments.
-            const commissionInput = transform({ createdOrders }, ({ createdOrders }) => ({
-                order_ids: createdOrders.map((order) => order.id),
-            }))
+            const commissionInput = transform(
+                { cart: cartData.data, createdOrders, sellerOrdersMap, orderLineIdByCartItemId },
+                ({ cart, createdOrders, sellerOrdersMap, orderLineIdByCartItemId }) => ({
+                    order_ids: createdOrders.map((order) => order.id),
+                    contexts: buildOrderCommissionContexts({
+                        currency_code: cart.currency_code,
+                        items: (cart.items ?? []) as CommissionCartItem[],
+                        shipping_methods: (cart.shipping_methods ?? []) as CommissionCartShippingMethod[],
+                        orders: createdOrders,
+                        seller_orders: sellerOrdersMap,
+                        order_line_id_by_cart_item_id: orderLineIdByCartItemId,
+                    }),
+                })
+            )
 
-            // Ahead of the commission: it reads each line's seller, which the
-            // rates of one seller match on, through the line's offer.
+            // Order lines name their offer before anything reads them.
             mirrorLineItemOfferLinksToOrderStep({ pairs: orderLineOfferPairs })
 
             // Written before order.placed is emitted and before the payment is

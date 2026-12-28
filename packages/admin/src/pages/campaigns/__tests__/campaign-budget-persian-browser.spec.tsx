@@ -31,6 +31,7 @@ import { CreateCampaignFormFields } from "../common/components/create-campaign-f
 
 const sent = vi.hoisted(() => ({ payloads: [] as unknown[] }))
 
+vi.mock("virtual:mercur/config", () => ({ default: {} }))
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }))

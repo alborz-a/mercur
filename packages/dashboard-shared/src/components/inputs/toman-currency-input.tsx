@@ -20,6 +20,8 @@ export type TomanCurrencyInputProps = Omit<
   CurrencyInputProps,
   "onValueChange" | "onChange"
 > & {
+  /** Accepted so `{...field}` can be spread, but never forwarded: its event carries toman text. */
+  onChange?: unknown
   onValueChange?: (
     value: string,
     name: string | undefined,

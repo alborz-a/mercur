@@ -8,7 +8,10 @@ import { HttpTypes as VendorHttpTypes } from "@mercurjs/types"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
 
 import { resolveOfferedRemovals } from "../../../../../workflows/product-edit/steps/check-offered-removals"
-import { ensureSellerOwnsProduct } from "../../../products/helpers"
+import {
+  ensureSellerOwnsProduct,
+  sellerOwnsProduct,
+} from "../../../products/helpers"
 import { ensureSalesChannelsAvailable, refetchSalesChannel } from "../../helpers"
 
 export const POST = async (
@@ -22,26 +25,30 @@ export const POST = async (
 
   await ensureSalesChannelsAvailable(req.scope, [id])
 
-  // A removal is a change too: unchecked, any store could take any product
-  // off a channel.
-  await ensureSellerOwnsProduct(req.scope, sellerId, [
-    ...(add ?? []),
-    ...(remove ?? []),
-  ])
-  // A product another store also sells is not linkable, even by its maker.
-  if (add?.length) {
+  // A product another store also sells is not relinkable, by its maker or
+  // anyone else. Runs before ensureSellerOwnsProduct, so a store that does not
+  // own the product still gets its 404.
+  const productIds = [...new Set([...(add ?? []), ...(remove ?? [])])]
+  if (productIds.length) {
     const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
     const { data: links } = await query.graph({
       entity: "product_seller",
       fields: ["product_id", "seller_id"],
-      filters: { product_id: add },
+      filters: { product_id: productIds },
     })
-    const shared = add.filter((product_id) =>
-      links.some(
+    const shared: string[] = []
+    for (const product_id of productIds) {
+      const otherSellerLinked = links.some(
         (link: { product_id: string | null; seller_id: string | null }) =>
           link.product_id === product_id && link.seller_id !== sellerId
       )
-    )
+      if (
+        otherSellerLinked &&
+        (await sellerOwnsProduct(req.scope, sellerId, product_id))
+      ) {
+        shared.push(product_id)
+      }
+    }
     if (shared.length) {
       throw new MedusaError(
         MedusaError.Types.NOT_ALLOWED,
@@ -49,6 +56,13 @@ export const POST = async (
       )
     }
   }
+
+  // A removal is a change too: unchecked, any store could take any product
+  // off a channel.
+  await ensureSellerOwnsProduct(req.scope, sellerId, [
+    ...(add ?? []),
+    ...(remove ?? []),
+  ])
   // Nor may the maker take it off a channel another store sells it through.
   await resolveOfferedRemovals(req.scope, {
     variants: [],

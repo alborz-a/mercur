@@ -211,7 +211,7 @@ medusaIntegrationTestRunner({
                 storeB.headers
               )
             )
-          ).toEqual(body.add ? 400 : 404)
+          ).toEqual(400)
         }
         expect(await read(product)).toEqual(before)
 
@@ -226,7 +226,7 @@ medusaIntegrationTestRunner({
           ).toEqual(path.includes("sales-channels") ? 400 : 200)
           expect(
             await statusOf(api.post(path, { remove: [product] }, storeB.headers))
-          ).toEqual(404)
+          ).toEqual(path.includes("sales-channels") ? 400 : 404)
         }
         const after = await read(product)
         expect(after).toMatchObject({

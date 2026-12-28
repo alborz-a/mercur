@@ -1,5 +1,5 @@
-import { CurrencyInput, type CurrencyInputProps } from "@medusajs/ui"
-import { forwardRef, useEffect, useState } from "react"
+import { CurrencyInput } from "@medusajs/ui"
+import { ComponentProps, forwardRef, useEffect, useState } from "react"
 
 import {
   getTomanLabel,
@@ -13,6 +13,8 @@ type ValueChangeValues = {
   float: number
   formatted: string
 }
+
+type CurrencyInputProps = ComponentProps<typeof CurrencyInput>
 
 export type TomanCurrencyInputProps = Omit<
   CurrencyInputProps,

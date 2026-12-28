@@ -8,7 +8,10 @@ import { HttpTypes as VendorHttpTypes } from "@mercurjs/types"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
 
 import { resolveOfferedRemovals } from "../../../../../workflows/product-edit/steps/check-offered-removals"
-import { ensureSellerOwnsProduct } from "../../../products/helpers"
+import {
+  ensureSellerOwnsProduct,
+  sellerOwnsProduct,
+} from "../../../products/helpers"
 import { ensureSalesChannelsAvailable, refetchSalesChannel } from "../../helpers"
 
 export const POST = async (
@@ -28,7 +31,7 @@ export const POST = async (
     ...(add ?? []),
     ...(remove ?? []),
   ])
-  // A product another store also sells is not linkable, even by its maker.
+  // A product another store also sells is not linkable, except by its maker.
   if (add?.length) {
     const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
     const { data: links } = await query.graph({
@@ -42,10 +45,16 @@ export const POST = async (
           link.product_id === product_id && link.seller_id !== sellerId
       )
     )
-    if (shared.length) {
+    const refused: string[] = []
+    for (const product_id of shared) {
+      if (!(await sellerOwnsProduct(req.scope, sellerId, product_id))) {
+        refused.push(product_id)
+      }
+    }
+    if (refused.length) {
       throw new MedusaError(
         MedusaError.Types.NOT_FOUND,
-        `Product with id: ${shared.join(", ")} was not found`
+        `Product with id: ${refused.join(", ")} was not found`
       )
     }
   }

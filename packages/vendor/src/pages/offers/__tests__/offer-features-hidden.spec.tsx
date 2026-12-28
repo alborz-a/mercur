@@ -11,7 +11,10 @@ vi.mock("virtual:mercur/config", () => ({
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }))
-vi.mock("@mercurjs/dashboard-shared", () => ({ DisplayExtensionZone: () => null }))
+vi.mock("@mercurjs/dashboard-shared", () => ({
+  DisplayExtensionZone: () => null,
+  formatPanelDate: () => "",
+}))
 vi.mock("../../../components/common/action-menu", () => ({ ActionMenu: () => null }))
 vi.mock("../common/hooks/use-delete-offer-action", () => ({
   useDeleteOfferAction: () => () => undefined,

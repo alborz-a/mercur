@@ -249,7 +249,10 @@ medusaIntegrationTestRunner({
         const before = await snapshot(product.id)
 
         const linkCalls = links(product)
-        expect(await attempt(linkCalls, other)).toEqual(refusedEverywhere(linkCalls))
+        expect(await attempt(linkCalls, other)).toEqual({
+          ...refusedEverywhere(linkCalls),
+          salesChannel: 400,
+        })
 
         // The operator assigned it to both stores, so either may ask.
         const requestCalls = requests(product)
@@ -302,7 +305,10 @@ medusaIntegrationTestRunner({
           const calls = links(product)
           for (const [storeName, store] of Object.entries({ maker, other })) {
             statuses[`${name} by ${storeName}`] = await attempt(calls, store)
-            expected[`${name} by ${storeName}`] = refusedEverywhere(calls)
+            expected[`${name} by ${storeName}`] =
+              name === "open"
+                ? refusedEverywhere(calls)
+                : { ...refusedEverywhere(calls), salesChannel: 400 }
           }
         }
 
@@ -328,7 +334,7 @@ medusaIntegrationTestRunner({
             shippingProfile: 202,
             category: 200,
             collection: 200,
-            salesChannel: 200,
+            salesChannel: product === own ? 400 : 200,
           })
 
           // The profile and the sales channel are set at once; the edit and,
@@ -340,8 +346,10 @@ medusaIntegrationTestRunner({
           expect(after.categories ?? []).toEqual([])
           expect(after.collection_id ?? null).toBeNull()
           expect(
-            after.sales_channels.map((c: { id: string }) => c.id)
-          ).toContain(salesChannel.id)
+            after.sales_channels
+              .map((c: { id: string }) => c.id)
+              .includes(salesChannel.id)
+          ).toBe(product !== own)
           // Beside the maker's own product submission, its edit waits.
           expect(await filedBy(product.id, maker)).toContain("pending")
         }

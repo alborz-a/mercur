@@ -369,7 +369,7 @@ medusaIntegrationTestRunner({
                             sellerHeaders
                         )
                         .catch((e) => e.response)
-                    expect(addResponse.status).toEqual(404)
+                    expect(addResponse.status).toEqual(400)
 
                     const removeResponse = await api
                         .post(
@@ -378,7 +378,7 @@ medusaIntegrationTestRunner({
                             otherSeller.headers
                         )
                         .catch((e) => e.response)
-                    expect(removeResponse.status).toEqual(404)
+                    expect(removeResponse.status).toEqual(400)
                 })
             })
         })

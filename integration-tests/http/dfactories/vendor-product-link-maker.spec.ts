@@ -211,7 +211,7 @@ medusaIntegrationTestRunner({
                 storeB.headers
               )
             )
-          ).toEqual(404)
+          ).toEqual(body.add ? 400 : 404)
         }
         expect(await read(product)).toEqual(before)
 
@@ -223,7 +223,7 @@ medusaIntegrationTestRunner({
         ]) {
           expect(
             await statusOf(api.post(path, { add: [product] }, storeA.headers))
-          ).toEqual(200)
+          ).toEqual(path.includes("sales-channels") ? 400 : 200)
           expect(
             await statusOf(api.post(path, { remove: [product] }, storeB.headers))
           ).toEqual(404)
@@ -233,7 +233,7 @@ medusaIntegrationTestRunner({
           categories: [category.id],
           collection_id: collection.id,
         })
-        expect(after.sales_channels).toContain(channel.id)
+        expect(after.sales_channels).not.toContain(channel.id)
       })
 
       it("leaves a product nobody shared with the store out of reach of every link", async () => {

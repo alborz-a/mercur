@@ -553,6 +553,21 @@ export const ensureSellerCanOfferOnVariants = async (
   })
 
   if (refused) {
+    // A published product restricted to other sellers is named, as the offer step
+    // does; any other hidden variant keeps the same 404 as a missing one.
+    const productId = productIdByVariant.get(refused)
+    if (productId) {
+      const [restricted] = await getProductIdsRestrictedFromSeller(scope, sellerId, [productId])
+      const {
+        data: [product],
+      } = await query.graph({ entity: "product", fields: ["id", "status"], filters: { id: productId } })
+      if (restricted && (product as { status?: string } | undefined)?.status === ProductStatus.PUBLISHED) {
+        throw new MedusaError(
+          MedusaError.Types.NOT_ALLOWED,
+          `Product ${productId} is restricted to other sellers`
+        )
+      }
+    }
     throw new MedusaError(
       MedusaError.Types.NOT_FOUND,
       `Product variant with id ${refused} was not found`

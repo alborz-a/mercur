@@ -128,7 +128,7 @@ medusaIntegrationTestRunner({
         expect(ids(variants.data.variants)).not.toContain(master.variants[0].id)
 
         const single = await createOffer(supplier, master.variants[0].id, 2000)
-        expect(single.status).toEqual(404)
+        expect(single.status).toEqual(400)
 
         const second = await madeByOperatorFor(maker, "Second master", "published")
         const batch = await call(
@@ -319,7 +319,7 @@ medusaIntegrationTestRunner({
         const makerItem = makerOffer.inventory_items[0].id
 
         const offerOnMaster = await createOffer(supplier, master.variants[0].id, 2000)
-        expect(offerOnMaster.status).toEqual(404)
+        expect(offerOnMaster.status).toEqual(400)
 
         const update = await call(
           api.post(

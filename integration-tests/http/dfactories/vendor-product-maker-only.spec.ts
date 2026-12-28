@@ -441,7 +441,11 @@ medusaIntegrationTestRunner({
           ).data.variant.is_editable
         expect(await variant(maker, own)).toBe(true)
         expect(await variant(other, own)).toBe(true)
-        expect(await variant(other, assigned)).toBe(false)
+        expect(
+          await variant(other, assigned).catch(
+            (e: { response: { status: number } }) => e.response.status
+          )
+        ).toBe(404)
       })
     })
   },

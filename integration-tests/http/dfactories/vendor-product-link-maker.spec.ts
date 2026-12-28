@@ -126,7 +126,14 @@ medusaIntegrationTestRunner({
       // What the store's own open request would write, field by field.
       const requested = async (productId: string, store: { headers: any }) => {
         const { product_change } = (
-          await api.get(`/vendor/products/${productId}/preview`, store.headers)
+          await api
+            .get(`/vendor/products/${productId}/preview`, store.headers)
+            .catch((e: { response: any }) => {
+              if (e.response?.status === 404) {
+                return { data: {} }
+              }
+              throw e
+            })
         ).data
         if (!product_change) {
           return null

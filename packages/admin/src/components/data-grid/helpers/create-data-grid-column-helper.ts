@@ -18,6 +18,10 @@ type DataGridHelperColumnsProps<TData, TFieldValues extends FieldValues> = {
    */
   name?: string
   /**
+   * ISO currency code of a price column, used by copy/paste to convert IRR toman.
+   */
+  currency?: string
+  /**
    * The header template for the column.
    */
   header: ColumnDefTemplate<HeaderContext<TData, unknown>> | undefined
@@ -71,6 +75,7 @@ export function createDataGridHelper<
       disableHiding = false,
       field,
       type,
+      currency,
       size,
       minSize,
       maxSize,
@@ -87,6 +92,7 @@ export function createDataGridHelper<
           name,
           field,
           type,
+          currency,
         },
       }),
   }

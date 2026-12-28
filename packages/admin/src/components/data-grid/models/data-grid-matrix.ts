@@ -11,6 +11,7 @@ import {
 export class DataGridMatrix<TData, TFieldValues extends FieldValues> {
   private multiColumnSelection: boolean
   private cells: Grid<TFieldValues>
+  private currencyByField = new Map<string, string>()
   public rowAccessors: (string | null)[] = []
   public columnAccessors: (string | null)[] = []
 
@@ -108,6 +109,10 @@ export class DataGridMatrix<TData, TFieldValues extends FieldValues> {
     }
 
     return null
+  }
+
+  getCurrencyByField(field: string): string | undefined {
+    return this.currencyByField.get(field)
   }
 
   getCellType(cell: DataGridCoordinates): DataGridColumnType | null {
@@ -391,6 +396,7 @@ export class DataGridMatrix<TData, TFieldValues extends FieldValues> {
           name: _,
           field,
           type,
+          currency,
           ...rest
         } = column.meta as InternalColumnMeta<TData, TFieldValues>
 
@@ -408,10 +414,15 @@ export class DataGridMatrix<TData, TFieldValues extends FieldValues> {
           return
         }
 
+        if (currency) {
+          this.currencyByField.set(fieldValue, currency)
+        }
+
         cells[rowIndex][colIndex] = {
           field: fieldValue,
           type,
           enabled: true,
+          currency,
         }
       })
     })

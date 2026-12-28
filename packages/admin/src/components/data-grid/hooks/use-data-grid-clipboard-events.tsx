@@ -1,5 +1,10 @@
 import { useCallback } from "react"
 import { FieldValues, Path, PathValue } from "react-hook-form"
+import {
+  isTomanCurrency,
+  toRialValue,
+  toTomanInput,
+} from "@mercurjs/dashboard-shared"
 
 import { DataGridBulkUpdateCommand, DataGridMatrix } from "../models"
 import { DataGridCoordinates } from "../types"
@@ -46,11 +51,17 @@ export const useDataGridClipboardEvents = <
       const values = getSelectionValues(fields)
 
       const text = values
-        .map((value) => {
+        .map((value, index) => {
           if (typeof value === "object" && value !== null) {
             return JSON.stringify(value)
           }
-          return value == null ? "" : `${value}`
+          if (value == null) {
+            return ""
+          }
+          // IRR cells hold rial; copy toman text so it matches what the input shows
+          return isTomanCurrency(matrix.getCurrencyByField(fields[index]))
+            ? toTomanInput(`${value}`)
+            : `${value}`
         })
         .join("\t")
 
@@ -73,9 +84,13 @@ export const useDataGridClipboardEvents = <
         return
       }
 
-      const next = text.split("\t")
-
       const fields = matrix.getFieldsInSelection(anchor, rangeEnd)
+      // IRR cells: pasted toman text is converted back to rial (x10)
+      const next = text.split("\t").map((value, index) =>
+        value && isTomanCurrency(matrix.getCurrencyByField(fields[index]))
+          ? toRialValue(value)
+          : value
+      )
       const prev = getSelectionValues(fields)
 
       const command = new DataGridBulkUpdateCommand({

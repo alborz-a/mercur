@@ -124,6 +124,7 @@ export type FieldFunction<TData, TFieldValues extends FieldValues> = (
 export type InternalColumnMeta<TData, TFieldValues extends FieldValues> = {
   name: string
   field?: FieldFunction<TData, TFieldValues>
+  currency?: string
 } & (
   | {
       field: FieldFunction<TData, TFieldValues>
@@ -137,6 +138,7 @@ export type GridCell<TFieldValues extends FieldValues> = {
   field: FieldPath<TFieldValues>
   type: DataGridColumnType
   enabled: boolean
+  currency?: string
 }
 
 export type Grid<TFieldValues extends FieldValues> =

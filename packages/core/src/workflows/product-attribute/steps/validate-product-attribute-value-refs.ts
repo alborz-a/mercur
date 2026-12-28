@@ -1,8 +1,9 @@
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import { MedusaError } from "@medusajs/framework/utils"
-import { AttributeType, MercurModules } from "@mercurjs/types"
-
-import type ProductAttributeModuleService from "../../../modules/product-attribute/service"
+import {
+  ContainerRegistrationKeys,
+  MedusaError,
+} from "@medusajs/framework/utils"
+import { AttributeType } from "@mercurjs/types"
 
 export type ValidateProductAttributeValueRefsInput = {
   product_id: string
@@ -36,27 +37,41 @@ export const validateProductAttributeValueRefsStep = createStep(
     const unlisted = (refs ?? []).flatMap(({ attribute, value_ids }) =>
       value_ids.filter((id) => !attribute.value_ids.includes(id)),
     )
-    const service = container.resolve<ProductAttributeModuleService>(
-      MercurModules.PRODUCT_ATTRIBUTE,
-    )
-    const rows = unlisted.length
-      ? await service.listProductAttributeValues(
-          { id: Array.from(new Set(unlisted)) },
-          { select: ["id", "attribute_id"] },
-        )
-      : []
-    const attributeOf = new Map(
-      rows.map((row: { id: string; attribute_id: string }) => [
+    // A scalar row already linked to another product is refused, so one row never sits on two products.
+    const query = container.resolve(ContainerRegistrationKeys.QUERY)
+    const { data } = unlisted.length
+      ? await query.graph({
+          entity: "product_attribute_value",
+          fields: ["id", "attribute_id", "products.id"],
+          filters: { id: Array.from(new Set(unlisted)) },
+        })
+      : { data: [] }
+    const rowOf = new Map(
+      ((data ?? []) as {
+        id: string
+        attribute_id: string
+        products?: { id: string }[] | null
+      }[]).map((row) => [
         row.id,
-        row.attribute_id,
+        {
+          attribute_id: row.attribute_id,
+          product_ids: (row.products ?? []).map((p) => p.id),
+        },
       ]),
     )
 
-    for (const { attribute, value_ids } of refs ?? []) {
+    for (const { product_id, attribute, value_ids } of refs ?? []) {
       const own = new Set(attribute.value_ids)
-      const foreign = value_ids.filter(
-        (id) => !own.has(id) && attributeOf.get(id) !== attribute.id,
-      )
+      const foreign = value_ids.filter((id) => {
+        if (own.has(id)) {
+          return false
+        }
+        const row = rowOf.get(id)
+        return (
+          row?.attribute_id !== attribute.id ||
+          row.product_ids.some((linked) => linked !== product_id)
+        )
+      })
       if (foreign.length) {
         throw new MedusaError(
           MedusaError.Types.INVALID_DATA,

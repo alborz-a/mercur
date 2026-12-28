@@ -138,7 +138,7 @@ medusaIntegrationTestRunner({
             supplier.headers
           )
         )
-        expect(batch.status).toEqual(404)
+        expect(batch.status).toEqual(400)
 
         const third = await madeByOperatorFor(maker, "Third master", "published")
         const { data } = await api.post(

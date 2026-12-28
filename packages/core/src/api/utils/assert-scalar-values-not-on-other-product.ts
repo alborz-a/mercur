@@ -1,7 +1,10 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
+import { AttributeType } from "@mercurjs/types"
 
 export type AttributeValueRef = { id: string; value_ids?: string[] | null }
+
+const SELECT_TYPES = [AttributeType.SINGLE_SELECT, AttributeType.MULTI_SELECT]
 
 /**
  * Refuses a value row already linked to a product other than `productId`, so a
@@ -23,7 +26,7 @@ export const assertScalarValuesNotOnOtherProduct = async (
   const query = scope.resolve(ContainerRegistrationKeys.QUERY)
   const { data: attributes } = await query.graph({
     entity: "product_attribute",
-    fields: ["id", "name", "product_id", "values.id"],
+    fields: ["id", "name", "type", "product_id", "values.id"],
     filters: { id: attributeIds },
   })
   const { data: rows } = await query.graph({
@@ -53,9 +56,12 @@ export const assertScalarValuesNotOnOtherProduct = async (
       (valueId) => !own.has(valueId) && linkedElsewhere.has(valueId),
     )
     if (foreign.length) {
+      // Same wording as validate-scalar-attributes-take-no-value-ids for a scalar attribute.
       throw new MedusaError(
         MedusaError.Types.INVALID_DATA,
-        `Value(s) ${foreign.join(", ")} do not belong to attribute ${attribute.name}.`,
+        SELECT_TYPES.includes(attribute.type)
+          ? `Value(s) ${foreign.join(", ")} do not belong to attribute ${attribute.name}.`
+          : `Attribute(s) ${attribute.name} do not accept value_ids.`,
       )
     }
   }

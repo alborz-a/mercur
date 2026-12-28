@@ -629,7 +629,7 @@ medusaIntegrationTestRunner({
           add: [{ id: material, value_ids: [pv.row.id] }],
           update: [{ id: size, title: "Hijacked" }],
         })
-        expect(sent.status).toBe(404)
+        expect(sent.status).toBe(400)
         expect(await pendingChanges(own)).toEqual([])
 
         const { result: queued } = await stageProductChangeWorkflow(

@@ -5,6 +5,7 @@ import {
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { ProductChangeDTO } from "@mercurjs/types"
 
+import { assertScalarValuesNotOnOtherProduct } from "../../../../../../../utils/assert-scalar-values-not-on-other-product"
 import { productEditUpdateVariantAttributesWorkflow } from "../../../../../../../../workflows/product-edit/workflows/product-edit-update-variant-attributes"
 import { VendorBatchVariantAttributesType } from "../../../../../validators"
 
@@ -18,6 +19,16 @@ export const POST = async (
   const variantId = req.params.variant_id
 
   const { add, remove, update } = req.validatedBody
+
+  await assertScalarValuesNotOnOtherProduct(req.scope, productId, [
+    ...(add ?? []),
+    ...(update ?? []).map((ref) => ({
+      id: ref.id,
+      value_ids: [...(ref.value_ids ?? []), ...(ref.add ?? [])].filter(
+        (a): a is string => typeof a === "string",
+      ),
+    })),
+  ])
 
   const { result } = await productEditUpdateVariantAttributesWorkflow(
     req.scope,

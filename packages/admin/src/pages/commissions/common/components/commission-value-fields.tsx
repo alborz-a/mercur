@@ -1,4 +1,5 @@
-import { CurrencyInput, Label } from "@medusajs/ui";
+import { Label } from "@medusajs/ui";
+import { TomanCurrencyInput } from "@mercurjs/dashboard-shared";
 import { Control, FieldValues } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -69,9 +70,9 @@ export const CommissionValueFields = <T extends FieldValues = FieldValues>({
             control={control}
             name={`fixed_values.${code}` as never}
             render={({ field: { value, onChange, ...field } }) => (
-              <Form.Item>
+              <Form.Item onBlur={field.onBlur}>
                 <Form.Control>
-                  <CurrencyInput
+                  <TomanCurrencyInput
                     {...latinDigitInput}
                     min={0}
                     code={code}

@@ -1,6 +1,5 @@
 import { JalaliDatePicker as DatePicker } from "@mercurjs/dashboard-shared"
 import {
-  CurrencyInput,
   Divider,
   Heading,
   Input,
@@ -9,6 +8,7 @@ import {
   Text,
   Textarea,
 } from "@medusajs/ui"
+import { TomanCurrencyInput } from "@mercurjs/dashboard-shared"
 import { useEffect } from "react"
 import { useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
@@ -320,7 +320,7 @@ export const CreateCampaignFormFields = ({ form, fieldScope = "" }) => {
           name={`${fieldScope}budget.limit`}
           render={({ field: { onChange, value, ...field } }) => {
             return (
-              <Form.Item className="basis-1/2" data-testid="campaign-create-form-fields-budget-limit-item">
+              <Form.Item className="basis-1/2" data-testid="campaign-create-form-fields-budget-limit-item" onBlur={field.onBlur}>
                 <Form.Label
                   optional
                   tooltip={
@@ -335,7 +335,7 @@ export const CreateCampaignFormFields = ({ form, fieldScope = "" }) => {
 
                 <Form.Control data-testid="campaign-create-form-fields-budget-limit-control">
                   {isTypeSpend ? (
-                    <CurrencyInput
+                    <TomanCurrencyInput
                       {...latinDigitInput}
                       min={0}
                       onValueChange={(value) =>

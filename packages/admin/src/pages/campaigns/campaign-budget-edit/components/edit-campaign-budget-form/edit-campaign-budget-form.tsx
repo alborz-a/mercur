@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { AdminCampaign } from "@medusajs/types"
-import { Button, CurrencyInput, Input, toast } from "@medusajs/ui"
+import { Button, Input, toast } from "@medusajs/ui"
+import { TomanCurrencyInput } from "@mercurjs/dashboard-shared"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import * as zod from "zod"
@@ -64,14 +65,14 @@ export const EditCampaignBudgetForm = ({
               name="limit"
               render={({ field: { onChange, value, ...field } }) => {
                 return (
-                  <Form.Item className="basis-1/2" data-testid="campaign-edit-budget-form-limit-item">
+                  <Form.Item className="basis-1/2" data-testid="campaign-edit-budget-form-limit-item" onBlur={field.onBlur}>
                     <Form.Label optional data-testid="campaign-edit-budget-form-limit-label">
                       {t("campaigns.budget.fields.limit")}
                     </Form.Label>
 
                     <Form.Control data-testid="campaign-edit-budget-form-limit-control">
                       {campaign.budget?.type === "spend" ? (
-                        <CurrencyInput
+                        <TomanCurrencyInput
                           {...latinDigitInput}
                           min={0}
                           onValueChange={(value) =>
@@ -86,7 +87,7 @@ export const EditCampaignBudgetForm = ({
                               : ""
                           }
                           {...field}
-                          value={value || undefined}
+                          value={value || ""}
                           data-testid="campaign-edit-budget-form-limit-currency-input"
                         />
                       ) : (

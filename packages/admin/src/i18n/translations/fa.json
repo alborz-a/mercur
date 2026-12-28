@@ -4116,7 +4116,7 @@
     "statusReasons": {
       "account_not_ready": "حساب تسویهٔ فروشگاه هنوز نمی‌تواند تسویه دریافت کند.",
       "account_payouts_disabled": "تسویه در حساب تسویهٔ فروشگاه غیرفعال است.",
-      "order_not_ready": "سفارش هنوز پردازش نشده است.",
+      "order_not_ready": "سفارش هنوز انجام نشده است.",
       "order_aborted": "سفارش لغو شده است.",
       "payment_not_ready": "پرداخت سفارش هنوز دریافت نشده است.",
       "payment_failed": "پرداخت سفارش ناموفق بود.",

@@ -1,6 +1,7 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { ISalesChannelModuleService, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
+import { MercurModules } from "@mercurjs/types"
 import { createSellerUser } from "../../../helpers/create-seller-user"
 
 jest.setTimeout(50000)
@@ -10,6 +11,7 @@ medusaIntegrationTestRunner({
         describe("Vendor - Sales Channels", () => {
             let appContainer: MedusaContainer
             let sellerHeaders: any
+            let seller: any
             let salesChannelModuleService: ISalesChannelModuleService
 
             beforeAll(async () => {
@@ -23,6 +25,7 @@ medusaIntegrationTestRunner({
                     name: "Test Seller",
                 })
                 sellerHeaders = result.headers
+                seller = result.seller
             })
 
             const createSellerProduct = async (title: string) => {
@@ -335,6 +338,47 @@ medusaIntegrationTestRunner({
                         filters: { sales_channel_id: salesChannel.id },
                     })
                     expect(links).toHaveLength(0)
+                })
+
+                it("should not allow relinking a product shared with another seller", async () => {
+                    const [salesChannel] = await salesChannelModuleService.createSalesChannels([
+                        { name: "Shared Product Channel" },
+                    ])
+                    const productId = await createSellerProduct("Shared Product")
+
+                    const otherSeller = await createSellerUser(appContainer, {
+                        email: "seller2-shared@test.com",
+                        name: "Seller Two Shared",
+                    })
+                    const link = appContainer.resolve(ContainerRegistrationKeys.LINK)
+                    await link.create([
+                        {
+                            [Modules.PRODUCT]: { product_id: productId },
+                            [MercurModules.SELLER]: { seller_id: seller.id },
+                        },
+                        {
+                            [Modules.PRODUCT]: { product_id: productId },
+                            [MercurModules.SELLER]: { seller_id: otherSeller.seller.id },
+                        },
+                    ])
+
+                    const addResponse = await api
+                        .post(
+                            `/vendor/sales-channels/${salesChannel.id}/products`,
+                            { add: [productId] },
+                            sellerHeaders
+                        )
+                        .catch((e) => e.response)
+                    expect(addResponse.status).toEqual(404)
+
+                    const removeResponse = await api
+                        .post(
+                            `/vendor/sales-channels/${salesChannel.id}/products`,
+                            { remove: [productId] },
+                            otherSeller.headers
+                        )
+                        .catch((e) => e.response)
+                    expect(removeResponse.status).toEqual(404)
                 })
             })
         })

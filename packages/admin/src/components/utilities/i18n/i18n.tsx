@@ -2,10 +2,13 @@ import i18n from "i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import { initReactI18next } from "react-i18next";
 
-import { defaultI18nOptions } from "../../../i18n/config";
+import {
+  defaultI18nOptions,
+  PERSISTED_LANGUAGE_CACHES,
+} from "../../../i18n/config";
 import { installApiErrorKeyTranslator } from "../../../i18n/api-error-keys";
 import { createLazyTranslationsBackend } from "../../../i18n/lazy-translations-backend";
-import translations from "../../../i18n/translations";
+import translations, { lazyTranslations } from "../../../i18n/translations";
 import { installZodErrorMap } from "../../../i18n/zod-error-map";
 import customI18nResources from "virtual:mercur/i18n";
 import config from "virtual:mercur/config";
@@ -41,26 +44,46 @@ export const I18n = () => {
     return null;
   }
 
+  const detector = new LanguageDetector(null, {
+    lookupCookie: "lng",
+    lookupLocalStorage: "lng",
+  });
+  const defaultLanguage = config.i18n?.defaultLanguage;
+
   i18n
-    .use(
-      new LanguageDetector(null, {
-        lookupCookie: "lng",
-        lookupLocalStorage: "lng",
-      }),
-    )
+    .use(detector)
     .use(createLazyTranslationsBackend(customI18nResources, deepMerge))
     .use(initReactI18next)
-    .init({
-      ...defaultI18nOptions,
-      partialBundledLanguages: true,
-      // A language that is not bundled arrives a moment later; render the
-      // fallback meanwhile instead of suspending a tree with no boundary.
-      react: { useSuspense: false },
-      ...(config.i18n?.defaultLanguage && {
-        lng: config.i18n.defaultLanguage,
-      }),
-      resources: mergedTranslations,
-    });
+    .init(
+      {
+        ...defaultI18nOptions,
+        partialBundledLanguages: true,
+        // A language that is not bundled arrives a moment later; render the
+        // fallback meanwhile instead of suspending a tree with no boundary.
+        react: { useSuspense: false },
+        // The configured language outranks the browser's, but never a
+        // language the user picked: passed as `lng` it would override both.
+        ...(defaultLanguage && {
+          detection: {
+            ...defaultI18nOptions.detection,
+            order: ["cookie", "localStorage"],
+          },
+          fallbackLng: [...new Set([defaultLanguage, "en"])],
+        }),
+        resources: mergedTranslations,
+        supportedLngs: [
+          ...new Set([
+            ...Object.keys(mergedTranslations),
+            ...Object.keys(lazyTranslations),
+          ]),
+        ],
+      },
+      () => {
+        i18n.on("languageChanged", (language) => {
+          detector.cacheUserLanguage(language, PERSISTED_LANGUAGE_CACHES);
+        });
+      },
+    );
 
   installApiErrorKeyTranslator();
   installZodErrorMap();

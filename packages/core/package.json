@@ -1,6 +1,6 @@
 {
   "name": "@mercurjs/core",
-  "version": "2.5.0-dfactories.1",
+  "version": "2.5.2-darkhast.1",
   "repository": {
     "type": "git",
     "url": "https://github.com/mercurjs/mercur",
@@ -65,7 +65,7 @@
     "@medusajs/medusa": "2.23.2",
     "@medusajs/test-utils": "2.23.2",
     "@medusajs/ui": "4.3.2",
-    "@mercurjs/types": "2.5.0-dfactories.1",
+    "@mercurjs/types": "2.5.2-darkhast.1",
     "@swc/core": "^1.7.28",
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.6",
@@ -84,7 +84,7 @@
     "@medusajs/types": "2.23.2",
     "multer": "^2.0.2",
     "jsonwebtoken": "^9.0.3",
-    "@mercurjs/cli": "2.5.0-dfactories.1",
+    "@mercurjs/cli": "2.5.2-darkhast.1",
     "vitest": "4.1.10"
   },
   "peerDependencies": {
@@ -95,6 +95,11 @@
     "@medusajs/medusa": ">=2.22.3 <2.24.0",
     "@medusajs/test-utils": ">=2.22.3 <2.24.0",
     "express": "^4.21.0 || ^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@medusajs/test-utils": {
+      "optional": true
+    }
   },
   "engines": {
     "node": ">=22.22.0"

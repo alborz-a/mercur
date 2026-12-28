@@ -13762,6 +13762,12 @@
             "shippingIncludedHint": {
               "type": "string"
             },
+            "afterDiscounts": {
+              "type": "string"
+            },
+            "afterDiscountsHint": {
+              "type": "string"
+            },
             "type": {
               "type": "object",
               "properties": {
@@ -13850,6 +13856,15 @@
               "type": "string"
             },
             "notIncluded": {
+              "type": "string"
+            },
+            "base": {
+              "type": "string"
+            },
+            "afterDiscounts": {
+              "type": "string"
+            },
+            "beforeDiscounts": {
               "type": "string"
             },
             "edit": {

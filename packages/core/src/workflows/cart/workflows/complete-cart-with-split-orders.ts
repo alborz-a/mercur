@@ -1,3 +1,4 @@
+import { randomUUID } from "crypto"
 import {
     BigNumberInput,
     CartWorkflowDTO,
@@ -96,10 +97,16 @@ export const completeCartWithSplitOrdersWorkflow = createWorkflow(
         retentionTime: ONE_HOUR,
     },
     (input: CompleteCartWithSplitOrdersWorkflowInput) => {
+        const lock = transform({ input }, ({ input }) => ({
+            key: input.cart_id,
+            ownerId: `complete-cart-with-split-orders:${randomUUID()}`,
+        }))
+
         // processPaymentWorkflow releases its own cart lock before running this
         // as a sub-workflow, so the lock must not be skipped on that path.
         acquireLockStep({
-            key: input.cart_id,
+            key: lock.key,
+            ownerId: lock.ownerId,
             timeout: THIRTY_SECONDS,
             ttl: TWO_MINUTES,
             executeOnSubWorkflow: true,
@@ -371,6 +378,7 @@ export const completeCartWithSplitOrdersWorkflow = createWorkflow(
                             isTaxInclusive: item.is_tax_inclusive,
                             taxLines: item.tax_lines ?? [],
                             adjustments: sellerAdjustments(item.adjustments ?? [], sellerId),
+                            idPrefix: "ordli",
                         }
                         const lineItem = prepareLineItemData(input)
                         // createOrders returns order.items in no defined order, so pair by
@@ -471,6 +479,7 @@ export const completeCartWithSplitOrdersWorkflow = createWorkflow(
                     return {
                         customer_id: cart.customer?.id,
                         cart_id: cart.id,
+                        idempotency_key: cart.id,
                         metadata: cart.metadata ?? null,
                         existing_id: existingOrderGroupId ?? null,
                     } satisfies CreateOrderGroupDTO & { existing_id: string | null }
@@ -727,7 +736,8 @@ export const completeCartWithSplitOrdersWorkflow = createWorkflow(
         })
 
         releaseLockStep({
-            key: input.cart_id,
+            key: lock.key,
+            ownerId: lock.ownerId,
             executeOnSubWorkflow: true,
         })
 

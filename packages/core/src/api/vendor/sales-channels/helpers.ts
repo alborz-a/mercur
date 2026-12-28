@@ -22,6 +22,10 @@ export const ensureSalesChannelsAvailable = async (
   scope: MedusaContainer,
   salesChannelIds: string[]
 ) => {
+  if (!salesChannelIds.length) {
+    return
+  }
+
   const query = scope.resolve(ContainerRegistrationKeys.QUERY)
   const { data: found } = await query.graph({
     entity: "sales_channel",

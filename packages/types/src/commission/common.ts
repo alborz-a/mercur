@@ -50,6 +50,7 @@ export type CommissionRateDTO = {
   currency_code: string | null
   include_tax: boolean
   include_shipping: boolean
+  apply_after_discounts: boolean
   is_enabled: boolean
   is_default: boolean
   rules?: CommissionRuleDTO[]
@@ -89,8 +90,23 @@ export interface CommissionCalculationItemLine {
 
   /**
    * Line total after discounts — the ceiling a provider must not exceed.
+   * It is also the base when the matched rate has apply_after_discounts.
    */
   total?: BigNumberInput
+
+  /**
+   * The part of the line's promotion discounts the marketplace funds, per the
+   * promotions' cost bearer. The system provider deducts it from the line's
+   * commission so the seller is not charged for it.
+   */
+  marketplace_discount_total?: BigNumberInput
+
+  /**
+   * The marketplace-funded percentage (0-100) of each promotion applied to the
+   * line, keyed by promotion ID. Kept on the commission line so a refresh of
+   * an order already placed keeps the split it was placed with.
+   */
+  marketplace_percentage_by_promotion?: Record<string, number>
 
   /**
    * The product of the line item.
@@ -133,6 +149,12 @@ export interface CommissionCalculationShippingLine {
    * Absent, the line is treated as undiscounted.
    */
   marketplace_borne_discount?: BigNumberInput
+
+  /**
+   * Shipping total after discounts (the base when the global rate has
+   * apply_after_discounts).
+   */
+  total?: BigNumberInput
 }
 
 export interface CommissionCalculationContext {

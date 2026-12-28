@@ -4,7 +4,11 @@ import {
   promiseAll,
 } from "@medusajs/framework/utils"
 import type { MedusaContainer } from "@medusajs/framework/types"
-import { ProductStatus } from "@mercurjs/types"
+import {
+  type IOfferModuleService,
+  MercurModules,
+  ProductStatus,
+} from "@mercurjs/types"
 
 import {
   type IndexedShape,
@@ -40,6 +44,14 @@ export type OfferVisibility = {
   graph: (filters: Record<string, unknown>) => Promise<Record<string, unknown>>
 }
 
+const productIdsOfSellers = (
+  scope: MedusaContainer,
+  sellerIds: string | string[]
+): Promise<string[]> =>
+  scope
+    .resolve<IOfferModuleService>(MercurModules.OFFER)
+    .listProductIdsOfSellers(Array.isArray(sellerIds) ? sellerIds : [sellerIds])
+
 export const getStoreOfferVisibility = (
   scope: MedusaContainer
 ): OfferVisibility => ({
@@ -53,6 +65,16 @@ export const getStoreOfferVisibility = (
       | string
       | string[]
       | undefined
+    const requestedSellerIds = filters.seller_id as
+      | string
+      | string[]
+      | undefined
+
+    const productIds =
+      requestedProductIds ??
+      (requestedSellerIds
+        ? await productIdsOfSellers(scope, requestedSellerIds)
+        : undefined)
 
     const [sellerIds, { data: products }] = await Promise.all([
       resolveVisibleSellerIds(scope),
@@ -61,7 +83,7 @@ export const getStoreOfferVisibility = (
         fields: ["id"],
         filters: {
           status: ProductStatus.PUBLISHED,
-          ...(requestedProductIds ? { id: requestedProductIds } : {}),
+          ...(productIds ? { id: productIds } : {}),
         },
       }),
     ])
@@ -113,9 +135,11 @@ export const listOffers = async <T = Record<string, unknown>>(
   // hundreds of milliseconds on a 500k-offer catalog. The index stays for
   // unscoped listings, where its filters and pagination earn their keep.
   const keyedByProduct = isPresent(filters.product_id)
+  const keyedBySeller = isPresent(filters.seller_id)
 
   if (
     !keyedByProduct &&
+    !keyedBySeller &&
     isIndexEngineEnabled(scope) &&
     isIndexable(indexFilters, INDEXED_OFFER) &&
     isOrderIndexable(pagination?.order, INDEXED_OFFER)

@@ -1,5 +1,8 @@
 import { AuthenticatedMedusaRequest, MedusaContainer } from "@medusajs/framework"
-import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+import {
+  ContainerRegistrationKeys,
+  MedusaError,
+} from "@medusajs/framework/utils"
 import { ProductCollectionDTO } from "@medusajs/types"
 
 import { getProductIdsAccessibleToSeller } from "../products/helpers"

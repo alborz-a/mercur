@@ -9823,7 +9823,10 @@
             "header": {
               "type": "string"
             },
-            "empty": {
+            "noRecordsTitle": {
+              "type": "string"
+            },
+            "noRecordsMessage": {
               "type": "string"
             },
             "enabled": {
@@ -12809,6 +12812,9 @@
           "type": "string"
         },
         "existingMemberHint": {
+          "type": "string"
+        },
+        "existingAccount": {
           "type": "string"
         },
         "backToLogin": {

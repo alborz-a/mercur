@@ -33,3 +33,5 @@
 | 5.4 | pass | ebb6776f2 | yes |
 | 5.5 | pass | ebb6776f2 | yes |
 | 5.V | pass | ebb6776f2 | yes |
+| seller-lock | restored, tests running | d304b2d41 | yes |
+| official-checks | restored, tests running | e5a288a78 | yes |

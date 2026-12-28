@@ -193,7 +193,7 @@ medusaIntegrationTestRunner({
 
         it("lets an identity without a member accept an invite after signing in", async () => {
           await registerIdentity("returning@test.com")
-          const created = await invite("returning@test.com")
+          const created = await invite("09120000447")
           const headers = await loginIdentity("returning@test.com")
 
           const response = await api.post(

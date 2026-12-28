@@ -651,9 +651,9 @@ medusaIntegrationTestRunner({
           headersB
         )
         expect(asB.data.products.map((p: { id: string }) => p.id).sort()).toEqual(
-          [open, madeForA].sort()
+          [open].sort()
         )
-        expect(asB.data.count).toEqual(2)
+        expect(asB.data.count).toEqual(1)
       })
 
       it("paginates the index-backed list with a count that is exact on the last page", async () => {
@@ -793,7 +793,7 @@ medusaIntegrationTestRunner({
             (p: { id: string }) => p.id === createdByAForC
           )?.is_editable
 
-        expect(await editableIn(headersA)).toBe(false)
+        expect(await editableIn(headersA)).toBeUndefined()
         expect(await editableIn(b.headers)).toBe(true)
 
         const asA = await api

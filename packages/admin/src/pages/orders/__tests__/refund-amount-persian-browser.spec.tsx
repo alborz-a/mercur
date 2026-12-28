@@ -49,6 +49,8 @@ vi.mock("react-router-dom", () => ({
 vi.mock("@mercurjs/dashboard-shared", () => ({
   // An operator whose role may refund.
   usePermissionGate: () => ({ denied: false }),
+  // Real hook returns (intent) => key; stub returns a fixed key.
+  useIdempotencyKey: () => () => "test-idempotency-key",
   isTomanCurrency: () => false,
   formatTomanAmount: String,
   getTomanLabel: () => "",

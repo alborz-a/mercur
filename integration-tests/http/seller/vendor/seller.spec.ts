@@ -1314,35 +1314,31 @@ medusaIntegrationTestRunner({
         })
       })
 
-      // Upstream (#1739) locks a suspended or terminated seller out of the whole
-      // Vendor API. In this fork a suspended store reads everything and writes
-      // only its way back (profile, documents, the reinstatement request,
-      // existing orders): the way back runs through this same API, so a blanket
-      // 403 would close it. The write refusals live in the project's own
-      // middleware; core does not lock the store out.
+      // Suspended and terminated sellers are locked out except GET /vendor/sellers/me.
       describe("Seller status enforcement", () => {
-        it("keeps a suspended seller reading the Vendor API and editing its own profile", async () => {
+        it("locks a suspended seller out of the Vendor API except its own profile", async () => {
           await api.post(`/admin/sellers/${sellerA.id}/suspend`, {}, adminHeaders)
 
-          const products = await api.get(`/vendor/products`, headersA)
-          expect(products.status).toEqual(200)
+          const products = await api
+            .get(`/vendor/products`, headersA)
+            .catch((e) => e.response)
+          expect(products.status).toEqual(403)
+          expect(products.data.message).toContain("suspended")
+
+          const update = await api
+            .post(`/vendor/sellers/me`, { name: "Renamed" }, headersA)
+            .catch((e) => e.response)
+          expect(update.status).toEqual(403)
 
           const me = await api.get(`/vendor/sellers/me`, headersA)
           expect(me.status).toEqual(200)
           expect(me.data.seller.status).toEqual("suspended")
 
-          const update = await api.post(
-            `/vendor/sellers/${sellerA.id}`,
-            { description: "Fixed what was asked" },
-            headersA
-          )
-          expect(update.status).toEqual(200)
-
           await api.post(`/admin/sellers/${sellerA.id}/unsuspend`, {}, adminHeaders)
           expect((await api.get(`/vendor/products`, headersA)).status).toEqual(200)
         })
 
-        it("keeps a terminated seller reading the Vendor API", async () => {
+        it("locks a terminated seller out of the Vendor API except its own profile", async () => {
           await api.post(`/admin/sellers/${sellerA.id}/suspend`, {}, adminHeaders)
           await api.post(
             `/admin/sellers/${sellerA.id}/terminate`,
@@ -1350,8 +1346,15 @@ medusaIntegrationTestRunner({
             adminHeaders
           )
 
-          const orders = await api.get(`/vendor/orders`, headersA)
-          expect(orders.status).toEqual(200)
+          const orders = await api
+            .get(`/vendor/orders`, headersA)
+            .catch((e) => e.response)
+          expect(orders.status).toEqual(403)
+          expect(orders.data.message).toContain("terminated")
+
+          const me = await api.get(`/vendor/sellers/me`, headersA)
+          expect(me.status).toEqual(200)
+          expect(me.data.seller.status).toEqual("terminated")
         })
 
         it("keeps a pending seller on the Vendor API", async () => {

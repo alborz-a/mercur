@@ -10,6 +10,7 @@ const src = (segment: string) =>
 export default defineConfig({
   resolve: {
     alias: {
+      "virtual:mercur/config": src("__tests__/mercur-config-stub.ts"),
       "@components": src("components"),
       "@hooks": src("hooks"),
       "@lib": src("lib"),

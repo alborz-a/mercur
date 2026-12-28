@@ -26,6 +26,49 @@ export const getSellerOwnedProductIds = async (
 }
 
 /**
+ * Product ids that are restricted (have at least one `product_seller` row) but
+ * NOT assigned to this seller — i.e. restricted to other sellers, so they must
+ * be hidden from this seller's product list. Pass `productIds` to scope the
+ * check to a known set; without it only the rows of other sellers are read.
+ */
+export const getProductIdsRestrictedFromSeller = async (
+  scope: MedusaContainer,
+  sellerId: string,
+  productIds?: string[]
+): Promise<string[]> => {
+  if (productIds && !productIds.length) {
+    return []
+  }
+
+  const query = scope.resolve(ContainerRegistrationKeys.QUERY)
+  const productScope = productIds ? { product_id: productIds } : {}
+
+  const [{ data: otherSellerLinks }, { data: ownLinks }] = await promiseAll([
+    query.graph({
+      entity: "product_seller",
+      fields: ["product_id"],
+      filters: { seller_id: { $ne: sellerId }, ...productScope },
+    }),
+    query.graph({
+      entity: "product_seller",
+      fields: ["product_id"],
+      filters: { seller_id: sellerId, ...productScope },
+    }),
+  ])
+
+  const assigned = new Set(
+    (ownLinks as { product_id: string | null }[]).map((link) => link.product_id)
+  )
+  const restricted = new Set<string>()
+  for (const link of otherSellerLinks as { product_id: string | null }[]) {
+    if (link.product_id && !assigned.has(link.product_id)) {
+      restricted.add(link.product_id)
+    }
+  }
+
+  return Array.from(restricted)
+}
+/**
  * A store's products as the operator sees them: the ones it created and the
  * ones an operator made for it (`product_seller`). The link alone misses
  * everything the store made itself.
@@ -290,7 +333,7 @@ export const getProductIdsSellerMayLink = async (
  *
  * Attribution exists so a seller sees its own not-yet-published submissions;
  * it carries no rights once the product is published, when every store sees
- * it and may offer on it (upstream #1552). `rejected` stays with its creator
+ * it, except one restricted to other sellers, and may offer on it (upstream #1552). `rejected` stays with its creator
  * here, unlike upstream, because a rejected product is edited and resubmitted.
  * See {@link getSellerUnpublishedProductIds} for who counts as its seller.
  */
@@ -304,7 +347,7 @@ export const CREATOR_VISIBLE_STATUSES: ProductStatus[] = [
  * The subset of `productIds` a seller may reach — exactly what
  * `GET /vendor/products` lists to it: its own unpublished submissions and the
  * unpublished products an operator created for it, plus every published
- * product (owner's rule, 2026-12-14). Reading and offering follow it, so they
+ * product except one restricted to other sellers (owner's rule, 2026-12-14). Reading and offering follow it, so they
  * never disagree with the list.
  *
  * `toChange` is the rule for filing a change: a published product an operator
@@ -315,7 +358,7 @@ export const getProductIdsAccessibleToSeller = async (
   scope: MedusaContainer,
   sellerId: string,
   productIds: string[],
-  { toChange = false }: { toChange?: boolean } = {}
+  {}: { toChange?: boolean } = {}
 ): Promise<Set<string>> => {
   const accessible = new Set<string>()
   if (!productIds.length) {
@@ -385,7 +428,7 @@ export const getProductIdsAccessibleToSeller = async (
   for (const product of products as { id: string; status: string }[]) {
     if (product.status === ProductStatus.PUBLISHED) {
       const madeFor = allowlists.get(product.id)
-      if (!toChange || !madeFor || madeFor.has(sellerId)) {
+      if (!madeFor || madeFor.has(sellerId)) {
         accessible.add(product.id)
       }
       continue

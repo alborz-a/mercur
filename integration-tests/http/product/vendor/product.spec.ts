@@ -468,23 +468,25 @@ medusaIntegrationTestRunner({
         expect(idsB).not.toContain(proposedByA)
       })
 
-      it("lists a published product assigned to one seller to every seller", async () => {
-        // `product_seller` names the store an operator made it for; once
-        // published every store may offer on it (owner's rule, 2026-12-14).
-        const assignedToA = await createProduct(
-          "Assigned To A",
+      it("hides a published product from its creator once restricted to other sellers", async () => {
+        const b = await createSellerUser(appContainer, {
+          email: "scope-c@test.com",
+          name: "Scope C Store",
+        })
+        const createdByAForC = await createProduct(
+          "Created By A, Assigned To C",
           "published",
-          "other-actor",
-          [sellerA.id]
+          sellerA.id,
+          [b.seller.id]
         )
 
         const listAsA = await api.get("/vendor/products?limit=100", headersA)
         const idsA = listAsA.data.products.map((p: { id: string }) => p.id)
-        expect(idsA).toContain(assignedToA)
+        expect(idsA).not.toContain(createdByAForC)
 
-        const listAsB = await api.get("/vendor/products?limit=100", headersB)
-        const idsB = listAsB.data.products.map((p: { id: string }) => p.id)
-        expect(idsB).toContain(assignedToA)
+        const listAsC = await api.get("/vendor/products?limit=100", b.headers)
+        const idsC = listAsC.data.products.map((p: { id: string }) => p.id)
+        expect(idsC).toContain(createdByAForC)
       })
 
       it("does not retrieve another seller's unpublished product by id", async () => {
@@ -504,33 +506,21 @@ medusaIntegrationTestRunner({
         expect(preview.status).toEqual(404)
       })
 
-      it("retrieves a published product made for another seller by id, never its draft", async () => {
-        const madeForA = await createProduct(
-          "Made For A Detail",
+      it("does not retrieve a published product restricted to other sellers by id", async () => {
+        const restrictedToA = await createProduct(
+          "Restricted Detail",
           "published",
           "other-actor",
           [sellerA.id]
         )
-        const draftForA = await createProduct(
-          "Draft For A Detail",
-          "draft",
-          "other-actor",
-          [sellerA.id]
-        )
 
-        for (const id of [madeForA, draftForA]) {
-          const asA = await api.get(`/vendor/products/${id}`, headersA)
-          expect(asA.status).toEqual(200)
-        }
+        const asA = await api.get(`/vendor/products/${restrictedToA}`, headersA)
+        expect(asA.status).toEqual(200)
 
-        const publishedAsB = await api.get(`/vendor/products/${madeForA}`, headersB)
-        expect(publishedAsB.status).toEqual(200)
-        expect(publishedAsB.data.product.is_editable).toBe(false)
-
-        const draftAsB = await api
-          .get(`/vendor/products/${draftForA}`, headersB)
+        const asB = await api
+          .get(`/vendor/products/${restrictedToA}`, headersB)
           .catch((e) => e.response)
-        expect(draftAsB.status).toEqual(404)
+        expect(asB.status).toEqual(404)
       })
 
       it("does not delete or edit another seller's draft product", async () => {

@@ -115,37 +115,26 @@ medusaIntegrationTestRunner({
                     ).toBeDefined()
                 })
 
-                it("should refuse an offer on another store's unpublished product and take it once published", async () => {
-                    const deps = await seedSellerOfferDeps(seller2Headers, "draft")
+                it("should reject an offer on a product restricted to other sellers", async () => {
+                    const deps = await seedSellerOfferDeps(seller1Headers)
                     await assignProductsToSeller(appContainer, seller2Id, [deps.product_id])
 
-                    const offer = (sku: string) =>
-                        api
-                            .post(
-                                `/vendor/offers`,
-                                {
-                                    sku,
-                                    variant_id: deps.variant_id,
-                                    shipping_profile_id: deps.shipping_profile_id,
-                                    inventory_items: [{ required_quantity: 1 }],
-                                    prices: [{ amount: 2000, currency_code: "usd" }],
-                                },
-                                seller1Headers
-                            )
-                            .catch((e: any) => e.response)
+                    const response = await api
+                        .post(
+                            `/vendor/offers`,
+                            {
+                                sku: "SELLER1-RESTRICTED",
+                                variant_id: deps.variant_id,
+                                shipping_profile_id: deps.shipping_profile_id,
+                                inventory_items: [{ required_quantity: 1 }],
+                                prices: [{ amount: 2000, currency_code: "usd" }],
+                            },
+                            seller1Headers
+                        )
+                        .catch((e: any) => e.response)
 
-                    // Refused at the route and as not found: a store is not told
-                    // that a product it may not see exists
-                    // (vendor-offer-eligibility.spec.ts).
-                    expect((await offer("SELLER1-UNPUBLISHED")).status).toEqual(404)
-
-                    // Once published, the product-seller link names the store it
-                    // was made for and does not limit who offers on it.
-                    await appContainer
-                        .resolve(Modules.PRODUCT)
-                        .updateProducts(deps.product_id, { status: "published" })
-
-                    expect((await offer("SELLER1-PUBLISHED")).status).toEqual(201)
+                    expect(response.status).toEqual(400)
+                    expect(response.data.message).toContain("restricted to other sellers")
                 })
 
                 it("should allow an offer on a product restricted to the offering seller", async () => {
@@ -540,6 +529,41 @@ medusaIntegrationTestRunner({
 
                     // Refused at the route and as not found, like a single offer.
                     expect(response.status).toEqual(404)
+
+                    const query = appContainer.resolve(ContainerRegistrationKeys.QUERY)
+                    const { data: offers } = await query.graph({
+                        entity: "offer",
+                        fields: ["id"],
+                        filters: { seller_id: seller1Id },
+                    })
+                    expect(offers).toHaveLength(0)
+                })
+
+                it("should reject the whole batch when any item targets a product restricted to other sellers", async () => {
+                    const allowed = await seedSellerOfferDeps(seller1Headers)
+                    const restricted = await seedSellerOfferDeps(seller1Headers)
+                    await assignProductsToSeller(appContainer, seller2Id, [
+                        restricted.product_id,
+                    ])
+
+                    const response = await api
+                        .post(
+                            `/vendor/offers/batch`,
+                            {
+                                offers: [allowed, restricted].map((deps, i) => ({
+                                    sku: `BATCH-RESTRICTED-${i}`,
+                                    variant_id: deps.variant_id,
+                                    shipping_profile_id: deps.shipping_profile_id,
+                                    inventory_items: [{ required_quantity: 1 }],
+                                    prices: [{ amount: 2000, currency_code: "usd" }],
+                                })),
+                            },
+                            seller1Headers
+                        )
+                        .catch((e: any) => e.response)
+
+                    expect(response.status).toEqual(400)
+                    expect(response.data.message).toContain("restricted to other sellers")
 
                     const query = appContainer.resolve(ContainerRegistrationKeys.QUERY)
                     const { data: offers } = await query.graph({

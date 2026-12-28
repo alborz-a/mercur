@@ -123,7 +123,7 @@ medusaIntegrationTestRunner({
         expect(response.data.offer.product_id).toEqual(product.id)
       })
 
-      it("lets another seller offer on a product assigned to one store", async () => {
+      it("refuses another seller an offer on a published product restricted to one store", async () => {
         const product = await createVendorProduct(api, owner.headers, {
           title: "Assigned Product",
           status: "published",
@@ -132,13 +132,12 @@ medusaIntegrationTestRunner({
 
         const response = await createOffer(other, product.variants[0].id)
 
-        expect(response.status).toEqual(201)
-        expect((await offersOf(other.id)).map((o) => o.product_id)).toEqual([
-          product.id,
-        ])
+        expect(response.status).toEqual(400)
+        expect(response.data.message).toContain("restricted to other sellers")
+        expect(await offersOf(other.id)).toEqual([])
       })
 
-      it("takes the same through the batch route", async () => {
+      it("refuses the whole batch when one item is a product restricted to one store", async () => {
         const open = await createVendorProduct(api, owner.headers, {
           title: "Open Product",
           status: "published",
@@ -154,10 +153,8 @@ medusaIntegrationTestRunner({
           assigned.variants[0].id,
         ])
 
-        expect(response.status).toEqual(201)
-        expect(
-          (await offersOf(other.id)).map((o) => o.product_id).sort()
-        ).toEqual([open.id, assigned.id].sort())
+        expect(response.status).toEqual(400)
+        expect(await offersOf(other.id)).toEqual([])
       })
 
       it("refuses a batch that names another store's draft, and writes nothing", async () => {

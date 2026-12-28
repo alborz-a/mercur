@@ -23,6 +23,7 @@ import {
 import {
   CREATOR_VISIBLE_STATUSES,
   ensureSellerCanAccessProduct,
+  getProductIdsRestrictedFromSeller,
   getSellerUnpublishedProductIds,
   sellerOwnsProduct,
 } from "./helpers"
@@ -87,6 +88,10 @@ const applySellerProductLinkFilter = async (
     req.scope,
     req.seller_context!.seller_id
   )
+  const restricted = await getProductIdsRestrictedFromSeller(
+    req.scope,
+    req.seller_context!.seller_id
+  )
 
   req.filterableFields ??= {}
   const existingAnd = (req.filterableFields.$and as object[] | undefined) ?? []
@@ -101,7 +106,7 @@ const applySellerProductLinkFilter = async (
           id: ownProductIds,
           status: { $in: CREATOR_VISIBLE_STATUSES },
         },
-        { status: ProductStatus.PUBLISHED },
+        { status: ProductStatus.PUBLISHED, id: { $nin: restricted } },
       ],
     },
   ]

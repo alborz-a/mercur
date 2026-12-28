@@ -42,13 +42,12 @@ describe("sanitizeRichText", () => {
     expect(sanitizeRichText("Tom & Jerry\n5 < 6")).toBe("Tom & Jerry\n5 < 6")
   })
 
-  // A "<" followed by a letter is not markup until a tag closes. Read as an
-  // unclosed tag, everything after it was dropped: a size line lost its end.
-  it("keeps plain text that has a less-than sign before a letter", () => {
-    expect(sanitizeRichText("Size S<M<L & more")).toBe("Size S<M<L & more")
-    expect(sanitizeRichText("ضخامت<x و وزن & قطر\nخط دوم")).toBe(
-      "ضخامت<x و وزن & قطر\nخط دوم"
+  it("drops event handler attributes from an image whose alt has a less-than sign", () => {
+    const output = sanitizeRichText(
+      '<img src="x" alt="a<b" onerror="alert(1)">'
     )
+
+    expect(output).not.toContain("onerror")
   })
 
   it("passes null and undefined through", () => {

@@ -65,28 +65,19 @@ medusaIntegrationTestRunner({
         expect(idsB).not.toContain(proposedByA.variants[0].id)
       })
 
-      it("lists variants of a published product made for another seller, never of its draft", async () => {
-        // `product_seller` names the store a product was made for; once
-        // published every store sees it and may offer on it.
-        const madeForB = await createVendorProduct(api, headersA, {
-          title: "Made For B",
+      it("hides variants of a published product restricted to other sellers", async () => {
+        const restrictedToB = await createVendorProduct(api, headersA, {
+          title: "Restricted To B",
           status: "published",
-          sku: "MADE-FOR-B",
+          sku: "RESTRICTED-B",
         })
-        await assignProductsToSeller(appContainer, sellerB.id, [madeForB.id])
-        const draftOfB = await createVendorProduct(api, headersB, {
-          title: "Draft Of B",
-          status: "draft",
-          sku: "DRAFT-OF-B",
-        })
+        await assignProductsToSeller(appContainer, sellerB.id, [restrictedToB.id])
 
         const idsA = await variantIds(headersA)
-        expect(idsA).toContain(madeForB.variants[0].id)
-        expect(idsA).not.toContain(draftOfB.variants[0].id)
+        expect(idsA).not.toContain(restrictedToB.variants[0].id)
 
         const idsB = await variantIds(headersB)
-        expect(idsB).toContain(madeForB.variants[0].id)
-        expect(idsB).toContain(draftOfB.variants[0].id)
+        expect(idsB).toContain(restrictedToB.variants[0].id)
       })
     })
   },

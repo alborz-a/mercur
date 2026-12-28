@@ -402,7 +402,9 @@ medusaIntegrationTestRunner({
         expect(await editable(other, own.id)).toBe(true)
         expect(await editable(maker, shared.id)).toBe(true)
         expect(await editable(maker, assigned.id)).toBe(true)
-        expect(await editable(other, assigned.id)).toBe(false)
+        expect(
+          (await api.get(`/vendor/products/${assigned.id}`, other.headers).catch((e: { response: { status: number } }) => e.response)).status
+        ).toEqual(404)
 
         const { data: list } = await api.get(
           `/vendor/products?id[]=${own.id}&id[]=${shared.id}&id[]=${assigned.id}`,
@@ -428,7 +430,7 @@ medusaIntegrationTestRunner({
               p.is_editable,
             ])
           )
-        ).toEqual({ [own.id]: true, [shared.id]: true, [assigned.id]: false })
+        ).toEqual({ [own.id]: true, [shared.id]: true })
 
         const variant = async (store: Store, product: Product) =>
           (

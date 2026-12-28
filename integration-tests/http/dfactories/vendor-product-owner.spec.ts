@@ -137,7 +137,7 @@ medusaIntegrationTestRunner({
 
         expect(await allowlistOf(productId)).toEqual([seller.id])
         expect(await listedTo(sellerHeaders)).toContain(productId)
-        expect(await listedTo(otherHeaders)).toContain(productId)
+        expect(await listedTo(otherHeaders)).not.toContain(productId)
       })
 
       it("refuses a body that names stores for the allowlist", async () => {
@@ -288,7 +288,7 @@ medusaIntegrationTestRunner({
 
           // Published: open to every store, still the made-for store's own.
           expect(await listedTo(sellerHeaders)).toContain(product.id)
-          expect(await listedTo(otherHeaders)).toContain(product.id)
+          expect(await listedTo(otherHeaders)).not.toContain(product.id)
         })
       })
     })

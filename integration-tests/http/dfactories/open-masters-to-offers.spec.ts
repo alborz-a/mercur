@@ -17,26 +17,16 @@ import { createSellerUser } from "../../helpers/create-seller-user"
 import { createShippingProfile } from "../../helpers/create-shipping-profile"
 
 /**
- * Owner's rule, 2026-12-14: any store may offer on any master product, and no
- * store may change another store's offer, price or stock.
- *
- * Until that rule a product the operator made for a store
- * (`POST /admin/products` with `seller_ids`, how the importer filed every
- * producer's catalogue) could be offered on by that store alone: the
- * `product_seller` row was a selling allowlist, so the supply store could sell
- * none of the producers' products. The row now only names the store the
- * product was made for, which sees it as a draft and changes it (owner's
- * decision, 2026-11-23). Once published, every store may offer on it.
- *
- * Owner, the same day: only approved masters are shown to the other stores or
- * take their offers. Approval is the operator publishing the product, so a
- * draft, a proposal or a rejected product stays with its maker, and a change
- * waiting for review is shown to no other store.
+ * Owner's rule (restored): a published product linked (`product_seller`) to one
+ * store is that store's. Other stores do not list it, read it (404), offer on
+ * it (404), see its pending change, or change it. The product's own store still
+ * reads and changes it, and its change waits for the operator. A product no
+ * store is linked to stays open to every store.
  *
  * Run with the product-request flag on, as in production, so even the maker's
- * change waits for the operator. A store that only offers files no change to
- * a product made for another store; a master a store made itself still takes
- * any store's request, as before.
+ * change waits for the operator. Tests 597 and 627 link the maker after the
+ * supplier's offer exists, because the restriction refuses that offer once the
+ * product is linked.
  */
 
 jest.setTimeout(180000)
@@ -130,17 +120,15 @@ medusaIntegrationTestRunner({
         makerOffer = (await createOffer(maker, master.variants[0].id, 1000)).data.offer
       })
 
-      it("lets a store list, read and offer on a master the operator made for another store", async () => {
-        const listed = await api.get(`/vendor/products?limit=100`, supplier.headers)
-        expect(ids(listed.data.products)).toContain(master.id)
+      it("refuses a store every list, read and offer on a master the operator made for another store", async () => {
+        expect(await listed(supplier, "limit=100")).not.toContain(master.id)
         const read = await call(api.get(`/vendor/products/${master.id}`, supplier.headers))
-        expect(read.status).toEqual(200)
+        expect(read.status).toEqual(404)
         const variants = await api.get(`/vendor/product-variants?limit=100`, supplier.headers)
-        expect(ids(variants.data.variants)).toContain(master.variants[0].id)
+        expect(ids(variants.data.variants)).not.toContain(master.variants[0].id)
 
         const single = await createOffer(supplier, master.variants[0].id, 2000)
-        expect(single.status).toEqual(201)
-        expect(single.data.offer.product_id).toEqual(master.id)
+        expect(single.status).toEqual(404)
 
         const second = await madeByOperatorFor(maker, "Second master", "published")
         const batch = await call(
@@ -150,7 +138,7 @@ medusaIntegrationTestRunner({
             supplier.headers
           )
         )
-        expect(batch.status).toEqual(201)
+        expect(batch.status).toEqual(404)
 
         const third = await madeByOperatorFor(maker, "Third master", "published")
         const { data } = await api.post(
@@ -167,7 +155,7 @@ medusaIntegrationTestRunner({
           },
           adminHeaders
         )
-        expect(data.results[0].outcome).toEqual("created")
+        expect(data.results[0].error?.code).toEqual("product_not_offerable")
       })
 
       it.each([
@@ -283,7 +271,7 @@ medusaIntegrationTestRunner({
         })
       })
 
-      it("shows the other stores only the approved version of a master while its maker's change waits", async () => {
+      it("hides a master the operator made for another store, its maker's pending change included", async () => {
         const asked = await call(
           api.post(
             `/vendor/products/${master.id}`,
@@ -300,20 +288,16 @@ medusaIntegrationTestRunner({
           (await api.get(`/vendor/products?${query}`, store.headers)).data.products.find(
             (product: { id: string }) => product.id === master.id
           )
-        const shown = (await api.get(`/vendor/products/${master.id}`, supplier.headers)).data.product
-
         expect({
-          title: shown.title,
-          description: shown.description,
-          preview: (await preview(supplier))?.id ?? null,
-          marked_pending: (await row(supplier, `id=${master.id}`)).pending_change,
+          read: (await call(api.get(`/vendor/products/${master.id}`, supplier.headers))).status,
+          preview: (await call(api.get(`/vendor/products/${master.id}/preview`, supplier.headers))).status,
+          listed: !!(await row(supplier, `id=${master.id}`)),
           in_pending_filter: !!(await row(supplier, "has_pending_change=true")),
           found_by_new_title: !!(await row(supplier, "q=Renamed")),
         }).toEqual({
-          title: "Producer master",
-          description: null,
-          preview: null,
-          marked_pending: null,
+          read: 404,
+          preview: 404,
+          listed: false,
           in_pending_filter: false,
           found_by_new_title: false,
         })
@@ -324,15 +308,18 @@ medusaIntegrationTestRunner({
         }).toEqual({ preview: changeId, marked_pending: { id: changeId }, in_pending_filter: true })
 
         await api.post(`/admin/product-changes/${changeId}/confirm`, {}, adminHeaders)
-        expect((await api.get(`/vendor/products/${master.id}`, supplier.headers)).data.product.title).toEqual(
+        expect((await api.get(`/vendor/products/${master.id}`, maker.headers)).data.product.title).toEqual(
           "Renamed by maker"
         )
+        expect((await call(api.get(`/vendor/products/${master.id}`, supplier.headers))).status).toEqual(404)
       })
 
-      it("refuses every write to another store's offer, price or stock", async () => {
-        const own = (await createOffer(supplier, master.variants[0].id, 2000)).data.offer
+      it("refuses every write to another store's offer, price or stock, and any offer on the master", async () => {
         const makerPrice = makerOffer.prices[0]
         const makerItem = makerOffer.inventory_items[0].id
+
+        const offerOnMaster = await createOffer(supplier, master.variants[0].id, 2000)
+        expect(offerOnMaster.status).toEqual(404)
 
         const update = await call(
           api.post(
@@ -342,16 +329,6 @@ medusaIntegrationTestRunner({
           )
         )
         expect(update.status).toEqual(404)
-
-        // The variant's one price set holds both offers' rows.
-        const throughOwnOffer = await call(
-          api.post(
-            `/vendor/offers/${own.id}`,
-            { prices: [{ id: makerPrice.id, amount: 1, currency_code: "usd" }] },
-            supplier.headers
-          )
-        )
-        expect(throughOwnOffer.status).toEqual(400)
 
         const stock = await call(
           api.post(
@@ -506,19 +483,19 @@ medusaIntegrationTestRunner({
         // The panel turns a product's actions off where `is_editable` is false.
         const seenBy = async (store: Store, productId: string) => {
           const [variant] = await products.listProductVariants({ product_id: productId })
-          const detail = await api.get(`/vendor/products/${productId}`, store.headers)
+          const detail = await call(api.get(`/vendor/products/${productId}`, store.headers))
           const list = await api.get(`/vendor/products?id=${productId}`, store.headers)
-          const variantRead = await api.get(
-            `/vendor/products/${productId}/variants/${variant.id}`,
-            store.headers
+          const variantRead = await call(
+            api.get(`/vendor/products/${productId}/variants/${variant.id}`, store.headers)
           )
           const change = await call(
             api.post(`/vendor/products/${productId}`, { title: "Asked rename" }, store.headers)
           )
           return {
-            detail: detail.data.product.is_editable,
+            detail: detail.status === 200 ? detail.data.product.is_editable : detail.status,
             list: list.data.products.map((row: { is_editable?: boolean }) => row.is_editable),
-            variant: variantRead.data.variant.is_editable,
+            variant:
+              variantRead.status === 200 ? variantRead.data.variant.is_editable : variantRead.status,
             change: change.status,
           }
         }
@@ -528,7 +505,7 @@ medusaIntegrationTestRunner({
           maker_on_master: await seenBy(maker, master.id),
           supplier_on_store_made: await seenBy(supplier, storeMade.id),
         }).toEqual({
-          supplier_on_master: { detail: false, list: [false], variant: false, change: 404 },
+          supplier_on_master: { detail: 404, list: [], variant: 404, change: 404 },
           maker_on_master: { detail: true, list: [true], variant: true, change: 202 },
           supplier_on_store_made: { detail: true, list: [true], variant: true, change: 202 },
         })
@@ -558,7 +535,7 @@ medusaIntegrationTestRunner({
         // Any store may ask to change a product another store made, but only its
         // own store links it, so the panel's link actions read `is_linkable`.
         const seenBy = async (store: Store, productId: string) => {
-          const detail = await api.get(`/vendor/products/${productId}`, store.headers)
+          const detail = await call(api.get(`/vendor/products/${productId}`, store.headers))
           const list = await api.get(`/vendor/products?id=${productId}`, store.headers)
           const link = await call(
             api.post(
@@ -567,9 +544,10 @@ medusaIntegrationTestRunner({
               store.headers
             )
           )
+          const found = detail.status === 200
           return {
-            editable: detail.data.product.is_editable,
-            detail: detail.data.product.is_linkable,
+            editable: found ? detail.data.product.is_editable : detail.status,
+            detail: found ? detail.data.product.is_linkable : detail.status,
             list: list.data.products.map((row: { is_linkable?: boolean }) => row.is_linkable),
             link: link.status,
           }
@@ -582,7 +560,7 @@ medusaIntegrationTestRunner({
           maker_on_store_made: await seenBy(maker, storeMade.id),
           supplier_on_unassigned: await seenBy(supplier, unassigned.id),
         }).toEqual({
-          supplier_on_master: { editable: false, detail: false, list: [false], link: 404 },
+          supplier_on_master: { editable: 404, detail: 404, list: [], link: 404 },
           maker_on_master: { editable: true, detail: true, list: [true], link: 200 },
           supplier_on_store_made: { editable: true, detail: false, list: [false], link: 404 },
           maker_on_store_made: { editable: true, detail: true, list: [true], link: 200 },
@@ -591,13 +569,22 @@ medusaIntegrationTestRunner({
       })
 
       it("keeps the maker from pulling the product from under another store's offer", async () => {
-        await createOffer(supplier, master.variants[0].id, 2000)
+        // Offered while unlinked, then linked to the maker: a linked product refuses other stores' offers.
+        const open = (
+          await api.post(
+            `/admin/products`,
+            { title: "Open master", status: "published", variants: [{ title: "Default" }] },
+            adminHeaders
+          )
+        ).data.product
+        await createOffer(supplier, open.variants[0].id, 2000)
+        await api.post(`/admin/products/${open.id}/sellers`, { add: [maker.id] }, adminHeaders)
 
-        const removed = await call(api.delete(`/vendor/products/${master.id}`, maker.headers))
+        const removed = await call(api.delete(`/vendor/products/${open.id}`, maker.headers))
         expect(removed.status).toEqual(400)
 
         const products = container.resolve<IProductModuleService>(Modules.PRODUCT)
-        expect((await products.retrieveProduct(master.id)).id).toEqual(master.id)
+        expect((await products.retrieveProduct(open.id)).id).toEqual(open.id)
       })
 
       it("keeps the maker from taking the product off a sales channel under another store's offer", async () => {
@@ -608,22 +595,28 @@ medusaIntegrationTestRunner({
           .createSalesChannels({ name: "Storefront" })
         const link = (body: object) =>
           call(api.post(`/vendor/sales-channels/${channel.id}/products`, body, maker.headers))
+        const open = (
+          await api.post(
+            `/admin/products`,
+            { title: "Open channel master", status: "published", variants: [{ title: "Default" }] },
+            adminHeaders
+          )
+        ).data.product
         const channelsOf = async () => {
           const { data } = await container.resolve(ContainerRegistrationKeys.QUERY).graph({
             entity: "product",
             fields: ["sales_channels.id"],
-            filters: { id: master.id },
+            filters: { id: open.id },
           })
           return ids((data[0] as { sales_channels?: { id: string }[] }).sales_channels ?? [])
         }
 
-        // Its own offer does not hold it.
-        expect((await link({ add: [master.id] })).status).toEqual(200)
-        expect((await link({ remove: [master.id] })).status).toEqual(200)
-        expect((await link({ add: [master.id] })).status).toEqual(200)
+        // Offered while unlinked, then linked to the maker (see the delete test above).
+        await createOffer(supplier, open.variants[0].id, 2000)
+        await api.post(`/admin/products/${open.id}/sellers`, { add: [maker.id] }, adminHeaders)
 
-        await createOffer(supplier, master.variants[0].id, 2000)
-        const removal = await link({ remove: [master.id] })
+        expect((await link({ add: [open.id] })).status).toEqual(200)
+        const removal = await link({ remove: [open.id] })
         expect({ status: removal.status, message: removal.data.message }).toEqual({
           status: 400,
           message: expect.stringContaining("is on sale by"),

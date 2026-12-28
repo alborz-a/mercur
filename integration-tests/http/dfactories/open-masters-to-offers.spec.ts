@@ -719,9 +719,9 @@ medusaIntegrationTestRunner({
           expect(answers.map((res, i) => [urls[i], res.status, leaked(res, secrets)])).toEqual(
             urls.map((url) => [url, 200, []])
           )
-          // The approved master stays in the other store's tree, and the maker
+          // The master restricted to the maker stays out of the other store's tree, and the maker
           // still finds its own proposals in its own.
-          expect(leaked(answers[1], [master.id])).toEqual([master.id])
+          expect(leaked(answers[1], [master.id])).toEqual([])
           expect(leaked(await call(api.get(urls[1], maker.headers)), [inChild.id, inParent.id])).toEqual([
             inChild.id,
             inParent.id,

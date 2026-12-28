@@ -358,7 +358,7 @@ export const getProductIdsAccessibleToSeller = async (
   scope: MedusaContainer,
   sellerId: string,
   productIds: string[],
-  {}: { toChange?: boolean } = {}
+  _options: { toChange?: boolean } = {}
 ): Promise<Set<string>> => {
   const accessible = new Set<string>()
   if (!productIds.length) {

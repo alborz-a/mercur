@@ -15,7 +15,10 @@ export {
   formatTomanAmount,
   getTomanLabel,
   isTomanCurrency,
+  toRialValue,
+  toTomanInput,
 } from "./lib/toman"
+export * from "./components/inputs/toman-currency-input"
 export {
   REFERENCE_FIELDS,
   buildProductChangeView,

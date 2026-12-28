@@ -23,6 +23,12 @@ import {
 import { useCombinedRefs } from "../../../../../hooks/use-combined-refs"
 import { currencies, CurrencyInfo } from "../../../../../lib/data/currencies"
 import { latinDigitInput } from "../../../../../lib/number-helper"
+import {
+  getTomanLabel,
+  isTomanCurrency,
+  toRialValue,
+  toTomanInput,
+} from "@mercurjs/dashboard-shared"
 import { getCustomShippingOptionPriceFieldName } from "../../utils/get-custom-shipping-option-price-field-info"
 import { useShippingOptionPrice } from "../shipping-option-price-provider"
 
@@ -84,6 +90,7 @@ export const ShippingOptionPriceCell = <TData, TValue = any>({
               field={props}
               inputProps={input}
               currencyInfo={currency}
+              isToman={isTomanCurrency(code)}
               onMeasureSymbol={measuredRef}
             />
           </DataGridCellContainer>
@@ -168,11 +175,13 @@ const Inner = ({
   onMeasureSymbol,
   inputProps,
   currencyInfo,
+  isToman,
 }: {
   field: ControllerRenderProps<any, string>
   onMeasureSymbol: (node: HTMLSpanElement) => void
   inputProps: InputProps
   currencyInfo: CurrencyInfo
+  isToman: boolean
 }) => {
   const { value, onChange: _, onBlur, ref, ...rest } = field
   const {
@@ -183,6 +192,9 @@ const Inner = ({
     ...attributes
   } = inputProps
 
+  // IRR: shown and typed in toman (one decimal); form value stays in rial.
+  const decimals = isToman ? 1 : currencyInfo.decimal_digits
+
   const formatter = useCallback(
     (value?: string | number) => {
       const ensuredValue =
@@ -190,16 +202,18 @@ const Inner = ({
 
       return formatValue({
         value: ensuredValue,
-        decimalScale: currencyInfo.decimal_digits,
+        decimalScale: decimals,
         disableGroupSeparators: true,
         decimalSeparator: ".",
         intlConfig: latinDigitInput.intlConfig,
       })
     },
-    [currencyInfo]
+    [decimals]
   )
 
-  const [localValue, setLocalValue] = useState<string | number>(value || "")
+  const [localValue, setLocalValue] = useState<string | number>(
+    (isToman ? toTomanInput(value) : value) || ""
+  )
 
   const handleValueChange: CurrencyInputProps["onValueChange"] = (
     value,
@@ -215,17 +229,17 @@ const Inner = ({
   }
 
   useEffect(() => {
-    let update = value
+    let update = isToman ? toTomanInput(value) : value
 
     // The component we use is a bit fidly when the value is updated externally
     // so we need to ensure a format that will result in the cell being formatted correctly
     // according to the users locale on the next render.
-    if (!isNaN(Number(value))) {
+    if (!isNaN(Number(update))) {
       update = formatter(update)
     }
 
     setLocalValue(update)
-  }, [value, formatter])
+  }, [value, formatter, isToman])
 
   const combinedRed = useCombinedRefs(inputRef, ref)
 
@@ -236,7 +250,7 @@ const Inner = ({
         aria-hidden
         ref={onMeasureSymbol}
       >
-        {currencyInfo.symbol_native}
+        {isToman ? getTomanLabel() : currencyInfo.symbol_native}
       </span>
       <CurrencyInput
         {...latinDigitInput}
@@ -251,11 +265,14 @@ const Inner = ({
           onBlur()
           onInputBlur()
 
-          onChange(localValue, value)
+          onChange(
+            isToman ? toRialValue(String(localValue)) : localValue,
+            value
+          )
         }}
         onFocus={onFocus}
-        decimalScale={currencyInfo.decimal_digits}
-        decimalsLimit={currencyInfo.decimal_digits}
+        decimalScale={decimals}
+        decimalsLimit={decimals}
         autoComplete="off"
         tabIndex={-1}
       />

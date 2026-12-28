@@ -2,12 +2,11 @@ import i18n from "i18next"
 
 /**
  * Medusa stores and charges IRR in rial, but every Iranian-facing surface reads
- * toman — rial ÷ 10. The storefront already divides on display, so a panel that
- * printed raw rial showed the producer a 10× discrepancy for the same price.
+ * toman — rial ÷ 10.
  *
- * Display-only on purpose: storage, payment-gateway payloads and any
- * server-side comparison stay in rial. Nothing here may be fed back into a
- * request body.
+ * Display and input: money inputs show and type toman (toTomanInput /
+ * toRialValue, used only inside the input components). Storage, form state,
+ * API payloads and validation stay in rial; nothing here may change them.
  */
 const RIAL_PER_TOMAN = 10
 
@@ -30,6 +29,57 @@ export const getTomanLabel = () => {
   return i18n.t("currencies.toman", { defaultValue: TOMAN_FALLBACK })
     ?? TOMAN_FALLBACK
 }
+
+type DecimalString = string | number | null | undefined
+
+/**
+ * Moves the decimal point of a plain decimal string by `places` (string only,
+ * no float maths). "-" sign kept; empty or undefined stays "".
+ */
+const shiftDecimal = (value: DecimalString, places: number): string => {
+  if (value === undefined || value === null) {
+    return ""
+  }
+
+  const text = String(value).trim()
+  const match = /^(-?)(\d*)(?:\.(\d*))?$/.exec(text)
+
+  if (!match) {
+    return text
+  }
+
+  const [, sign, intPart, fracPart = ""] = match
+  const digits = intPart + fracPart
+
+  if (digits === "") {
+    return text === "" ? "" : sign
+  }
+
+  const point = intPart.length + places
+
+  // Strips trailing fraction zeros ("10" → "1") and leading integer zeros ("05" → "5"); no locale rounding.
+  const finish = (out: string) =>
+    (out.includes(".") ? out.replace(/\.?0+$/, "") : out).replace(
+      /^(-?)0+(?=\d)/,
+      "$1"
+    )
+
+  if (point <= 0) {
+    return finish(`${sign}0.${"0".repeat(-point)}${digits}`)
+  }
+
+  if (point >= digits.length) {
+    return finish(`${sign}${digits}${"0".repeat(point - digits.length)}`)
+  }
+
+  return finish(`${sign}${digits.slice(0, point)}.${digits.slice(point)}`)
+}
+
+/** Stored rial string → toman string for an input, e.g. "15000" → "1500". */
+export const toTomanInput = (rial: DecimalString) => shiftDecimal(rial, -1)
+
+/** Toman string typed into an input → rial string for form state, e.g. "1500" → "15000". */
+export const toRialValue = (toman: DecimalString) => shiftDecimal(toman, 1)
 
 /** Rial amount → a complete, labelled toman string. Callers must not append a currency code. */
 export const formatTomanAmount = (amountInRials: number) => {

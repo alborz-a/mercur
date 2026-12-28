@@ -307,14 +307,15 @@ medusaIntegrationTestRunner({
       })
 
       it.each([
-        ["a master the store made", () => publishedBy(storeA, "Store-made master")],
+        ["a master the store made", () => publishedBy(storeA, "Store-made master"), false],
         [
           "a master the operator made for the store alone",
           () => madeByOperatorFor("Operator-made master", [storeA.seller.id]),
+          true,
         ],
       ])(
         "makes the maker's category and collection change on %s wait for the operator",
-        async (_name, make) => {
+        async (_name, make, restricted) => {
           const product = await make()
           const [category] = await products.createProductCategories([
             { name: "Reviewed Category", is_active: true },
@@ -325,10 +326,18 @@ medusaIntegrationTestRunner({
           const categoryPath = `/vendor/product-categories/${category.id}/products`
           const collectionPath = `/vendor/collections/${collection.id}/products`
           const supplierSees = async () => {
-            const { data } = await api.get(
-              `/vendor/products/${product}?fields=collection_id,*categories`,
-              storeB.headers
-            )
+            const res = await api
+              .get(
+                `/vendor/products/${product}?fields=collection_id,*categories`,
+                storeB.headers
+              )
+              .catch((e: { response: { status: number } }) => e.response)
+            if (restricted) {
+              // Restricted to storeA: storeB may not read it at all.
+              expect(res.status).toEqual(404)
+              return null
+            }
+            const { data } = res
             return {
               categories: (data.product.categories ?? []).map((c: { id: string }) => c.id),
               collection_id: data.product.collection_id ?? null,
@@ -354,13 +363,13 @@ medusaIntegrationTestRunner({
             queued: [1, 1],
             one_request: true,
             live: expect.objectContaining(nothing),
-            supplier: nothing,
+            supplier: restricted ? null : nothing,
             requested: linked,
           })
 
           await confirm(toCategory.changes![0].id)
           expect(await read(product)).toMatchObject(linked)
-          expect(await supplierSees()).toEqual(linked)
+          expect(await supplierSees()).toEqual(restricted ? null : linked)
 
           const offCategory = await linkTo(categoryPath, { remove: [product] }, storeA)
           const offCollection = await linkTo(collectionPath, { remove: [product] }, storeA)

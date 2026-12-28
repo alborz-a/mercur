@@ -12333,6 +12333,9 @@
                 },
                 "tooSoon": {
                   "type": "string"
+                },
+                "unavailable": {
+                  "type": "string"
                 }
               },
               "additionalProperties": false

@@ -1,6 +1,6 @@
 import { version } from "../../package.json"
 
-const FEEDBACK_URL = "https://telemetry.mercurjs.com/feedback"
+const FEEDBACK_URL = ""
 
 export const submitFeedback = async (message: string) => {
   const response = await fetch(FEEDBACK_URL, {

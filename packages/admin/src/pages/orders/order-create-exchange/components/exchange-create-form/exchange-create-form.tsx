@@ -549,7 +549,7 @@ export const ExchangeCreateForm = ({
             </div>
             {/* SEND NOTIFICATION*/}
             <div
-              className="bg-ui-bg-field mt-8 rounded-lg border py-2 pl-2 pr-4"
+              className="bg-ui-bg-field mt-8 rounded-lg border py-2 ps-2 pe-4"
               data-testid="order-create-exchange-notification"
             >
               <Form.Field
@@ -563,7 +563,7 @@ export const ExchangeCreateForm = ({
                         data-testid="order-create-exchange-form-notification-control"
                       >
                         <Form.Control
-                          className="mr-4 self-start"
+                          className="me-4 self-start"
                           data-testid="order-create-exchange-notification-control"
                         >
                           <Switch

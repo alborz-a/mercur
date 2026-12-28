@@ -90,7 +90,7 @@ const OuterComponent = ({
   }, [isAnchor, onOpenMediaModal, disabled])
 
   return (
-    <div className="absolute inset-y-0 right-4 z-[3] flex w-fit items-center justify-center opacity-0 transition-opacity group-hover/container:opacity-100">
+    <div className="absolute inset-y-0 end-4 z-[3] flex w-fit items-center justify-center opacity-0 transition-opacity group-hover/container:opacity-100">
       <button
         ref={buttonRef}
         type="button"

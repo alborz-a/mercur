@@ -181,7 +181,7 @@ export const OrderSummarySection = ({
                           id: `#${id?.slice(-7)}`,
                           returnType,
                         }),
-                        icon: <ArrowLongRight />,
+                        icon: <ArrowLongRight className="rtl:-scale-x-100" />,
                         to: `/orders/${order.id}/returns/${r.id}/receive`,
                       }
                     }),
@@ -313,7 +313,7 @@ const Header = ({
                         days: RETURN_POLICY_DAYS,
                       })
                     : undefined),
-                icon: <ArrowUturnLeft />,
+                icon: <ArrowUturnLeft className="rtl:-scale-x-100" />,
               },
               {
                 permission: "orders.returns:edit",
@@ -441,7 +441,7 @@ const Item = ({
           <div className="flex items-center justify-end gap-x-4">
             <Text size="small">
               {original_price !== price && (
-                <span className="line-through text-ui-fg-muted text-xs mr-1">
+                <span className="line-through text-ui-fg-muted text-xs me-1">
                   {getLocaleAmount(original_price, currencyCode)}
                 </span>
               )}
@@ -562,7 +562,7 @@ const ReturnBreakdownWithDamages = ({
 
         {item.note && (
           <Tooltip content={item.note}>
-            <DocumentText className="text-ui-tag-neutral-icon ml-1 inline" />
+            <DocumentText className="text-ui-tag-neutral-icon ms-1 inline" />
           </Tooltip>
         )}
 
@@ -579,7 +579,7 @@ const ReturnBreakdownWithDamages = ({
 
       <Text size="small" leading="compact" className="text-ui-fg-muted">
         {t("orders.returns.damagedItemReceived")}
-        <span className="ml-2">
+        <span className="ms-2">
           <ReturnInfoPopover orderReturn={orderReturn} />
         </span>
       </Text>
@@ -643,7 +643,7 @@ const ReturnBreakdown = ({
 
           {item.note && (
             <Tooltip content={item.note}>
-              <DocumentText className="text-ui-tag-neutral-icon ml-1 inline" />
+              <DocumentText className="text-ui-tag-neutral-icon ms-1 inline" />
             </Tooltip>
           )}
 
@@ -661,14 +661,14 @@ const ReturnBreakdown = ({
         {isRequested ? (
           <Text size="small" leading="compact" className="text-ui-fg-muted">
             {getRelativeDate(orderReturn.created_at)}
-            <span className="ml-2">
+            <span className="ms-2">
               <ReturnInfoPopover orderReturn={orderReturn} />
             </span>
           </Text>
         ) : (
           <Text size="small" leading="compact" className="text-ui-fg-muted">
             {t("orders.returns.itemReceived")}
-            <span className="ml-2">
+            <span className="ms-2">
               <ReturnInfoPopover orderReturn={orderReturn} />
             </span>
           </Text>
@@ -693,12 +693,12 @@ const Cost = ({
     <Text size="small" leading="compact">
       {label} {tooltip}
     </Text>
-    <div className="text-right">
+    <div className="text-end">
       <Text size="small" leading="compact">
         {secondaryValue}
       </Text>
     </div>
-    <div className="text-right">
+    <div className="text-end">
       <Text size="small" leading="compact">
         {value}
       </Text>
@@ -807,7 +807,7 @@ const CostBreakdown = ({
       />
 
       {isShippingOpen && (
-        <div className="flex flex-col gap-1 pl-5">
+        <div className="flex flex-col gap-1 ps-5">
           {(order.shipping_methods || [])
             .sort((m1, m2) =>
               (m1.created_at as string).localeCompare(m2.created_at as string)
@@ -880,14 +880,14 @@ const CostBreakdown = ({
             )}
           </div>
 
-          <div className="text-right">
+          <div className="text-end">
             <Text size="small" leading="compact">
               {getLocaleAmount(order.tax_total, order.currency_code)}
             </Text>
           </div>
         </div>
         {isTaxOpen && (
-          <div className="flex flex-col gap-1 pl-5">
+          <div className="flex flex-col gap-1 ps-5">
             {Object.entries(taxCodes).map(([code, total]) => {
               return (
                 <div
@@ -930,14 +930,14 @@ const CostBreakdown = ({
               />
             </div>
 
-            <div className="text-right">
+            <div className="text-end">
               <Text size="small" leading="compact">
                 {getLocaleAmount(commissionTotal, order.currency_code)}
               </Text>
             </div>
           </div>
           {isCommissionOpen && (
-            <div className="flex flex-col gap-1 pl-5">
+            <div className="flex flex-col gap-1 ps-5">
               {commission_lines.map((line) => {
                 const label = line.shipping_method_id
                   ? t("fields.shipping")

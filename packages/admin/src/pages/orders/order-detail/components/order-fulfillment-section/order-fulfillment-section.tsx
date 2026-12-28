@@ -14,7 +14,7 @@ import {
   Tooltip,
 } from "@medusajs/ui"
 import { isForbidden, useCan } from "@mercurjs/dashboard-shared"
-import { format } from "date-fns"
+import { formatPanelDate } from "@mercurjs/dashboard-shared"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
 import { Skeleton } from "../../../../../components/common/skeleton"
@@ -238,10 +238,7 @@ const Fulfillment = ({
         </Heading>
         <div className="flex items-center gap-x-4" data-testid={`order-fulfillment-${fulfillment.id}-status-container`}>
           <Tooltip
-            content={format(
-              new Date(statusTimestamp),
-              "dd MMM, yyyy, HH:mm:ss"
-            )}
+            content={formatPanelDate(statusTimestamp, "dateTimeSeconds")}
           >
             <StatusBadge color={statusColor} className="text-nowrap" data-testid={`order-fulfillment-${fulfillment.id}-status-badge`}>
               {statusText}

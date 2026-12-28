@@ -1,16 +1,12 @@
-import { format, formatDistance, sub } from "date-fns"
-import { enUS } from "date-fns/locale"
+import { formatDistance } from "date-fns"
+import { enUS, faIR } from "date-fns/locale"
 import { useTranslation } from "react-i18next"
 
-import { languages } from "../i18n/languages"
+import { formatPanelDate, isFaPanel, toFaDigits } from "@mercurjs/dashboard-shared"
 
-// TODO: We rely on the current language to determine the date locale. This is not ideal, as we use en-US for the english translation.
-// We either need to also have an en-GB translation or we need to separate the date locale from the translation language.
 export const useDate = () => {
   const { i18n } = useTranslation()
-
-  const locale =
-    languages.find((l) => l.code === i18n.language)?.date_locale || enUS
+  const language = i18n.language || "fa"
 
   const getFullDate = ({
     date,
@@ -18,31 +14,20 @@ export const useDate = () => {
   }: {
     date: string | Date
     includeTime?: boolean
-  }) => {
-    const ensuredDate = new Date(date)
-
-    if (isNaN(ensuredDate.getTime())) {
-      return ""
-    }
-
-    const timeFormat = includeTime ? "p" : ""
-
-    return format(ensuredDate, `PP ${timeFormat}`, {
-      locale,
-    })
-  }
+  }) => formatPanelDate(date, includeTime ? "dateTime" : "date", language)
 
   function getRelativeDate(date: string | Date): string {
-    const now = new Date()
-
-    return formatDistance(sub(new Date(date), { minutes: 0 }), now, {
+    const fa = isFaPanel(language)
+    const from = new Date(date)
+    if (Number.isNaN(from.getTime())) {
+      return ""
+    }
+    const text = formatDistance(from, new Date(), {
       addSuffix: true,
-      locale,
+      locale: fa ? faIR : enUS,
     })
+    return fa ? toFaDigits(text) : text
   }
 
-  return {
-    getFullDate,
-    getRelativeDate,
-  }
+  return { getFullDate, getRelativeDate }
 }

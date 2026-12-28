@@ -185,7 +185,7 @@ const Canvas = ({
     <div className="bg-ui-bg-subtle relative size-full overflow-hidden">
       <div className="flex size-full items-center justify-center p-6">
         <div className="relative inline-block max-h-full max-w-full">
-          <div className="absolute left-2 top-2 flex items-center gap-x-1">
+          <div className="absolute start-2 top-2 flex items-center gap-x-1">
             {media[curr].is_thumbnail && (
               <Tooltip content={t("collections.media.thumbnail")}>
                 <ThumbnailBadge />
@@ -261,7 +261,7 @@ const Preview = ({
           return (
             <button
               type="button"
-              aria-label="Media file input"
+              aria-label="انتخاب فایل رسانه"
               onClick={() => goTo(originalIndex)}
               className={clx(
                 "transition-fg size-7 overflow-hidden rounded-[4px] outline-hidden",

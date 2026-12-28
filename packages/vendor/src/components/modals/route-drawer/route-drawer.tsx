@@ -47,7 +47,7 @@ const Root: ComponentType<RouteDrawerProps> = ({ prev = "..", children }: RouteD
           <Drawer.Content
             aria-describedby={undefined}
             className={clx({
-              "!bg-ui-bg-disabled !inset-y-5 !right-5": stackedModalOpen,
+              "!bg-ui-bg-disabled !inset-y-5 !end-5": stackedModalOpen,
             })}
           >
             {children}

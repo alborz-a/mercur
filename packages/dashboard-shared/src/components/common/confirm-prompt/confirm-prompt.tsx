@@ -104,7 +104,7 @@ export const ConfirmPrompt = ({
             <Label size="small" weight="plus">
               {noteLabel}
               {noteOptional ? (
-                <span className="text-ui-fg-muted ml-1 font-normal">
+                <span className="text-ui-fg-muted ms-1 font-normal">
                   ({t("fields.optional")})
                 </span>
               ) : null}

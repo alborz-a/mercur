@@ -242,7 +242,7 @@ export const EditCollectionMediaForm = ({
                 </div>
               </div>
             </DndContext>
-            <div className="bg-ui-bg-base overflow-auto border-b px-6 py-4 lg:border-b-0 lg:border-l">
+            <div className="bg-ui-bg-base overflow-auto border-b px-6 py-4 lg:border-b-0 lg:border-s">
               <div className="flex flex-col gap-y-2">
                 <div className="flex flex-col gap-y-1">
                   <Text size="small" weight="plus" leading="compact">
@@ -318,7 +318,7 @@ const RoleBadges = ({ media }: { media: MediaField }) => {
     return null
   }
   return (
-    <div className="absolute left-2 top-2 flex items-center gap-x-1">
+    <div className="absolute start-2 top-2 flex items-center gap-x-1">
       {media.is_thumbnail && (
         <Tooltip content={t("collections.media.thumbnail")}>
           <ThumbnailBadge />
@@ -376,7 +376,7 @@ const MediaGridItem = ({
         {...listeners}
       />
       <div
-        className={clx("transition-fg absolute right-2 top-2 opacity-0", {
+        className={clx("transition-fg absolute end-2 top-2 opacity-0", {
           "group-focus-within:opacity-100 group-hover:opacity-100 group-focus:opacity-100":
             !isDragging && !checked,
           "opacity-100": checked,

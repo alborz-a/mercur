@@ -1,7 +1,7 @@
+import { JalaliDatePicker as DatePicker } from "@mercurjs/dashboard-shared"
 import { MagnifyingGlass, XMarkMini } from "@medusajs/icons"
 import {
   Button,
-  DatePicker,
   Divider,
   Heading,
   IconButton,

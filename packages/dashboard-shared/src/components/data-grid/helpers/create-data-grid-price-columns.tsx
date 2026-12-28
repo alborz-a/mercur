@@ -46,13 +46,13 @@ export const createDataGridPriceColumns = <
       );
 
       const translatedCurrencyName = t("fields.priceTemplate", {
-        regionOrCurrency: currency.toUpperCase(),
+        regionOrCurrency: currency.toLowerCase() === "irr" ? "ریال" : currency.toUpperCase(),
       });
 
       return columnHelper.column({
         id: `currency_prices.${currency}`,
         name: t("fields.priceTemplate", {
-          regionOrCurrency: currency.toUpperCase(),
+          regionOrCurrency: currency.toLowerCase() === "irr" ? "ریال" : currency.toUpperCase(),
         }),
         field: (context) => {
           const isReadyOnlyValue = isReadyOnly?.(context);

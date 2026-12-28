@@ -1,6 +1,7 @@
 import { createDataTableFilterHelper } from "@medusajs/ui"
 import { subDays, subMonths } from "date-fns"
 import { useMemo } from "react"
+import { startOfTehranDay } from "@mercurjs/dashboard-shared"
 import { useTranslation } from "react-i18next"
 
 import { useDate } from "../../../../hooks/use-date"
@@ -11,9 +12,7 @@ const useDateFilterOptions = () => {
   const { t } = useTranslation()
 
   const today = useMemo(() => {
-    const date = new Date()
-    date.setHours(0, 0, 0, 0)
-    return date
+    return startOfTehranDay()
   }, [])
 
   return useMemo(() => {

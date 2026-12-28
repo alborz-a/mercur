@@ -64,7 +64,7 @@ export const OrderActivityItem = ({
               <Text
                 size="small"
                 leading="compact"
-                className="text-ui-fg-subtle text-right"
+                className="text-ui-fg-subtle text-end"
               >
                 {getRelativeDate(timestamp)}
               </Text>

@@ -86,8 +86,8 @@ export const useCategoryTableColumns = () => {
                     className="text-ui-fg-subtle"
                   >
                     <TriangleRightMini
-                      className={clx({
-                        "rotate-90 transition-transform will-change-transform":
+                      className={clx("rtl:-scale-x-100", {
+                        "rotate-90 rtl:-rotate-90 transition-transform will-change-transform":
                           row.getIsExpanded(),
                       })}
                     />

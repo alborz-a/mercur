@@ -80,7 +80,7 @@ const Collapsible = ({
           type="button"
           size="small"
           variant="transparent"
-          className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover -ml-2"
+          className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover -ms-2"
           onClick={() => setIsExpanded((prev) => !prev)}
           aria-expanded={isExpanded}
           data-testid={dataTestId ? `${dataTestId}-toggle` : undefined}

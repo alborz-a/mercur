@@ -397,6 +397,16 @@ async function deliverOtp(
   code: string
 ): Promise<void> {
   const client = createSmsIrClient()
+  if (
+    process.env.NODE_ENV === "production" &&
+    !(process.env.SMSIR_API_KEY && OTP_TEMPLATE_ID)
+  ) {
+    await otp.discardOtp(otpId)
+    throw new MedusaError(
+      MedusaError.Types.NOT_ALLOWED,
+      "SMS_SIGN_IN_UNAVAILABLE"
+    )
+  }
   try {
     await client.sendVerify(phone, OTP_TEMPLATE_ID, [
       { name: OTP_PARAM_NAME, value: code },

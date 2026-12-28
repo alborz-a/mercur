@@ -191,7 +191,7 @@ export const EditVariantMediaForm = ({
               </div>
             </div>
 
-            <div className="border-ui-border-base bg-ui-bg-base hidden w-80 border-l lg:block">
+            <div className="border-ui-border-base bg-ui-bg-base hidden w-80 border-s lg:block">
               <div className="border-ui-border-base flex flex-col gap-y-1 border-b px-4 py-4">
                 <span className="text-ui-fg-base txt-compact-small-plus">
                   {t("products.media.availableImages")}
@@ -281,14 +281,14 @@ const MediaGridItem = ({
   return (
     <div className="shadow-elevation-card-rest hover:shadow-elevation-card-hover focus-visible:shadow-borders-focus bg-ui-bg-subtle-hover group relative aspect-square h-auto max-w-full overflow-hidden rounded-lg outline-hidden">
       {isThumbnail && (
-        <div className="absolute left-2 top-2">
+        <div className="absolute start-2 top-2">
           <Tooltip content={t("products.media.thumbnailTooltip")}>
             <ThumbnailBadge />
           </Tooltip>
         </div>
       )}
       <div
-        className={clx("transition-fg absolute right-2 top-2 opacity-0", {
+        className={clx("transition-fg absolute end-2 top-2 opacity-0", {
           "group-focus-within:opacity-100 group-hover:opacity-100 group-focus:opacity-100":
             !checked,
           "opacity-100": checked,
@@ -319,7 +319,7 @@ const UnassociatedImageItem = ({
   return (
     <button
       type="button"
-      aria-label="Variant media file input"
+      aria-label="انتخاب فایل رسانه"
       className="shadow-elevation-card-rest hover:shadow-elevation-card-hover focus-visible:shadow-borders-focus bg-ui-bg-subtle-hover group relative aspect-square h-auto max-w-full cursor-pointer overflow-hidden rounded-lg outline-hidden"
       onClick={onAdd}
     >

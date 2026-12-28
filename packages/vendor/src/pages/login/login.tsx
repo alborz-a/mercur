@@ -7,7 +7,6 @@ import { Trans, useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import * as z from "zod";
 
-import { AuthConsent } from "@components/common/auth-consent";
 import { WidgetZone } from "@mercurjs/dashboard-shared";
 import { Form } from "@components/common/form";
 import AvatarBox from "@components/common/logo-box/avatar-box";
@@ -49,7 +48,7 @@ const LoginHeader = () => {
 
   return (
     <div className="mb-6 flex flex-col">
-      <Heading>{t("login.title", { name: config.name ?? "Mercur" })}</Heading>
+      <Heading>{t("login.title", { name: config.name ?? "darkhast.ir" })}</Heading>
       <Text size="small" className="text-ui-fg-subtle">
         {t("login.hint")}
       </Text>
@@ -212,26 +211,70 @@ const LoginFooter = () => {
   );
 };
 
+const AuthMethods = ({
+  method,
+  onChange,
+}: {
+  method: "email" | "phone"
+  onChange: (method: "email" | "phone") => void
+}) => {
+  const { t } = useTranslation()
+
+  return (
+    <div className="mb-6 grid grid-cols-2 gap-2">
+      {(["email", "phone"] as const).map((m) => (
+        <Button
+          key={m}
+          type="button"
+          variant={m === method ? "primary" : "secondary"}
+          aria-pressed={m === method}
+          onClick={() => onChange(m)}
+          data-testid={`auth-method-${m}`}
+        >
+          {t(`login.method.${m}`)}
+        </Button>
+      ))}
+    </div>
+  )
+}
+
 const LoginContent = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [method, setMethod] = useState<"email" | "phone">("email");
 
-  // Phone (OTP) is the only sign-in method. The email/password LoginForm is
-  // kept (exported) but no longer rendered.
   return (
     <div className="mt-6">
       <LoginHeader />
-      <PhoneAuthForm
-        mode="login"
-        submitLabel={t("login.submit")}
-        onVerified={(phone) => {
-          setTimeout(() => {
-            navigate("/store-select", { replace: true, state: { phone } });
-          }, 800);
-        }}
-      />
-      {/* DFACTORIES: legal consent + Terms / Privacy links. */}
-      <AuthConsent i18nKey="login.consent" />
+      <AuthMethods method={method} onChange={setMethod} />
+      {method === "phone" ? (
+        <PhoneAuthForm
+          mode="login"
+          submitLabel={t("login.submit")}
+          onVerified={(phone) => {
+            setTimeout(() => {
+              navigate("/store-select", { replace: true, state: { phone } });
+            }, 800);
+          }}
+        />
+      ) : (
+        <>
+          <LoginForm />
+          <span className="text-ui-fg-muted txt-small mt-4 block">
+            <Trans
+              t={t}
+              i18nKey="login.forgotPassword"
+              components={[
+                <Link
+                  key="reset-password-link"
+                  to="/reset-password"
+                  className="text-ui-fg-interactive transition-fg hover:text-ui-fg-interactive-hover font-medium outline-hidden"
+                />,
+              ]}
+            />
+          </span>
+        </>
+      )}
     </div>
   );
 };

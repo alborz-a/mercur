@@ -1720,7 +1720,7 @@
       "title": "Visszatérítés létrehozása",
       "sendNotificationHint": "Értesítse a vásárlókat a létrehozott visszatérítésről.",
       "systemPayment": "Rendszerfizetés",
-      "systemPaymentDesc": "Az Ön fizetései közül egy vagy több rendszerfizetés. Vegye figyelembe, hogy a beszedéseket és visszatérítéseket a Mercur nem kezeli az ilyen fizetések esetében.",
+      "systemPaymentDesc": "Az Ön fizetései közül egy vagy több rendszerfizetés. Vegye figyelembe, hogy a beszedéseket és visszatérítéseket a darkhast.ir nem kezeli az ilyen fizetések esetében.",
       "error": {
         "amountToLarge": "Nem lehet többet visszatéríteni, mint az eredeti rendelési összeg.",
         "amountNegative": "A visszatérítési összegnek pozitív számnak kell lennie.",
@@ -3246,7 +3246,7 @@
       "createPublishableHeader": "Publikus API Kulcs Létrehozása",
       "createPublishableHint": "Hozzon létre egy új publikus API kulcsot, hogy korlátozza a kérések hatókörét meghatározott értékesítési csatornákra.",
       "createSecretHeader": "Titkos API Kulcs Létrehozása",
-      "createSecretHint": "Hozzon létre egy új titkos API kulcsot, hogy hozzáférjen a Mercur API-hoz hitelesített adminisztrátorként.",
+      "createSecretHint": "Hozzon létre egy új titkos API kulcsot, hogy hozzáférjen a darkhast.ir API-hoz hitelesített adminisztrátorként.",
       "secretKeyCreatedHeader": "Titkos Kulcs Létrehozva",
       "secretKeyCreatedHint": "Az új titkos kulcs létrehozva. Másolja és tárolja biztonságosan most. Ez az egyetlen alkalom, amikor megjelenik.",
       "copySecretTokenSuccess": "A titkos kulcs sikeresen másolva a vágólapra.",
@@ -3363,8 +3363,8 @@
     "emailTooltip": "Az email cím nem módosítható. Ha másik email címet szeretne használni, új meghívót kell küldeni.",
     "invalidInvite": "A meghívó érvénytelen vagy lejárt.",
     "successTitle": "Fiókja regisztrálva lett",
-    "successHint": "Kezdje el azonnal használni a Mercur Admin-t.",
-    "successAction": "Mercur Admin indítása",
+    "successHint": "Kezdje el azonnal használni a darkhast.ir Admin-t.",
+    "successAction": "darkhast.ir Admin indítása",
     "invalidTokenTitle": "Meghívó tokenje érvénytelen",
     "invalidTokenHint": "Próbáljon új meghívó linket kérni.",
     "passwordMismatch": "A jelszavak nem egyeznek",
@@ -3400,7 +3400,7 @@
   },
   "workflowExecutions": {
     "domain": "Munkafolyamatok",
-    "subtitle": "Tekintse meg és kövesse nyomon a munkafolyamat végrehajtásokat a Mercur alkalmazásában.",
+    "subtitle": "Tekintse meg és kövesse nyomon a munkafolyamat végrehajtásokat a darkhast.ir alkalmazásában.",
     "transactionIdLabel": "Tranzakció Azonosító",
     "workflowIdLabel": "Munkafolyamat Azonosító",
     "progressLabel": "Haladás",
@@ -4087,7 +4087,7 @@
         "accountNameRequired": "Kérjük, adja meg a számlatulajdonos nevét"
       },
       "preview": {
-        "title": "Üdvözöljük a Dfactoriesban",
+        "title": "Üdvözöljük a darkhast.irban",
         "description": "Egyablakos eladói portál az üzlete, termékei, rendelései és kifizetései kezeléséhez.",
         "placeholder": "Alkalmazás előnézete"
       }
@@ -4152,7 +4152,7 @@
   "auth": {
     "login": {
       "authenticationFailed": "Sikertelen hitelesítés",
-      "cloud": "Bejelentkezés Dfactoriesral"
+      "cloud": "Bejelentkezés darkhast.irral"
     }
   }
 }

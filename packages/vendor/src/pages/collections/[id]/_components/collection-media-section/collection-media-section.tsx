@@ -40,7 +40,7 @@ export const CollectionMediaSection = ({
                   className="size-full object-cover object-center"
                 />
                 {(image.is_thumbnail || image.is_banner) && (
-                  <div className="absolute left-2 top-2 flex items-center gap-x-1">
+                  <div className="absolute start-2 top-2 flex items-center gap-x-1">
                     {image.is_thumbnail && (
                       <Tooltip content={t("collections.media.thumbnail")}>
                         <ThumbnailBadge />

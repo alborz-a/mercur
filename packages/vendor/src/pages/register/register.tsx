@@ -8,7 +8,6 @@ import { Trans, useTranslation } from "react-i18next"
 import { Link, Navigate, useNavigate } from "react-router-dom"
 import config from "virtual:mercur/config"
 
-import { AuthConsent } from "@components/common/auth-consent"
 import { Form } from "@components/common/form"
 import AvatarBox from "@components/common/logo-box/avatar-box"
 import { PhoneAuthForm } from "@components/common/phone-auth-form/phone-auth-form"
@@ -28,9 +27,9 @@ const RegisterHeader = () => {
 
   return (
     <div className="mb-6 flex flex-col">
-      <Heading>{t("register.title", { name: config.name ?? "Mercur" })}</Heading>
+      <Heading>{t("register.title", { name: config.name ?? "darkhast.ir" })}</Heading>
       <Text size="small" className="text-ui-fg-subtle">
-        {t("register.hint", { name: config.name ?? "Mercur" })}
+        {t("register.hint", { name: config.name ?? "darkhast.ir" })}
       </Text>
     </div>
   )
@@ -176,9 +175,37 @@ const RegisterFooter = () => {
   )
 }
 
+const AuthMethods = ({
+  method,
+  onChange,
+}: {
+  method: "email" | "phone"
+  onChange: (method: "email" | "phone") => void
+}) => {
+  const { t } = useTranslation()
+
+  return (
+    <div className="mb-6 grid grid-cols-2 gap-2">
+      {(["email", "phone"] as const).map((m) => (
+        <Button
+          key={m}
+          type="button"
+          variant={m === method ? "primary" : "secondary"}
+          aria-pressed={m === method}
+          onClick={() => onChange(m)}
+          data-testid={`auth-method-${m}`}
+        >
+          {t(`login.method.${m}`)}
+        </Button>
+      ))}
+    </div>
+  )
+}
+
 const RegisterContent = () => {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const [method, setMethod] = useState<"email" | "phone">("email")
   const [firstName, setFirstName] = useState("")
   const [lastName, setLastName] = useState("")
   const [nameError, setNameError] = useState<string | null>(null)
@@ -198,11 +225,13 @@ const RegisterContent = () => {
     return true
   }
 
-  // Phone (OTP) is the only sign-up method. The email RegisterForm is kept
-  // (exported) but no longer rendered.
   return (
     <div className="mt-6">
       <RegisterHeader />
+      <AuthMethods method={method} onChange={setMethod} />
+      {method === "email" ? (
+        <RegisterForm />
+      ) : (
       <PhoneAuthForm
         mode="register"
         submitLabel={t("actions.continue")}
@@ -262,8 +291,7 @@ const RegisterContent = () => {
           })
         }}
       />
-      {/* DFACTORIES: legal consent + Terms / Privacy links. */}
-      <AuthConsent i18nKey="register.consent" />
+      )}
     </div>
   )
 }

@@ -219,7 +219,7 @@ export const EditProductForm = ({ product }: EditProductFormProps) => {
                           data-testid="product-edit-form-handle-wrapper"
                         >
                           <div
-                            className="absolute inset-y-0 left-0 z-10 flex w-8 items-center justify-center border-r"
+                            className="absolute inset-y-0 start-0 z-10 flex w-8 items-center justify-center border-e"
                             data-testid="product-edit-form-handle-prefix"
                           >
                             <Text
@@ -235,7 +235,7 @@ export const EditProductForm = ({ product }: EditProductFormProps) => {
                           <div data-testid="product-edit-form-handle-input-wrapper">
                             <Input
                               {...field}
-                              className="pl-10"
+                              className="ps-10"
                               data-testid="product-edit-form-handle-input"
                             />
                           </div>

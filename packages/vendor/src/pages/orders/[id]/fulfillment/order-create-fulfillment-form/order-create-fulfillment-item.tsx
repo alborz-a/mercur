@@ -118,7 +118,7 @@ export function OrderCreateFulfillmentItem({
             )}
           >
             <div className="flex flex-row items-center">
-              <div className="ml-4 flex items-center gap-x-2">
+              <div className="ms-4 flex items-center gap-x-2">
                 <Checkbox
                   checked={isSelected}
                   disabled={disabled}
@@ -159,7 +159,7 @@ export function OrderCreateFulfillmentItem({
                 </div>
 
                 <div className="flex flex-1 items-center gap-x-1">
-                  <div className="mr-2 block h-[16px] w-[2px] bg-gray-200" />
+                  <div className="me-2 block h-[16px] w-[2px] bg-gray-200" />
 
                   <div className="text-small flex flex-1 flex-col">
                     <span className="text-ui-fg-subtle font-medium">
@@ -171,7 +171,7 @@ export function OrderCreateFulfillmentItem({
                   </div>
 
                   <div className="flex flex-1 items-center gap-x-1">
-                    <div className="mr-2 block h-[16px] w-[2px] bg-gray-200" />
+                    <div className="me-2 block h-[16px] w-[2px] bg-gray-200" />
 
                     <div className="flex flex-col">
                       <span className="text-ui-fg-subtle font-medium">
@@ -192,7 +192,7 @@ export function OrderCreateFulfillmentItem({
                     <Form.Item>
                       <Form.Control>
                         <Input
-                          className="bg-ui-bg-base txt-small w-[50px] rounded-lg text-right [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                          className="bg-ui-bg-base txt-small w-[50px] rounded-lg text-end [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                           type="number"
                           {...field}
                           disabled={inputDisabled}
@@ -233,7 +233,7 @@ export function OrderCreateFulfillmentItem({
               </div>
             </div>
 
-            <Form.ErrorMessage className="flex justify-end pr-3 pb-2" />
+            <Form.ErrorMessage className="flex justify-end pe-3 pb-2" />
           </div>
         )
       }}

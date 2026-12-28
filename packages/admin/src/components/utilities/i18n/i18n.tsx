@@ -9,6 +9,8 @@ import {
 import { installApiErrorKeyTranslator } from "../../../i18n/api-error-keys";
 import { createLazyTranslationsBackend } from "../../../i18n/lazy-translations-backend";
 import translations, { lazyTranslations } from "../../../i18n/translations";
+import { installNativeDatePatch } from "../../../i18n/native-date-patch";
+import { installPersianDigitInput } from "../../../i18n/persian-digit-input";
 import { installZodErrorMap } from "../../../i18n/zod-error-map";
 import customI18nResources from "virtual:mercur/i18n";
 import config from "virtual:mercur/config";
@@ -87,6 +89,8 @@ export const I18n = () => {
 
   installApiErrorKeyTranslator();
   installZodErrorMap();
+  installNativeDatePatch();
+  installPersianDigitInput();
 
   return null;
 };

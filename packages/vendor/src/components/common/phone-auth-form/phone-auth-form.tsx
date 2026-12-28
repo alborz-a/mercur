@@ -85,6 +85,9 @@ export const PhoneAuthForm = ({
     if (!msg) {
       return msg
     }
+    if (msg.includes("SMS_SIGN_IN_UNAVAILABLE")) {
+      return t("login.phone.errors.unavailable")
+    }
     if (msg.includes("PHONE_NOT_REGISTERED")) {
       return t("login.phone.errors.notRegistered")
     }
@@ -221,7 +224,7 @@ export const PhoneAuthForm = ({
                   setError(null)
                   setResendIn(0)
                 }}
-                className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover text-left text-xs font-medium outline-none transition-fg disabled:opacity-50"
+                className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover text-start text-xs font-medium outline-none transition-fg disabled:opacity-50"
               >
                 {t("login.phone.changeNumber")}
               </button>

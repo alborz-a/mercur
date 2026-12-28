@@ -1,6 +1,7 @@
 import { Component, PencilSquare, Trash } from "@medusajs/icons";
 import { Container, Heading } from "@medusajs/ui";
 import { useTranslation } from "react-i18next";
+import { formatPanelDate } from "@mercurjs/dashboard-shared";
 
 import { ActionMenu } from "../../../../components/common/action-menu";
 import { SectionRow } from "../../../../components/common/section";
@@ -10,17 +11,8 @@ import { OfferDetail } from "../../common/types";
 
 type Props = { offer: OfferDetail };
 
-const formatDate = (value?: string | null) => {
-  if (!value) return "-";
-  try {
-    return new Intl.DateTimeFormat(undefined, {
-      dateStyle: "medium",
-      timeStyle: "short",
-    }).format(new Date(value));
-  } catch {
-    return "-";
-  }
-};
+const formatDate = (value?: string | null) =>
+  formatPanelDate(value, "dateTime") || "-";
 
 export const OfferGeneralSection = ({ offer }: Props) => {
   const { t } = useTranslation();

@@ -5,8 +5,8 @@ import { Trans } from "react-i18next";
 // i18n-driven (en + fa) and page-specific via `i18nKey`.
 //
 // `__STOREFRONT_URL__` is a build-time global injected by the consuming app's
-// Vite config (env-driven: localhost:3000 in dev, https://dfactories.com in
-// prod). `typeof` guard keeps it safe if a consumer doesn't define it (links
+// Vite config (env-driven: a local dev address in dev, the public storefront
+// address in prod). `typeof` guard keeps it safe if a consumer doesn't define it (links
 // fall back to same-origin relative paths).
 declare const __STOREFRONT_URL__: string;
 

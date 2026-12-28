@@ -93,7 +93,7 @@ export const OfferPricingSection = ({ offer }: Props) => {
           <Button
             onClick={() => setPageSize((p) => p + PAGE_STEP)}
             disabled={pageSize >= prices.length}
-            className="-mr-3 text-blue-500"
+            className="-me-3 text-blue-500"
             variant="transparent"
           >
             {t("actions.showMore")}

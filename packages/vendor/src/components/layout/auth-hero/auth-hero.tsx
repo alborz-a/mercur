@@ -269,7 +269,7 @@ export const AuthHero = ({ variant, currentStep = 0, steps }: AuthHeroProps) => 
 
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-0 h-[460px] w-[460px] -translate-x-1/2 rounded-full bg-black/[0.04] blur-[130px] dark:bg-white/[0.05]" />
-        <div className="absolute bottom-0 right-0 h-[360px] w-[360px] rounded-full bg-black/[0.03] blur-[120px] dark:bg-white/[0.035]" />
+        <div className="absolute bottom-0 end-0 h-[360px] w-[360px] rounded-full bg-black/[0.03] blur-[120px] dark:bg-white/[0.035]" />
       </div>
 
       {/* Readability scrim: dims the waves directly behind the copy while leaving

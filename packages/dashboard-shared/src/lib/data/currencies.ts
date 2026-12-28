@@ -310,7 +310,7 @@ export const currencies: Record<string, CurrencyInfo> = {
   IRR: {
     code: "IRR",
     name: "Iranian Rial",
-    symbol_native: "﷼",
+    symbol_native: "ریال",
     decimal_digits: 0,
   },
   ISK: {

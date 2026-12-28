@@ -30,7 +30,7 @@ import {
   usePrompt,
 } from "@medusajs/ui";
 import { DisplayExtensionZone } from "@mercurjs/dashboard-shared";
-import { format } from "date-fns";
+import { formatPanelDate } from "@mercurjs/dashboard-shared"
 import { Trans, useTranslation } from "react-i18next";
 
 type OrderPaymentSectionProps = {
@@ -110,7 +110,7 @@ const Refund = ({
 
   const RefundNoteIndicator = refund.note && (
     <Tooltip content={refund.note}>
-      <DocumentText className="ml-1 inline text-ui-tag-neutral-icon" />
+      <DocumentText className="ms-1 inline text-ui-tag-neutral-icon" />
     </Tooltip>
   );
 
@@ -124,7 +124,7 @@ const Refund = ({
               {t("orders.payment.refund")}
             </Text>
             <Text size="small" leading="compact">
-              {format(new Date(refund.created_at), "dd MMM, yyyy, HH:mm:ss")}
+              {formatPanelDate(refund.created_at, "dateTimeSeconds")}
             </Text>
           </div>
         </div>
@@ -238,7 +238,7 @@ const Payment = ({
             data-testid={`order-payment-${payment.id}-date`}
           >
             {payment.created_at
-              ? format(new Date(payment.created_at), "dd MMM, yyyy, HH:mm:ss")
+              ? formatPanelDate(payment.created_at, "dateTimeSeconds")
               : "-"}
           </Text>
         </div>
@@ -368,10 +368,7 @@ const CreditLine = ({
           </Text>
           <Text size="small" leading="compact">
             {creditLine.created_at
-              ? format(
-                  new Date(creditLine.created_at),
-                  "dd MMM, yyyy, HH:mm:ss",
-                )
+              ? formatPanelDate(creditLine.created_at, "dateTimeSeconds")
               : "-"}
           </Text>
         </div>

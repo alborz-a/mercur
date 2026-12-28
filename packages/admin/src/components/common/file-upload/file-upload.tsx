@@ -141,7 +141,7 @@ export const FileUpload = ({
         </div>
         <input
           hidden
-          aria-label="File upload"
+          aria-label="بارگذاری فایل"
           ref={inputRef}
           onChange={handleFileChange}
           type="file"
@@ -188,7 +188,7 @@ export const FileUpload = ({
       </button>
       <input
         hidden
-        aria-label="File upload"
+        aria-label="بارگذاری فایل"
         ref={inputRef}
         onChange={handleFileChange}
         type="file"

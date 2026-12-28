@@ -212,10 +212,10 @@ export const NumericInput = forwardRef<HTMLInputElement, NumericInputProps>(
           step={step}
           disabled={disabled}
           aria-invalid={ariaInvalid}
-          className={`w-full [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none ${hideControls ? "" : "pr-16"}`}
+          className={`w-full [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none ${hideControls ? "" : "pe-16"}`}
         />
         {!hideControls && (
-          <div className="absolute bottom-0 right-0 top-0 flex flex-row border-l border-ui-border-base">
+          <div className="absolute bottom-0 end-0 top-0 flex flex-row border-s border-ui-border-base">
             <button
               type="button"
               onClick={handleClick}
@@ -225,7 +225,7 @@ export const NumericInput = forwardRef<HTMLInputElement, NumericInputProps>(
               disabled={
                 disabled || (parseFloat(inputValue) || 0) <= min
               }
-              className="bg-ui-field flex h-full w-8 items-center justify-center border-r border-ui-border-base transition-colors hover:bg-ui-bg-field-hover disabled:cursor-not-allowed disabled:opacity-50"
+              className="bg-ui-field flex h-full w-8 items-center justify-center border-e border-ui-border-base transition-colors hover:bg-ui-bg-field-hover disabled:cursor-not-allowed disabled:opacity-50"
               aria-label={t("general.decrement")}
             >
               <Minus className="h-3 w-3 text-ui-fg-muted" />
@@ -239,7 +239,7 @@ export const NumericInput = forwardRef<HTMLInputElement, NumericInputProps>(
               disabled={
                 disabled || (parseFloat(inputValue) || 0) >= max
               }
-              className="bg-ui-field flex h-full w-8 items-center justify-center rounded-r-md transition-colors hover:bg-ui-bg-field-hover disabled:cursor-not-allowed disabled:opacity-50"
+              className="bg-ui-field flex h-full w-8 items-center justify-center rounded-e-md transition-colors hover:bg-ui-bg-field-hover disabled:cursor-not-allowed disabled:opacity-50"
               aria-label={t("general.increment")}
             >
               <Plus className="h-3 w-3 text-ui-fg-muted" />

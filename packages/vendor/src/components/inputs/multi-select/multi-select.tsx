@@ -221,10 +221,10 @@ const MultiSelect = forwardRef<HTMLDivElement, MultiSelectProps>(
                           size="2xsmall"
                           className="w-fit bg-ui-bg-base p-0"
                         >
-                          <span className="max-w-[200px] truncate text-ellipsis border-r border-ui-border-base px-1.5">
+                          <span className="max-w-[200px] truncate text-ellipsis border-e border-ui-border-base px-1.5">
                             {option?.label || "Unknown"}
                           </span>
-                          <XMarkMini className="mr-0.5 !text-ui-fg-base" />
+                          <XMarkMini className="me-0.5 !text-ui-fg-base" />
                         </Badge>
                       </button>
                     )
@@ -263,15 +263,15 @@ const MultiSelect = forwardRef<HTMLDivElement, MultiSelectProps>(
                     value={searchValue}
                     onChange={handleSearchChange}
                     placeholder={t("general.searchOptions")}
-                    className="w-full bg-transparent pr-8 shadow-none focus:!shadow-none"
+                    className="w-full bg-transparent pe-8 shadow-none focus:!shadow-none"
                     
                   />
                   {searchValue && (
                     <button
                       type="button"
                       onClick={handleClearSearch}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 transition-colors hover:bg-ui-bg-base-hover"
-                      aria-label="Clear search"
+                      className="absolute end-2 top-1/2 -translate-y-1/2 rounded-md p-1 transition-colors hover:bg-ui-bg-base-hover"
+                      aria-label="پاک کردن جستجو"
                     >
                       <XMarkMini className="h-4 w-4 text-ui-fg-muted" />
                     </button>

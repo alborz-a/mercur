@@ -30,9 +30,15 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       mercurDashboardPlugin({
-        medusaConfigPath: '../api/medusa-config.ts',
+        medusaConfigPath: '../panel-build-config.ts',
+        i18n: { defaultLanguage: 'fa' },
+        name: 'darkhast.ir',
+        logo: '/seller/logo.svg',
+        topbar: { feedback: false, version: false },
         ...(backendUrl ? { backendUrl } : {}),
       }),
+      // The panel calls the origin it is opened from; nothing is baked in.
+      { name: 'same-origin-api', config: () => ({ define: { __BACKEND_URL__: 'window.location.origin' } }) },
     ],
   }
 })

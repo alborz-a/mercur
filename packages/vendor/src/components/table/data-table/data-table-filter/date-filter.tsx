@@ -1,3 +1,4 @@
+import { startOfTehranDay } from "@mercurjs/dashboard-shared"
 import { EllipseMiniSolid } from "@medusajs/icons"
 import { Text, clx } from "@medusajs/ui"
 import isEqual from "lodash.isequal"
@@ -258,7 +259,7 @@ export const DateFilter = ({
   )
 }
 
-const today = new Date()
+const today = startOfTehranDay()
 today.setHours(0, 0, 0, 0)
 
 const usePresets = () => {

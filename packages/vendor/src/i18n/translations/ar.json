@@ -1721,7 +1721,7 @@
       "title": "إنشاء استرداد",
       "sendNotificationHint": "إخطار العملاء بالاسترداد المُنشأ.",
       "systemPayment": "الدفع بالنظام",
-      "systemPaymentDesc": "واحدة أو أكثر من دفعاتك هي دفعة نظام. كن على علم بأن الاستلام والاسترداد لا يتم التعامل معها بواسطة Mercur لمثل هذه الدفعات.",
+      "systemPaymentDesc": "واحدة أو أكثر من دفعاتك هي دفعة نظام. كن على علم بأن الاستلام والاسترداد لا يتم التعامل معها بواسطة darkhast.ir لمثل هذه الدفعات.",
       "error": {
         "amountToLarge": "لا يمكن استرداد أكثر من المبلغ الأصلي للطلب.",
         "amountNegative": "يجب أن يكون مبلغ الاسترداد رقمًا موجبًا.",
@@ -2824,7 +2824,7 @@
       "header": "تحرير الملف الشخصي",
       "languageHint": "اللغة التي تريد استخدامها في لوحة الإدارة. هذا لا يغير لغة متجرك.",
       "languagePlaceholder": "اختر اللغة",
-      "usageInsightsHint": "شارك رؤى الاستخدام وساعدنا في تحسين Mercur. يمكنك قراءة المزيد حول ما نجمعه وكيف نستخدمه في <0>التوثيق</0>."
+      "usageInsightsHint": "شارك رؤى الاستخدام وساعدنا في تحسين darkhast.ir. يمكنك قراءة المزيد حول ما نجمعه وكيف نستخدمه في <0>التوثيق</0>."
     },
     "toast": {
       "edit": "تم حفظ تغييرات الملف الشخصي"
@@ -3247,7 +3247,7 @@
       "createPublishableHeader": "إنشاء مفتاح API قابل للنشر",
       "createPublishableHint": "إنشاء مفتاح API قابل للنشر جديد لتحديد نطاق الطلبات إلى قنوات بيع محددة.",
       "createSecretHeader": "إنشاء مفتاح API سري",
-      "createSecretHint": "إنشاء مفتاح API سري جديد للوصول إلى API Mercur كمستخدم إداري مصادق.",
+      "createSecretHint": "إنشاء مفتاح API سري جديد للوصول إلى API darkhast.ir كمستخدم إداري مصادق.",
       "secretKeyCreatedHeader": "تم إنشاء المفتاح السري",
       "secretKeyCreatedHint": "تم إنشاء مفتاحك السري الجديد. انسخه واحفظه بأمان الآن. هذه هي المرة الوحيدة التي سيتم عرضها.",
       "copySecretTokenSuccess": "تم نسخ المفتاح السري إلى الحافظة.",
@@ -3344,7 +3344,7 @@
   },
   "login": {
     "forgotPassword": "نسيت كلمة المرور؟ - <0>إعادة تعيين</0>",
-    "title": "مرحبًا بك في مدوسا",
+    "title": "مرحبًا بك في darkhast.ir",
     "hint": "سجل الدخول للوصول إلى منطقة الحساب",
     "submit": "تسجيل الدخول",
     "sessionExpired": "انتهت صلاحية الجلسة",
@@ -3356,7 +3356,7 @@
     }
   },
   "invite": {
-    "title": "مرحبًا بك في مدوسا",
+    "title": "مرحبًا بك في darkhast.ir",
     "hint": "أنشئ حسابك أدناه",
     "backToLogin": "العودة إلى تسجيل الدخول",
     "createAccount": "إنشاء حساب",
@@ -3364,8 +3364,8 @@
     "emailTooltip": "لا يمكن تغيير بريدك الإلكتروني. إذا كنت ترغب في استخدام بريد إلكتروني آخر، يجب إرسال دعوة جديدة.",
     "invalidInvite": "الدعوة غير صالحة أو انتهت صلاحيتها.",
     "successTitle": "تم تسجيل حسابك بنجاح",
-    "successHint": "ابدأ باستخدام مدوسا الآن.",
-    "successAction": "ابدأ مدوسا",
+    "successHint": "ابدأ باستخدام darkhast.ir الآن.",
+    "successAction": "ابدأ darkhast.ir",
     "invalidTokenTitle": "رمز الدعوة غير صالح",
     "invalidTokenHint": "حاول طلب رابط دعوة جديد.",
     "passwordMismatch": "كلمات المرور غير متطابقة",
@@ -3401,7 +3401,7 @@
   },
   "workflowExecutions": {
     "domain": "تنفيذات سير العمل",
-    "subtitle": "عرض وتتبع تنفيذات سير العمل في تطبيق مدوسا الخاص بك.",
+    "subtitle": "عرض وتتبع تنفيذات سير العمل في تطبيق darkhast.ir الخاص بك.",
     "transactionIdLabel": "معرف المعاملة",
     "workflowIdLabel": "معرف سير العمل",
     "progressLabel": "التقدم",
@@ -3894,7 +3894,7 @@
       "manageEntities": "أدر الكيانات",
       "manageLocales": "أدر اللغات المحلية"
     },
-    "subtitle": "أدر ترجمات بياناتك في Mercur",
+    "subtitle": "أدر ترجمات بياناتك في darkhast.ir",
     "list": {
       "metrics": "{{translated}} من {{total}} ترجمة"
     },
@@ -4088,7 +4088,7 @@
         "accountNameRequired": "يرجى إدخال اسم الحساب"
       },
       "preview": {
-        "title": "مرحبًا بك في Dfactories",
+        "title": "مرحبًا بك في darkhast.ir",
         "description": "بوابة البائع الشاملة لإدارة متجرك ومنتجاتك وطلباتك ومدفوعاتك.",
         "placeholder": "معاينة التطبيق"
       }
@@ -4153,7 +4153,7 @@
   "auth": {
     "login": {
       "authenticationFailed": "فشلت المصادقة",
-      "cloud": "تسجيل الدخول باستخدام Dfactories"
+      "cloud": "تسجيل الدخول باستخدام darkhast.ir"
     }
   }
 }

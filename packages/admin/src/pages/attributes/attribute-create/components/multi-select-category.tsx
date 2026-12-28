@@ -131,7 +131,7 @@ export const MultiSelectCategory = ({
           )}
         </div>
         <span
-          className="flex h-full w-10 items-center justify-center border-l border-ui-border-base"
+          className="flex h-full w-10 items-center justify-center border-s border-ui-border-base"
           data-testid="attribute-form-category-multiselect-icon"
         >
           <TrianglesMini />
@@ -151,7 +151,7 @@ export const MultiSelectCategory = ({
               onClick={handleGoBack}
               data-testid="attribute-form-category-multiselect-back-button"
             >
-              <ArrowUturnLeft />
+              <ArrowUturnLeft className="rtl:-scale-x-100" />
               <Text data-testid="attribute-form-category-multiselect-back-text">
                 {getBackButtonText()}
               </Text>
@@ -177,17 +177,17 @@ export const MultiSelectCategory = ({
                   data-testid={`attribute-form-category-multiselect-item-${category.id}`}
                 >
                   <div
-                    className="relative mr-2 flex flex-1 items-center rounded-md px-2 py-1.5 hover:bg-ui-bg-base-hover"
+                    className="relative me-2 flex flex-1 items-center rounded-md px-2 py-1.5 hover:bg-ui-bg-base-hover"
                     data-testid={`attribute-form-category-multiselect-item-${category.id}-content`}
                   >
                     {isSelected && (
                       <span
-                        className="absolute left-3 top-1/2 h-1 w-1 -translate-y-1/2 rounded-full bg-ui-fg-base"
+                        className="absolute start-3 top-1/2 h-1 w-1 -translate-y-1/2 rounded-full bg-ui-fg-base"
                         data-testid={`attribute-form-category-multiselect-item-${category.id}-selected-indicator`}
                       />
                     )}
                     <Text
-                      className="ml-6"
+                      className="ms-6"
                       data-testid={`attribute-form-category-multiselect-item-${category.id}-name`}
                     >
                       {category.name}
@@ -200,7 +200,7 @@ export const MultiSelectCategory = ({
                       className="rounded-md p-2 hover:bg-ui-bg-base-hover"
                       data-testid={`attribute-form-category-multiselect-item-${category.id}-drill-down`}
                     >
-                      <TriangleRightMini className="mr-1" />
+                      <TriangleRightMini className="me-1 rtl:-scale-x-100" />
                     </div>
                   )}
                 </div>

@@ -299,7 +299,7 @@ export const EditProductMediaForm = ({ product }: ProductMediaViewProps) => {
               </div>
             </DndContext>
             <div
-              className="overflow-auto border-b bg-ui-bg-base px-6 py-4 lg:border-b-0 lg:border-l"
+              className="overflow-auto border-b bg-ui-bg-base px-6 py-4 lg:border-b-0 lg:border-s"
               data-testid="product-edit-media-form-upload-section"
             >
               <UploadMediaFormItem
@@ -464,7 +464,7 @@ const MediaGridItem = ({
     >
       {media.isThumbnail && (
         <div
-          className="absolute left-2 top-2"
+          className="absolute start-2 top-2"
           data-testid={
             dataTestId ? `${dataTestId}-thumbnail-badge-container` : undefined
           }
@@ -493,7 +493,7 @@ const MediaGridItem = ({
         data-testid={dataTestId ? `${dataTestId}-drag-handle` : undefined}
       />
       <div
-        className={clx("absolute right-2 top-2 opacity-0 transition-fg", {
+        className={clx("absolute end-2 top-2 opacity-0 transition-fg", {
           "group-focus-within:opacity-100 group-hover:opacity-100 group-focus:opacity-100":
             !isDragging && !checked,
           "opacity-100": checked,
@@ -537,7 +537,7 @@ export const MediaGridItemOverlay = ({
     >
       {media.isThumbnail && (
         <div
-          className="absolute left-2 top-2"
+          className="absolute start-2 top-2"
           data-testid={
             dataTestId ? `${dataTestId}-thumbnail-badge-container` : undefined
           }
@@ -550,7 +550,7 @@ export const MediaGridItemOverlay = ({
         </div>
       )}
       <div
-        className={clx("absolute right-2 top-2 opacity-0 transition-fg", {
+        className={clx("absolute end-2 top-2 opacity-0 transition-fg", {
           "opacity-100": checked,
         })}
         data-testid={

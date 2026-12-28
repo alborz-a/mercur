@@ -29,13 +29,13 @@ export const HandleInput: ComponentType<HandleInputProps> = forwardRef<
     }
   }, [prefix]);
 
-  const mergedStyle: CSSProperties = { ...style, paddingLeft };
+  const mergedStyle: CSSProperties = { ...style, paddingInlineStart: paddingLeft };
 
   return (
     <div className="relative">
       <div
         ref={prefixRef}
-        className="absolute inset-y-0 left-0 z-10 flex min-w-8 items-center justify-center border-r px-2.5"
+        className="absolute inset-y-0 start-0 z-10 flex min-w-8 items-center justify-center border-e px-2.5"
       >
         <Text
           className="text-ui-fg-muted"

@@ -150,13 +150,13 @@ function OrderEditItem({ item, currencyCode, orderId }: OrderEditItemProps) {
           </div>
 
           {isAddedItem && (
-            <Badge size="2xsmall" rounded="full" color="blue" className="mr-1" data-testid={`order-edit-item-${item.id}-new-badge`}>
+            <Badge size="2xsmall" rounded="full" color="blue" className="me-1" data-testid={`order-edit-item-${item.id}-new-badge`}>
               {t("general.new")}
             </Badge>
           )}
 
           {isItemRemoved ? (
-            <Badge size="2xsmall" rounded="full" color="red" className="mr-1" data-testid={`order-edit-item-${item.id}-removed-badge`}>
+            <Badge size="2xsmall" rounded="full" color="red" className="me-1" data-testid={`order-edit-item-${item.id}-removed-badge`}>
               {t("general.removed")}
             </Badge>
           ) : (
@@ -165,7 +165,7 @@ function OrderEditItem({ item, currencyCode, orderId }: OrderEditItemProps) {
                 size="2xsmall"
                 rounded="full"
                 color="orange"
-                className="mr-1"
+                className="me-1"
                 data-testid={`order-edit-item-${item.id}-modified-badge`}
               >
                 {t("general.modified")}
@@ -197,7 +197,7 @@ function OrderEditItem({ item, currencyCode, orderId }: OrderEditItemProps) {
             </Text>
           </div>
 
-          <div className="text-ui-fg-subtle txt-small mr-2 flex shrink-0" data-testid={`order-edit-item-${item.id}-total`}>
+          <div className="text-ui-fg-subtle txt-small me-2 flex shrink-0" data-testid={`order-edit-item-${item.id}-total`}>
             <MoneyAmountCell currencyCode={currencyCode} amount={item.total} />
           </div>
 
@@ -225,7 +225,7 @@ function OrderEditItem({ item, currencyCode, orderId }: OrderEditItemProps) {
                     : {
                         label: t("actions.undo"),
                         onClick: onRemoveUndo,
-                        icon: <ArrowUturnLeft />,
+                        icon: <ArrowUturnLeft className="rtl:-scale-x-100" />,
                       },
                 ].filter(Boolean),
               },

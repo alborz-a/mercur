@@ -11,7 +11,7 @@ import {
   toast,
   usePrompt,
 } from "@medusajs/ui"
-import { format } from "date-fns"
+import { formatPanelDate } from "@mercurjs/dashboard-shared"
 import { useTranslation } from "react-i18next"
 import { Link, useNavigate } from "react-router-dom"
 import { ActionMenu } from "@components/common/action-menu"
@@ -356,10 +356,7 @@ const Fulfillment = ({
         </Heading>
         <div className="flex items-center gap-x-4">
           <Tooltip
-            content={format(
-              new Date(statusTimestamp),
-              "dd MMM, yyyy, HH:mm:ss"
-            )}
+            content={formatPanelDate(statusTimestamp, "dateTimeSeconds")}
           >
             <StatusBadge color={statusColor} className="text-nowrap">
               {statusText}

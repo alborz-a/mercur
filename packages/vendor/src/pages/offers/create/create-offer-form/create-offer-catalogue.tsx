@@ -147,7 +147,7 @@ const Root = () => {
         search="autofocus"
       />
       <div className="bg-ui-bg-subtle border-t px-6 py-4">
-        <p className="border-ui-border-strong txt-small text-ui-fg-subtle border-l-2 pl-3">
+        <p className="border-ui-border-strong txt-small text-ui-fg-subtle border-s-2 ps-3">
           <span className="text-ui-fg-base font-medium">
             {t("offers.create.tipLabel")}
           </span>{" "}

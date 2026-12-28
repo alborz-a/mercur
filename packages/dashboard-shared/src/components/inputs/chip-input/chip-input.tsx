@@ -142,8 +142,8 @@ export const ChipInput = forwardRef<HTMLInputElement, ChipInputProps>(
             <AnimatePresence key={`${v}-${index}`}>
               <Badge
                 size="2xsmall"
-                className={clx("gap-x-0.5 pl-1.5 pr-1.5", {
-                  "transition-fg pr-1": showRemove,
+                className={clx("gap-x-0.5 ps-1.5 pe-1.5", {
+                  "transition-fg pe-1": showRemove,
                   "shadow-borders-focus": index === duplicateIndex,
                 })}
                 asChild
@@ -170,7 +170,7 @@ export const ChipInput = forwardRef<HTMLInputElement, ChipInputProps>(
           )
         })}
         <input
-          aria-label="Chip input"
+          aria-label="ورودی چندمقداری"
           className={clx(
             "caret-ui-fg-base text-ui-fg-base txt-compact-small flex-1 appearance-none bg-transparent",
             "disabled:text-ui-fg-disabled disabled:cursor-not-allowed",

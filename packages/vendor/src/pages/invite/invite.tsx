@@ -91,7 +91,7 @@ export const Invite = () => {
 
   return (
     <div className="flex h-dvh w-dvw overflow-hidden">
-      <div className="flex w-full flex-col lg:w-[584px] lg:shrink-0 h-full bg-ui-bg-base border-r border-ui-border-base overflow-y-auto">
+      <div className="flex w-full flex-col lg:w-[584px] lg:shrink-0 h-full bg-ui-bg-base border-e border-ui-border-base overflow-y-auto">
         <AnimatePresence mode="wait">
           {success && invite ? (
             <motion.div

@@ -216,7 +216,7 @@ export const ApiKeyCreateForm = ({ keyType }: ApiKeyCreateFormProps) => {
                   </Text>
                 </div>
                 <button
-                  className="flex size-8 appearance-none items-center justify-center border-l text-ui-fg-muted transition-fg hover:bg-ui-bg-base-hover active:bg-ui-bg-base-pressed active:text-ui-fg-subtle"
+                  className="flex size-8 appearance-none items-center justify-center border-s text-ui-fg-muted transition-fg hover:bg-ui-bg-base-hover active:bg-ui-bg-base-pressed active:text-ui-fg-subtle"
                   type="button"
                   onClick={() => setShowRedactedKey(!showRedactedKey)}
                   data-testid="secret-api-key-created-prompt-toggle-visibility-button"

@@ -57,7 +57,7 @@ export const ActivePayoutOnboardingSection = () => {
         background:
           "repeating-linear-gradient(-45deg, rgb(212, 212, 216, 0.15), rgb(212, 212, 216,.15) 10px, transparent 10px, transparent 20px)",
       }}
-      className="-m-4 mb-1 border-b border-l p-4"
+      className="-m-4 mb-1 border-b border-s p-4"
       data-testid="active-payout-onboarding-section"
     >
       <Container className="flex items-center justify-between p-0">

@@ -1,1 +1,1 @@
-export * from "./jalali-date-picker"
+export { JalaliDatePicker, type JalaliDatePickerProps } from "@mercurjs/dashboard-shared"

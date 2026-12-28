@@ -46,7 +46,7 @@ import {
   useCan,
   PermissionAction,
 } from "@mercurjs/dashboard-shared";
-import { format } from "date-fns";
+import { formatPanelDate } from "@mercurjs/dashboard-shared"
 import { ActionMenu } from "../../../../../components/common/action-menu/index.ts";
 import DisplayId from "../../../../../components/common/display-id/display-id.tsx";
 import { Thumbnail } from "../../../../../components/common/thumbnail/index.ts";
@@ -274,7 +274,7 @@ const Header = ({
                 label: t("orders.returns.create"),
                 to: `/orders/${order.id}/returns`,
                 permission: "orders.returns:edit",
-                icon: <ArrowUturnLeft />,
+                icon: <ArrowUturnLeft className="rtl:-scale-x-100" />,
                 disabledTooltip:
                   returnLock ??
                   (isOrderAwaitingAction(order)
@@ -569,12 +569,12 @@ const Cost = ({
     <Text size="small" leading="compact">
       {label} {tooltip}
     </Text>
-    <div className="text-right">
+    <div className="text-end">
       <Text size="small" leading="compact">
         {secondaryValue}
       </Text>
     </div>
-    <div className="text-right">
+    <div className="text-end">
       <Text size="small" leading="compact">
         {value}
       </Text>
@@ -664,7 +664,7 @@ const CostBreakdown = ({
       />
 
       {isShippingOpen && (
-        <div className="flex flex-col gap-1 pl-5">
+        <div className="flex flex-col gap-1 ps-5">
           {(order.shipping_methods || [])
             .sort((m1, m2) =>
               (m1.created_at as string).localeCompare(m2.created_at as string),
@@ -716,14 +716,14 @@ const CostBreakdown = ({
             )}
           </div>
 
-          <div className="text-right">
+          <div className="text-end">
             <Text size="small" leading="compact">
               {getLocaleAmount(order.original_tax_total, order.currency_code)}
             </Text>
           </div>
         </div>
         {isTaxOpen && (
-          <div className="flex flex-col gap-1 pl-5">
+          <div className="flex flex-col gap-1 ps-5">
             {Object.entries(taxCodes).map(([code, { total, rate }]) => {
               return (
                 <div
@@ -767,14 +767,14 @@ const CostBreakdown = ({
               />
             </div>
 
-            <div className="text-right">
+            <div className="text-end">
               <Text size="small" leading="compact">
                 {getLocaleAmount(commissionTotal, order.currency_code)}
               </Text>
             </div>
           </div>
           {isCommissionOpen && (
-            <div className="flex flex-col gap-1 pl-5">
+            <div className="flex flex-col gap-1 ps-5">
               {commission_lines.map((line) => {
                 const label = line.shipping_method_id
                   ? t("fields.shipping")
@@ -894,7 +894,7 @@ const DiscountAndTotalBreakdown = ({
         value={getLocaleAmount(order.discount_total, order.currency_code)}
       />
       {isDiscountOpen && (
-        <div className="flex flex-col gap-1 pl-5">
+        <div className="flex flex-col gap-1 ps-5">
           {discounts.map(({ type, total, codes }) => {
             return (
               <div
@@ -940,7 +940,7 @@ const DiscountAndTotalBreakdown = ({
             )}
           />
           {isCreditLinesOpen && (
-            <div className="flex flex-col gap-1 pl-5">
+            <div className="flex flex-col gap-1 ps-5">
               {creditLines.map((creditLine) => {
                 const prettyReference = creditLine.reference
                   ?.split("_")
@@ -966,20 +966,14 @@ const DiscountAndTotalBreakdown = ({
                         -
                       </span>
                       <Tooltip
-                        content={format(
-                          new Date(creditLine.created_at),
-                          "dd MMM, yyyy, HH:mm:ss",
-                        )}
+                        content={formatPanelDate(creditLine.created_at, "dateTimeSeconds")}
                       >
                         <Text
                           size="small"
                           leading="compact"
                           className="txt-small text-ui-fg-subtle"
                         >
-                          {format(
-                            new Date(creditLine.created_at),
-                            "dd MMM, yyyy",
-                          )}
+                          {formatPanelDate(creditLine.created_at, "date")}
                         </Text>
                       </Tooltip>
                       <span className="txt-small text-ui-fg-subtle mx-1">
@@ -1112,7 +1106,7 @@ const ReturnBreakdownWithDamages = ({
 
           {item?.note && (
             <Tooltip content={item.note}>
-              <DocumentText className="text-ui-tag-neutral-icon ml-1 inline" />
+              <DocumentText className="text-ui-tag-neutral-icon ms-1 inline" />
             </Tooltip>
           )}
 
@@ -1130,7 +1124,7 @@ const ReturnBreakdownWithDamages = ({
         <Text size="small" leading="compact" className="text-ui-fg-muted">
           {t(`orders.returns.damagedItemReceived`)}
 
-          <span className="ml-2">
+          <span className="ms-2">
             <ReturnInfoPopover orderReturn={orderReturn} />
           </span>
         </Text>
@@ -1190,7 +1184,7 @@ const ReturnBreakdown = ({
 
             {item?.note && (
               <Tooltip content={item.note}>
-                <DocumentText className="text-ui-tag-neutral-icon ml-1 inline" />
+                <DocumentText className="text-ui-tag-neutral-icon ms-1 inline" />
               </Tooltip>
             )}
 
@@ -1208,7 +1202,7 @@ const ReturnBreakdown = ({
           {orderReturn && isRequested && (
             <Text size="small" leading="compact" className="text-ui-fg-muted">
               {getRelativeDate(orderReturn.created_at)}
-              <span className="ml-2">
+              <span className="ms-2">
                 <ReturnInfoPopover orderReturn={orderReturn} />
               </span>
             </Text>
@@ -1218,7 +1212,7 @@ const ReturnBreakdown = ({
             <Text size="small" leading="compact" className="text-ui-fg-muted">
               {t(`orders.returns.itemReceived`)}
 
-              <span className="ml-2">
+              <span className="ms-2">
                 <ReturnInfoPopover orderReturn={orderReturn} />
               </span>
             </Text>

@@ -389,7 +389,7 @@ export const RulesFormField = ({
                 className="relative px-6 py-3"
                 data-testid={`rules-form-field-rule-${ruleType}-${index}-separator`}
               >
-                <div className="absolute bottom-0 left-[40px] top-0 z-[-1] w-px border-ui-border-strong bg-[linear-gradient(var(--border-strong)_33%,rgba(255,255,255,0)_0%)] bg-[length:1px_3px] bg-repeat-y"></div>
+                <div className="absolute bottom-0 start-[40px] top-0 z-[-1] w-px border-ui-border-strong bg-[linear-gradient(var(--border-strong)_33%,rgba(255,255,255,0)_0%)] bg-[length:1px_3px] bg-repeat-y"></div>
 
                 <Badge
                   size="2xsmall"
@@ -430,7 +430,7 @@ export const RulesFormField = ({
           <Button
             type="button"
             variant="transparent"
-            className="ml-2 inline-block text-ui-fg-muted hover:text-ui-fg-subtle"
+            className="ms-2 inline-block text-ui-fg-muted hover:text-ui-fg-subtle"
             onClick={() => {
               const indicesToRemove = fields
                 .map((field: any, index) => (field.required ? null : index))

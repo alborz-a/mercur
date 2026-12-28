@@ -60,7 +60,7 @@ export default function App() {
               >
                 <I18n />
                 <DirectionProvider>
-                  <I18nProvider>
+                  <I18nProvider locale="fa-IR">
                     <RouterProvider router={getRouter()} />
                   </I18nProvider>
                 </DirectionProvider>

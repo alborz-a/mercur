@@ -39,7 +39,7 @@ export const formatTomanAmount = (amountInRials: number) => {
       : 0
 
   const toman = new Intl.NumberFormat(i18n.language || "fa-IR", {
-    maximumFractionDigits: 0,
+    maximumFractionDigits: 1,
   }).format(safeAmount / RIAL_PER_TOMAN)
 
   return `${toman} ${getTomanLabel()}`

@@ -117,7 +117,7 @@ const Root = ({ currentTemplate }: PromotionDetailsTabProps) => {
 
           {currentTemplate?.titleKey && (
             <Badge
-              className="ml-2 align-middle"
+              className="ms-2 align-middle"
               color="grey"
               size="2xsmall"
               rounded="full"
@@ -372,7 +372,7 @@ const Root = ({ currentTemplate }: PromotionDetailsTabProps) => {
                     <Form.Control data-testid="promotion-create-form-shared-percentage-control">
                       <DeprecatedPercentageInput
                         key="shared-percentage"
-                        className="text-right"
+                        className="text-end"
                         min={0}
                         max={100}
                         {...field}
@@ -619,7 +619,7 @@ const Root = ({ currentTemplate }: PromotionDetailsTabProps) => {
                       ) : (
                         <DeprecatedPercentageInput
                           key="amount"
-                          className="text-right"
+                          className="text-end"
                           min={0}
                           max={100}
                           {...field}

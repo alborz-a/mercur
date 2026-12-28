@@ -1,6 +1,6 @@
+import { JalaliDatePicker as DatePicker } from "@mercurjs/dashboard-shared"
 import {
   CurrencyInput,
-  DatePicker,
   Divider,
   Heading,
   Input,

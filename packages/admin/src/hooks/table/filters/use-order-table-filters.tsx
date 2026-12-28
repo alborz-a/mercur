@@ -158,8 +158,8 @@ export const useOrderTableFilters = (): Filter[] => {
   // }
 
   const dateFilters: Filter[] = [
-    { label: "Created At", key: "created_at" },
-    { label: "Updated At", key: "updated_at" },
+    { label: "تاریخ ایجاد", key: "created_at" },
+    { label: "تاریخ به‌روزرسانی", key: "updated_at" },
   ].map((f) => ({
     key: f.key,
     label: f.label,

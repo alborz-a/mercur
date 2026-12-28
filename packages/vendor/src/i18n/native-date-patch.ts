@@ -53,7 +53,7 @@ export const installNativeDatePatch = () => {
       locales?: Intl.LocalesArgument,
       options?: Intl.DateTimeFormatOptions,
     ): string {
-      if (i18n.language === "fa" && isUnsetLocale(locales)) {
+      if ((i18n.resolvedLanguage || i18n.language || "").startsWith("fa") && isUnsetLocale(locales)) {
         return original.call(this, FA_LOCALE, {
           timeZone: TEHRAN_TZ,
           ...(options ?? {}),

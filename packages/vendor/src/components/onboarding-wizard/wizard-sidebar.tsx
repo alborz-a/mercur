@@ -22,7 +22,7 @@ export const WizardSidebar = ({
   const { t } = useTranslation();
 
   return (
-    <div className="flex w-full flex-col lg:w-[584px] lg:shrink-0 h-full bg-ui-bg-base border-r border-ui-border-base overflow-y-auto">
+    <div className="flex w-full flex-col lg:w-[584px] lg:shrink-0 h-full bg-ui-bg-base border-e border-ui-border-base overflow-y-auto">
       <div className="flex flex-1 flex-col p-8 lg:px-14 lg:py-12">
         {showBack && onBack && (
           <button
@@ -30,7 +30,7 @@ export const WizardSidebar = ({
             onClick={onBack}
             className="txt-compact-small text-ui-fg-base flex items-center gap-x-0.5 font-medium transition-colors hover:text-ui-fg-subtle self-start mb-6"
           >
-            <ChevronLeft className="size-4" />
+            <ChevronLeft className="size-4 rtl:-scale-x-100" />
             <span>{t("actions.back")}</span>
           </button>
         )}

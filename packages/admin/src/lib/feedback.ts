@@ -1,6 +1,6 @@
 import { version } from "../../package.json"
 
-const FEEDBACK_URL = "https://telemetry.mercurjs.com/feedback"
+const FEEDBACK_URL = ""
 
 // Off unless the project calls `enableFeedback()` before it renders `App`:
 // the box sends what the operator typed, and the page they were on, to

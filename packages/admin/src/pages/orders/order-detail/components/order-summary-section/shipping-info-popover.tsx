@@ -40,7 +40,7 @@ function ShippingInfoPopover({ shippingMethod }: ShippingInfoPopoverProps) {
         </Badge>
       }
     >
-      <InformationCircleSolid className="inline-block text-ui-fg-muted ml-1" />
+      <InformationCircleSolid className="inline-block text-ui-fg-muted ms-1" />
     </Tooltip>
   )
 }

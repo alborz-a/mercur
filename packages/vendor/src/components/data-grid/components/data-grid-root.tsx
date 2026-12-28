@@ -111,9 +111,9 @@ const getCommonPinningStyles = <TData,>(
     width: column.getSize(),
     zIndex: isPinned ? 1 : 0,
     borderBottom: isPinned ? `1px solid ${BORDER_COLOR}` : undefined,
-    borderRight: isPinned ? `1px solid ${BORDER_COLOR}` : undefined,
-    left: isPinned === "left" ? `${column.getStart("left")}px` : undefined,
-    right: isPinned === "right" ? `${column.getAfter("right")}px` : undefined,
+    borderInlineEnd: isPinned ? `1px solid ${BORDER_COLOR}` : undefined,
+    insetInlineStart: isPinned === "left" ? `${column.getStart("left")}px` : undefined,
+    insetInlineEnd: isPinned === "right" ? `${column.getAfter("right")}px` : undefined,
   }
 }
 
@@ -184,6 +184,7 @@ export const DataGridRoot = <
     getSubRows,
     getCoreRowModel: getCoreRowModel(),
     columnResizeMode: "onChange",
+    columnResizeDirection: document.documentElement.dir === "rtl" ? "rtl" : "ltr",
     defaultColumn: {
       size: 200,
       maxSize: 400,
@@ -311,6 +312,7 @@ export const DataGridRoot = <
     estimateSize: (index) => visibleColumns[index].getSize(),
     getScrollElement: () => containerRef.current,
     horizontal: true,
+    isRtl: document.documentElement.dir === "rtl",
     overscan: 3,
     rangeExtractor: (range) => {
       const startIndex = range.startIndex
@@ -742,7 +744,7 @@ export const DataGridRoot = <
                             width: header.getSize(),
                             ...getCommonPinningStyles(header.column),
                           }}
-                          className="bg-ui-bg-base txt-compact-small-plus flex items-center border-b border-r px-4 py-2.5"
+                          className="bg-ui-bg-base txt-compact-small-plus flex items-center border-b border-e px-4 py-2.5"
                         >
                           {header.isPlaceholder
                             ? null
@@ -1001,7 +1003,7 @@ const DataGridCell = <TData,>({
       data-row-index={rowIndex}
       data-column-index={columnIndex}
       className={clx(
-        "relative flex items-stretch border-b border-r p-0 outline-hidden"
+        "relative flex items-stretch border-b border-e p-0 outline-hidden"
       )}
       tabIndex={-1}
     >
@@ -1015,7 +1017,7 @@ const DataGridCell = <TData,>({
           <div
             onMouseDown={onDragToFillStart}
             className={clx(
-              "bg-ui-fg-interactive absolute bottom-0 right-0 z-[3] size-1.5 cursor-ns-resize",
+              "bg-ui-fg-interactive absolute bottom-0 end-0 z-[3] size-1.5 cursor-ns-resize",
               {
                 "cursor-nwse-resize": multiColumnSelection,
               }
@@ -1170,9 +1172,9 @@ const DataGridRowSkeleton = ({
           <div
             key={`skeleton-cell-${vc.index}`}
             role="gridcell"
-            aria-label="Cell input"
+            aria-label="ورودی خانه"
             style={{ width: vc.size }}
-            className="relative flex items-center border-b border-r p-0 outline-hidden"
+            className="relative flex items-center border-b border-e p-0 outline-hidden"
           >
             <div className="flex h-full w-full items-center px-4">
               <div className="bg-ui-bg-component h-4 w-3/4 animate-pulse rounded-sm" />

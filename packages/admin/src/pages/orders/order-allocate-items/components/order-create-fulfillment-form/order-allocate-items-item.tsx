@@ -138,7 +138,7 @@ export function OrderAllocateItemsItem({
                   </span>
                 )}
                 {hasInventoryKit && (
-                  <Component className="text-ui-fg-muted ml-2 overflow-visible pt-[2px]" />
+                  <Component className="text-ui-fg-muted ms-2 overflow-visible pt-[2px]" />
                 )}
               </div>
               <Text as="div" className="text-ui-fg-subtle txt-small">
@@ -169,7 +169,7 @@ export function OrderAllocateItemsItem({
                       !hasInventoryKit &&
                       firstLinkId &&
                       quantityField[`${item.id}-${firstLinkId}`] && (
-                        <span className="text-ui-fg-error txt-small ml-1">
+                        <span className="text-ui-fg-error txt-small ms-1">
                           -
                           {quantityField[`${item.id}-${firstLinkId}`]}
                         </span>
@@ -196,7 +196,7 @@ export function OrderAllocateItemsItem({
           <div className="flex items-center gap-3">
             <div className="bg-ui-border-strong block h-[12px] w-[1px]" />
 
-            <div className="text-ui-fg-subtle txt-small mr-2 flex flex-row items-center gap-2">
+            <div className="text-ui-fg-subtle txt-small me-2 flex flex-row items-center gap-2">
               <Form.Field
                 control={form.control}
                 name={
@@ -214,7 +214,7 @@ export function OrderAllocateItemsItem({
                     <Form.Item>
                       <Form.Control>
                         <Input
-                          className="bg-ui-bg-base txt-small w-[46px] rounded-lg text-right [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                          className="bg-ui-bg-base txt-small w-[46px] rounded-lg text-end [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                           type="number"
                           {...field}
                           disabled={!locationId}
@@ -316,7 +316,7 @@ export function OrderAllocateItemsItem({
                       {location?.available_quantity || "-"}
                       {location?.available_quantity &&
                         quantityField[quantityKey] && (
-                          <span className="text-ui-fg-error txt-small ml-1">
+                          <span className="text-ui-fg-error txt-small ms-1">
                             -{quantityField[quantityKey]}
                           </span>
                         )}
@@ -340,7 +340,7 @@ export function OrderAllocateItemsItem({
                 <div className="flex items-center gap-3">
                   <div className="bg-ui-border-strong block h-[12px] w-[1px]" />
 
-                  <div className="text-ui-fg-subtle txt-small mr-1 flex flex-row items-center gap-2">
+                  <div className="text-ui-fg-subtle txt-small me-1 flex flex-row items-center gap-2">
                     <Form.Field
                       control={form.control}
                       name={`quantity.${item.id}-${inventoryItemId ?? ""}` as `quantity.${string}`}
@@ -354,7 +354,7 @@ export function OrderAllocateItemsItem({
                           <Form.Item>
                             <Form.Control>
                               <Input
-                                className="bg-ui-bg-base txt-small w-[46px] rounded-lg text-right [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                className="bg-ui-bg-base txt-small w-[46px] rounded-lg text-end [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                                 type="number"
                                 {...field}
                                 disabled={!locationId}

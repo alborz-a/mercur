@@ -1,5 +1,7 @@
+import { startOfTehranDay } from "@mercurjs/dashboard-shared"
+import { JalaliDatePicker as DatePicker } from "@mercurjs/dashboard-shared"
 import { EllipseMiniSolid } from "@medusajs/icons"
-import { DatePicker, Text, clx } from "@medusajs/ui"
+import { Text, clx } from "@medusajs/ui"
 import isEqual from "lodash.isequal"
 import { Popover as RadixPopover } from "radix-ui"
 import { useMemo, useState } from "react"
@@ -257,7 +259,7 @@ export const DateFilter = ({
   )
 }
 
-const today = new Date()
+const today = startOfTehranDay()
 today.setHours(0, 0, 0, 0)
 
 const usePresets = () => {

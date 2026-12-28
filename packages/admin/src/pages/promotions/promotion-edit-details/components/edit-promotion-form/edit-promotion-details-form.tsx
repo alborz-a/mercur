@@ -426,7 +426,7 @@ return (
                           <Form.Control data-testid="promotion-edit-details-form-shared-percentage-control">
                             <DeprecatedPercentageInput
                               key="shared-percentage"
-                              className="text-right"
+                              className="text-end"
                               min={0}
                               max={100}
                               {...field}

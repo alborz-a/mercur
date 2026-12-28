@@ -353,7 +353,7 @@ const AttributeCreatePossibleValueInner = () => {
         data-testid="attribute-create-possible-value-progress-tabs"
       >
         <RouteFocusModal.Header data-testid="attribute-create-possible-value-modal-header">
-          <div className="-my-2 w-full border-l">
+          <div className="-my-2 w-full border-s">
             <ProgressTabs.List
               className="justify-start-start flex w-full items-center"
               data-testid="attribute-create-possible-value-tabs-list"

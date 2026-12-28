@@ -210,7 +210,7 @@ const RefundRow = ({
       data-testid={`refund-row-${refund.id}`}
     >
       <div className="flex flex-row">
-        <div className="self-center pr-3">
+        <div className="self-center pe-3">
           <ArrowDownRightMini className="text-ui-fg-muted" />
         </div>
         <div className="min-w-0">

@@ -256,8 +256,8 @@ const useColumns = () => {
                     data-testid={`customer-order-group-expand-${row.original.id}`}
                   >
                     <TriangleRightMini
-                      className={clx({
-                        "rotate-90 transition-transform will-change-transform":
+                      className={clx("rtl:-scale-x-100", {
+                        "rotate-90 rtl:-rotate-90 transition-transform will-change-transform":
                           row.getIsExpanded(),
                       })}
                     />

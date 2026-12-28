@@ -133,7 +133,7 @@ const OuterComponent = ({
     <div
       className="absolute inset-y-0 z-[3] flex w-fit items-center justify-center"
       style={{
-        left: symbolWidth ? `${symbolWidth + 16 + 4}px` : undefined,
+        insetInlineStart: symbolWidth ? `${symbolWidth + 16 + 4}px` : undefined,
       }}
     >
       {price?.length > 0 && !isAnchor && (
@@ -232,7 +232,7 @@ const Inner = ({
   return (
     <div className="relative flex size-full items-center">
       <span
-        className="txt-compact-small text-ui-fg-muted pointer-events-none absolute left-0 w-fit min-w-4"
+        className="txt-compact-small text-ui-fg-muted pointer-events-none absolute start-0 w-fit min-w-4"
         aria-hidden
         ref={onMeasureSymbol}
       >
@@ -243,7 +243,7 @@ const Inner = ({
         {...rest}
         {...attributes}
         ref={combinedRed}
-        className="txt-compact-small w-full flex-1 cursor-default appearance-none bg-transparent pl-[60px] text-right outline-hidden"
+        className="txt-compact-small w-full flex-1 cursor-default appearance-none bg-transparent ps-[60px] text-end outline-hidden"
         value={localValue || undefined}
         onValueChange={handleValueChange}
         formatValueOnBlur

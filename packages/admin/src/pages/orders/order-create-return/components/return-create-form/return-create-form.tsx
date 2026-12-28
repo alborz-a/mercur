@@ -605,7 +605,7 @@ export const ReturnCreateForm = ({
                       <Text
                         size="small"
                         leading="compact"
-                        className="text-ui-fg-muted ml-1 inline"
+                        className="text-ui-fg-muted ms-1 inline"
                       >
                         ({t("fields.optional")})
                       </Text>
@@ -771,7 +771,7 @@ export const ReturnCreateForm = ({
             </div>
 
             {/* SEND NOTIFICATION*/}
-            <div className="bg-ui-bg-field mt-8 rounded-lg border py-2 pl-2 pr-4" data-testid="order-create-return-notification">
+            <div className="bg-ui-bg-field mt-8 rounded-lg border py-2 ps-2 pe-4" data-testid="order-create-return-notification">
               <Form.Field
                 control={form.control}
                 name="send_notification"
@@ -779,7 +779,7 @@ export const ReturnCreateForm = ({
                   return (
                     <Form.Item data-testid="order-create-return-notification-item">
                       <div className="flex items-center">
-                        <Form.Control className="mr-4 self-start" data-testid="order-create-return-notification-control">
+                        <Form.Control className="me-4 self-start" data-testid="order-create-return-notification-control">
                           <Switch
                             dir="ltr"
                             className="mt-[2px] rtl:rotate-180"

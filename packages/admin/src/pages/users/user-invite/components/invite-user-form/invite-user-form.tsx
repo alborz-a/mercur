@@ -16,7 +16,7 @@ import {
 } from "@medusajs/ui";
 import { createColumnHelper } from "@tanstack/react-table";
 import copy from "copy-to-clipboard";
-import { format } from "date-fns";
+import { formatPanelDate } from "@mercurjs/dashboard-shared"
 import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
@@ -381,10 +381,7 @@ const useColumns = () => {
             return (
               <Tooltip
                 content={t("users.acceptedOnDate", {
-                  date: format(
-                    new Date(row.original.updated_at),
-                    "dd MMM, yyyy",
-                  ),
+                  date: formatPanelDate(row.original.updated_at, "date"),
                 })}
               >
                 <StatusBadge color="green">
@@ -398,10 +395,7 @@ const useColumns = () => {
             return (
               <Tooltip
                 content={t("users.expiredOnDate", {
-                  date: format(
-                    new Date(row.original.expires_at),
-                    "dd MMM, yyyy",
-                  ),
+                  date: formatPanelDate(row.original.expires_at, "date"),
                 })}
               >
                 <StatusBadge color="red">
@@ -421,14 +415,8 @@ const useColumns = () => {
                     <span key="untill" className="font-medium" />,
                   ]}
                   values={{
-                    from: format(
-                      new Date(row.original.created_at),
-                      "dd MMM, yyyy",
-                    ),
-                    until: format(
-                      new Date(row.original.expires_at),
-                      "dd MMM, yyyy",
-                    ),
+                    from: formatPanelDate(row.original.created_at, "date"),
+                    until: formatPanelDate(row.original.expires_at, "date"),
                   }}
                 />
               }

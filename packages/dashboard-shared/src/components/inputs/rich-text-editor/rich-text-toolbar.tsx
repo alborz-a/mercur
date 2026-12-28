@@ -409,7 +409,7 @@ export const RichTextToolbar = ({
           isUploading={isUploading}
         />
       )}
-      <div className="ml-auto flex items-center gap-0.5">
+      <div className="ms-auto flex items-center gap-0.5">
         <ToolbarButton
           label={t("richTextEditor.undo")}
           disabled={disabled || !editor.can().undo()}

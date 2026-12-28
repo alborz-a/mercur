@@ -246,7 +246,7 @@ export function OrderReceiveReturnForm({
         <RouteDrawer.Body className="flex size-full flex-col overflow-auto">
           <div className="mb-4 flex flex-col gap-y-1">
             <div className="flex items-center gap-2">
-              <ArrowRight className="text-ui-fg-subtle" />
+              <ArrowRight className="text-ui-fg-subtle rtl:-scale-x-100" />
               <Form.Label>{t("orders.returns.location")}</Form.Label>
             </div>
             <Form.Field
@@ -285,7 +285,7 @@ export function OrderReceiveReturnForm({
             />
           </div>
           <div className="flex justify-end">
-            <span className="text-ui-fg-muted txt-small text-right">
+            <span className="text-ui-fg-muted txt-small text-end">
               {t("orders.returns.receive.itemsLabel")}
             </span>
           </div>
@@ -336,7 +336,7 @@ export function OrderReceiveReturnForm({
                               max={item.quantity}
                               type="number"
                               value={value ?? 0}
-                              className="bg-ui-bg-field-component text-right [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                              className="bg-ui-bg-field-component text-end [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                               onChange={(e) => {
                                 const parsed =
                                   e.target.value === ""

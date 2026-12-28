@@ -214,7 +214,7 @@ export const OrderEditCreateForm = ({ order, preview }: ReturnCreateFormProps) =
 
             {/* SEND NOTIFICATION*/}
             <div
-              className="mt-8 rounded-lg border bg-ui-bg-field py-2 pl-2 pr-4"
+              className="mt-8 rounded-lg border bg-ui-bg-field py-2 ps-2 pe-4"
               data-testid="order-edit-create-notification"
             >
               <Form.Field
@@ -228,7 +228,7 @@ export const OrderEditCreateForm = ({ order, preview }: ReturnCreateFormProps) =
                         data-testid="order-create-edit-form-notification-control"
                       >
                         <Form.Control
-                          className="mr-4 self-start"
+                          className="me-4 self-start"
                           data-testid="order-edit-create-notification-control"
                         >
                           <Switch

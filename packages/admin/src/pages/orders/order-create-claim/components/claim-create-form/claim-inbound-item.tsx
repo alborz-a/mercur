@@ -120,7 +120,7 @@ function ClaimInboundItem({
             </Text>
           </div>
 
-          <div className="text-ui-fg-subtle txt-small mr-2 flex shrink-0">
+          <div className="text-ui-fg-subtle txt-small me-2 flex shrink-0">
             <MoneyAmountCell
               currencyCode={currencyCode}
               amount={previewItem.return_requested_total}

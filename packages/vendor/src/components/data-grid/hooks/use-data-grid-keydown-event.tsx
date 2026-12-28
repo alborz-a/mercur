@@ -127,10 +127,18 @@ export const useDataGridKeydownEvent = <
         updater(coords)
       }
 
+      const rtl = document.documentElement.dir === "rtl"
+      const key =
+        rtl && e.key === "ArrowLeft"
+          ? "ArrowRight"
+          : rtl && e.key === "ArrowRight"
+          ? "ArrowLeft"
+          : e.key
+
       const next = matrix.getValidMovement(
         row,
         col,
-        e.key,
+        key,
         e.metaKey || e.ctrlKey
       )
 

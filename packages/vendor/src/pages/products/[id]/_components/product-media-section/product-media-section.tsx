@@ -134,7 +134,7 @@ export const ProductMediaSection = ({
                 {!readOnly && (
                   <div
                     className={clx(
-                      'invisible absolute right-2 top-2 opacity-0 transition-fg group-hover:visible group-hover:opacity-100',
+                      'invisible absolute end-2 top-2 opacity-0 transition-fg group-hover:visible group-hover:opacity-100',
                       {
                         'visible opacity-100': isSelected
                       }
@@ -147,7 +147,7 @@ export const ProductMediaSection = ({
                   </div>
                 )}
                 {i.isThumbnail && (
-                  <div className="absolute left-2 top-2">
+                  <div className="absolute start-2 top-2">
                     <Tooltip content={t('fields.thumbnail')}>
                       <ThumbnailBadge />
                     </Tooltip>

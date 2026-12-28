@@ -1,4 +1,5 @@
-import { DatePicker, Input, Select, Textarea } from "@medusajs/ui"
+import { JalaliDatePicker as DatePicker } from "../jalali-date-picker"
+import { Input, Select, Textarea } from "@medusajs/ui"
 import { AttributeType } from "@mercurjs/types"
 import { useTranslation } from "react-i18next"
 
@@ -89,6 +90,7 @@ export const AttributeValueInput = ({
       const raw = typeof value === "string" ? value : value?.[0] ?? ""
       return (
         <DatePicker
+          zone="local"
           value={raw ? fromIsoDate(raw) : null}
           onChange={(date) => onChange(date ? toIsoDate(date) : "")}
         />

@@ -1,0 +1,18 @@
+/* Text: Shabnam. Headings: YekanBakh. Digits everywhere: YekanBakhFaNum, whose 0-9 are drawn as Persian digits,
+   so a plain "25" in the page is seen as Persian while the value stays ASCII. */
+@font-face{font-family:PanelText;src:url("/fonts/shabnam-400.woff2") format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:PanelText;src:url("/fonts/shabnam-700.woff2") format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:PanelHead;src:url("/fonts/yekanbakh-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:PanelHead;src:url("/fonts/yekanbakh-700.woff2") format("woff2");font-weight:500 900;font-display:swap}
+@font-face{font-family:PanelDigits;src:url("/fonts/yekanbakhfanum-400.woff2") format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0030-0039,U+06F0-06F9,U+0660-0669}
+@font-face{font-family:PanelDigits;src:url("/fonts/yekanbakhfanum-700.woff2") format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+0030-0039,U+06F0-06F9,U+0660-0669}
+
+html[lang="fa"] body,
+html[lang="fa"] body :not(code):not(pre):not(kbd):not(.font-mono):not(code *):not(pre *):not(.w-json-view-container *){
+  font-family:PanelDigits,PanelText,Inter,Tahoma,sans-serif;letter-spacing:0}
+html[lang="fa"] body :is(h1,h2,h3):not(code *):not(pre *){font-family:PanelDigits,PanelHead,PanelText,Inter,Tahoma,sans-serif}
+/* Machine values keep Latin digits and left-to-right order. */
+html[lang="fa"] body :is(input[type="email"],input[type="url"],input[type="password"],code,pre,kbd,.font-mono){direction:ltr;text-align:left}
+html[lang="fa"] body :is(input[type="email"],input[type="url"],input[type="password"]){font-family:Inter,Tahoma,sans-serif}
+/* Switches: same idiom the upstream uses by hand (dir=ltr + rotate 180), for every switch that does not have it. */
+[dir="rtl"] button[role="switch"]:not([dir="ltr"]){direction:ltr;rotate:180deg}

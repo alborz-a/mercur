@@ -1,3 +1,4 @@
+import { getLocaleAmount } from "../../../../../lib/money-amount-helpers"
 import { ChartPie, CurrencyDollar, PencilSquare } from "@medusajs/icons"
 import { AdminCampaign } from "@medusajs/types"
 import { Container, Heading, Text } from "@medusajs/ui"
@@ -85,11 +86,14 @@ export const CampaignBudget = ({ campaign }: CampaignBudgetProps) => {
 
   const budget = campaign.budget
   const isSpend = budget?.type === "spend"
-  const currency = isSpend ? ` ${budget?.currency_code?.toUpperCase()}` : ""
+  const show = (amount: number) =>
+    isSpend && budget?.currency_code
+      ? getLocaleAmount(Number(amount), budget.currency_code)
+      : String(amount)
 
-  const usedValue = `${budget?.used ?? 0}${currency}`
+  const usedValue = show(budget?.used ?? 0)
   const limitValue = budget?.limit
-    ? `${budget.limit}${currency}`
+    ? show(budget.limit)
     : t("campaigns.budget.fields.noLimit")
 
   const attributeKey = budget?.attribute

@@ -296,7 +296,7 @@ export const SingleCategoryCombobox = forwardRef<
               type="button"
               disabled={gate.denied}
               onClick={() => handleOpenChange(true)}
-              className="text-ui-fg-muted transition-fg hover:bg-ui-bg-field-hover absolute end-0 flex size-8 items-center justify-center rounded-r-sm outline-hidden"
+              className="text-ui-fg-muted transition-fg hover:bg-ui-bg-field-hover absolute end-0 flex size-8 items-center justify-center rounded-e-sm outline-hidden"
             >
               <TrianglesMini className="text-ui-fg-muted" />
             </button>
@@ -341,7 +341,7 @@ export const SingleCategoryCombobox = forwardRef<
                 onMouseLeave={() => setFocusedIndex(-1)}
                 tabIndex={-1}
               >
-                <ArrowUturnLeft className="text-ui-fg-muted" />
+                <ArrowUturnLeft className="text-ui-fg-muted rtl:-scale-x-100" />
                 <Text size="small" leading="compact">
                   {getParentLabel(level)}
                 </Text>

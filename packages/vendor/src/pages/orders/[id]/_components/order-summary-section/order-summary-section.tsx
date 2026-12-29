@@ -449,7 +449,7 @@ const Item = ({
             </Text>
           </div>
 
-          <div className="flex items-center gap-x-2">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <div className="w-fit min-w-[27px]">
               <Text size="small">
                 <span className="tabular-nums">{item.quantity}</span>x
@@ -460,7 +460,7 @@ const Item = ({
               {isInventoryManaged && hasUnfulfilledItems && (
                 <StatusBadge
                   color={reservation ? "green" : "orange"}
-                  className="text-nowrap"
+                  className="h-auto text-center"
                 >
                   {reservation
                     ? t("orders.reservations.allocatedLabel")

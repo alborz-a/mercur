@@ -1,3 +1,4 @@
+import { formatTomanAmount, isTomanCurrency } from "@mercurjs/dashboard-shared";
 import { TFunction } from "i18next";
 
 import {
@@ -133,6 +134,11 @@ export const getScopeSummary = (
   return extra > 0 ? `${head} +${extra}` : head;
 };
 
+const money = (amount: unknown, code: string) =>
+  isTomanCurrency(code)
+    ? formatTomanAmount(Number(amount))
+    : `${amount} ${code.toUpperCase()}`;
+
 /** "10%" for percentage; "10,00 EUR / 12,00 USD / +1" for fixed. */
 export const formatCommissionValue = (rate: CommissionRate): string => {
   if (rate.type === "percentage") {
@@ -142,13 +148,13 @@ export const formatCommissionValue = (rate: CommissionRate): string => {
   const values = rate.values ?? [];
   if (!values.length) {
     return rate.currency_code
-      ? `${rate.value} ${rate.currency_code.toUpperCase()}`
+      ? money(rate.value, rate.currency_code)
       : `${rate.value}`;
   }
 
   const head = values
     .slice(0, 2)
-    .map((v) => `${v.amount} ${v.currency_code.toUpperCase()}`)
+    .map((v) => money(v.amount, v.currency_code))
     .join(" / ");
   const extra = values.length - 2;
   return extra > 0 ? `${head} / +${extra}` : head;

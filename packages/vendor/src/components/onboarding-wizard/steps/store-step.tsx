@@ -1,3 +1,4 @@
+import { currencyCodeLabel } from "../../../lib/data/currencies"
 import { CheckCircleSolid, Spinner } from "@medusajs/icons";
 import { Heading, Input, Select, Text, Textarea } from "@medusajs/ui";
 import i18n from "i18next";
@@ -290,7 +291,7 @@ export const StoreStep = ({
                             key={sc.currency_code}
                             value={sc.currency_code}
                           >
-                            {sc.currency_code.toUpperCase()}
+                            {currencyCodeLabel(sc.currency_code)}
                           </Select.Item>
                         ))}
                       </Select.Content>

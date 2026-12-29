@@ -312,6 +312,8 @@ const EventRow = ({
                       />
                     )}
                     <Switch
+                      dir="ltr"
+                      className="rtl:rotate-180"
                       checked={state.enabled && canEnable}
                       disabled={!canEnable}
                       onCheckedChange={(value) =>

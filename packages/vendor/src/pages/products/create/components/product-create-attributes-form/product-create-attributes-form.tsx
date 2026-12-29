@@ -241,7 +241,8 @@ const CustomAttributeRow = ({
                 <Form.Control>
                   <Switch
                     ref={ref}
-                    className="shrink-0 rtl:rotate-180"
+                    dir="ltr"
+                    className="rtl:rotate-180 shrink-0"
                     checked={value}
                     onCheckedChange={onChange}
                   />
@@ -666,6 +667,7 @@ const RequiredAttributeField = ({
             ) : attribute.type === AttributeType.TOGGLE ? (
               <Switch
                 {...field}
+                dir="ltr"
                 className="rtl:rotate-180"
                 checked={value === "true" || (value as unknown) === true}
                 onCheckedChange={(checked) => onChange(String(checked))}

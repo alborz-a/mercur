@@ -119,7 +119,7 @@ export const TomanCurrencyInput = forwardRef<
       <CurrencyInput
         {...rest}
         ref={ref}
-        code={code}
+        code=""
         symbol={getTomanLabel()}
         value={text}
         min={tomanBound(min)}

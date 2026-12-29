@@ -1,3 +1,4 @@
+import { currencyCodeLabel } from "../../../../../lib/data/currencies"
 import { HttpTypes } from "@medusajs/types";
 import { Button, Input, Select, Switch, Text, toast } from "@medusajs/ui";
 import { useForm } from "react-hook-form";
@@ -162,7 +163,7 @@ export const EditRegionForm = ({
                                 value={c.code}
                                 data-testid={`region-edit-form-currency-select-option-${c.code}`}
                               >
-                                {c.code.toUpperCase()}
+                                {currencyCodeLabel(c.code)}
                               </Select.Item>
                             ))}
                           </Select.Content>

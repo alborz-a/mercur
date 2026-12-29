@@ -1,3 +1,4 @@
+import { currencyCodeLabel } from "../../../../lib/data/currencies"
 import { Button, Container, Heading } from "@medusajs/ui"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
@@ -66,7 +67,7 @@ export const OfferPricingSection = ({ offer }: Props) => {
           className="txt-small text-ui-fg-subtle flex justify-between px-6 py-4"
         >
           <span className="font-medium">
-            {price.currency_code.toUpperCase()}
+            {currencyCodeLabel(price.currency_code)}
           </span>
           <span>{getLocaleAmount(price.amount, price.currency_code)}</span>
         </div>

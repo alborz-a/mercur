@@ -436,7 +436,7 @@ const Item = ({
           </div>
 
           <div
-            className="flex items-center gap-x-2"
+            className="flex flex-wrap items-center gap-x-2 gap-y-1"
             data-testid={`order-summary-item-${item.id}-quantity`}
           >
             <div className="w-fit min-w-[27px]">
@@ -449,7 +449,7 @@ const Item = ({
               {isInventoryManaged && hasUnfulfilledItems && (
                 <StatusBadge
                   color={reservation ? "green" : "orange"}
-                  className="text-nowrap"
+                  className="h-auto text-center"
                   data-testid={`order-summary-item-${item.id}-reservation-badge`}
                 >
                   {reservation

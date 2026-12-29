@@ -67,6 +67,8 @@ const FilterableToggle = ({
       }}
     >
       <Switch
+        dir="ltr"
+        className="rtl:rotate-180"
         checked={!!attribute.is_filterable}
         onCheckedChange={handleToggle}
         size="small"
@@ -109,6 +111,8 @@ const RequiredToggle = ({
       }}
     >
       <Switch
+        dir="ltr"
+        className="rtl:rotate-180"
         checked={!!attribute.is_required}
         onCheckedChange={handleToggle}
         size="small"

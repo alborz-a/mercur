@@ -132,6 +132,8 @@ const BulkEditDiscountableCell = <TData,>({
         >
           <div className="flex w-full items-center justify-between">
             <Switch
+              dir="ltr"
+              className="rtl:rotate-180"
               ref={ref}
               checked={value}
               onCheckedChange={onChange}

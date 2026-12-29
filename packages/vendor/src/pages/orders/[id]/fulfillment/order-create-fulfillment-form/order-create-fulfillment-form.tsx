@@ -541,7 +541,8 @@ export function OrderCreateFulfillmentForm({
                             <div className="flex items-center">
                               <Form.Control className="me-4 self-start">
                                 <Switch
-                                  className="mt-[2px]"
+                                  dir="ltr"
+                                  className="rtl:rotate-180 mt-[2px]"
                                   checked={!!value}
                                   onCheckedChange={onChange}
                                   {...field}

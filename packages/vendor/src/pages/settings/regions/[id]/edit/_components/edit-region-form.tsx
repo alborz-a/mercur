@@ -1,3 +1,4 @@
+import { currencyCodeLabel } from "../../../../../../lib/data/currencies"
 import { HttpTypes, PaymentProviderDTO } from "@medusajs/types"
 import { Button, Input, Select, Switch, Text, toast } from "@medusajs/ui"
 import { useForm } from "react-hook-form"
@@ -120,7 +121,7 @@ export const EditRegionForm = ({
                           <Select.Content>
                             {currencies.map((c) => (
                               <Select.Item key={c.code} value={c.code}>
-                                {c.code.toUpperCase()}
+                                {currencyCodeLabel(c.code)}
                               </Select.Item>
                             ))}
                           </Select.Content>
@@ -144,6 +145,8 @@ export const EditRegionForm = ({
                           <Form.Label>{t("fields.automaticTaxes")}</Form.Label>
                           <Form.Control>
                             <Switch
+                              dir="ltr"
+                              className="rtl:rotate-180"
                               {...field}
                               checked={value}
                               onCheckedChange={onChange}
@@ -176,6 +179,8 @@ export const EditRegionForm = ({
                             <div>
                               <Form.Control>
                                 <Switch
+                                  dir="ltr"
+                                  className="rtl:rotate-180"
                                   {...field}
                                   checked={value}
                                   onCheckedChange={onChange}

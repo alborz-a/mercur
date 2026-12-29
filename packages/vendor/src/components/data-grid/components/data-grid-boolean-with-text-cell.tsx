@@ -66,6 +66,8 @@ const Inner = ({
   return (
     <div className="flex size-full items-center justify-between py-2.5">
       <Switch
+        dir="ltr"
+        className="rtl:rotate-180"
         ref={combinedRefs}
         size="small"
         checked={value}

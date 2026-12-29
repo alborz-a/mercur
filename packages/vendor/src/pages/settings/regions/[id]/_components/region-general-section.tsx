@@ -1,3 +1,4 @@
+import { currencyCodeLabel, currencyNameLabel } from "../../../../../lib/data/currencies"
 import { PencilSquare, Trash } from "@medusajs/icons"
 import { Badge, Container, Heading, Text, toast, usePrompt } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
@@ -39,10 +40,10 @@ export const RegionGeneralSection = ({
         value={
           <div className="flex items-center gap-x-2">
             <Badge size="2xsmall" className="uppercase">
-              {region.currency_code}
+              {currencyCodeLabel(region.currency_code)}
             </Badge>
             <Text size="small" leading="compact">
-              {currencies[region.currency_code.toUpperCase()].name}
+              {currencyNameLabel(region.currency_code, currencies[region.currency_code.toUpperCase()].name)}
             </Text>
           </div>
         }

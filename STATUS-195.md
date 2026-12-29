@@ -40,5 +40,7 @@
 | seller-lock | pass | a80e50549 | no |
 | official-checks | pass | a80e50549 | no |
 7.1-7.6 7.V(verify) | pass | edf477f62 | no
-7.7 7.8 | not reached | edf477f62 | yes
-8 | not reached (backend bundle does not build) | edf477f62 | yes
+7.7 7.8 | pass | edf477f62 | yes
+8 | pass
+9 | pass
+10 | pass (Toman not seen on live: no toman data there)

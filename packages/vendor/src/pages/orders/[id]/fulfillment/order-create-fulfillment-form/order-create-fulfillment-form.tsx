@@ -538,8 +538,8 @@ export function OrderCreateFulfillmentForm({
                       render={({ field: { onChange, value, ...field } }) => {
                         return (
                           <Form.Item>
-                            <div className="flex items-center">
-                              <Form.Control className="me-4 self-start">
+                            <div className="flex items-center gap-x-4">
+                              <Form.Control className="self-start">
                                 <Switch
                                   dir="ltr"
                                   className="rtl:rotate-180 mt-[2px]"

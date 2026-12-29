@@ -95,13 +95,13 @@ export const createDataGridPriceColumns = <
       )
 
       const translatedCurrencyName = t("fields.priceTemplate", {
-        regionOrCurrency: currency.toLowerCase() === "irr" ? "ریال" : currency.toUpperCase(),
+        regionOrCurrency: currency.toLowerCase() === "irr" ? "تومان" : currency.toUpperCase(),
       })
 
       return columnHelper.column({
         id: `currency_prices.${currency}`,
         name: t("fields.priceTemplate", {
-          regionOrCurrency: currency.toLowerCase() === "irr" ? "ریال" : currency.toUpperCase(),
+          regionOrCurrency: currency.toLowerCase() === "irr" ? "تومان" : currency.toUpperCase(),
         }),
         field: (context) => {
           return getFieldName(context, currency)

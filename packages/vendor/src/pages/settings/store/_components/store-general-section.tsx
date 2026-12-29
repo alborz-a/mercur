@@ -1,3 +1,4 @@
+import { currencyCodeLabel, currencyNameLabel } from "../../../../lib/data/currencies"
 import { Children, ReactNode } from "react";
 import { Badge, Container, Text } from "@medusajs/ui";
 import { useTranslation } from "react-i18next";
@@ -129,10 +130,10 @@ export const StoreGeneralSection = ({
               </Text>
               <div className="flex items-center gap-x-2">
                 <Badge size="2xsmall">
-                  {seller.currency_code?.toUpperCase()}
+                  {currencyCodeLabel(seller.currency_code)}
                 </Badge>
                 <Text size="small" leading="compact">
-                  {currencies[seller.currency_code?.toUpperCase()]?.name || "-"}
+                  {currencyNameLabel(seller.currency_code, currencies[seller.currency_code?.toUpperCase()]?.name) || "-"}
                 </Text>
               </div>
             </div>

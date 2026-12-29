@@ -1,3 +1,4 @@
+import { currencyCodeLabel } from "../../../../../lib/data/currencies"
 import { PencilSquare, Trash } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
 import { PromotionCostDTO } from "@mercurjs/types"
@@ -259,7 +260,7 @@ export const PromotionGeneralSection = ({
           </Text>
           {promotion?.application_method?.type === "fixed" && (
             <Badge size="2xsmall" rounded="full" data-testid="promotion-general-section-value-currency">
-              {promotion?.application_method?.currency_code?.toUpperCase()}
+              {currencyCodeLabel(promotion?.application_method?.currency_code)}
             </Badge>
           )}
         </div>

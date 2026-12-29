@@ -2978,6 +2978,14 @@
       "list": {
         "noRecordsMessage": "Add a condition to restrict what items the promotion applies to."
       }
+    },
+    "ruleLabels": {
+      "currency_code": "Currency Code"
+    },
+    "ruleOperators": {
+      "eq": "Equals",
+      "in": "In",
+      "ne": "Not In"
     }
   },
   "campaigns": {

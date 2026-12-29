@@ -1,3 +1,4 @@
+import { currencyNameLabel } from "../../../../../lib/data/currencies"
 import { PencilSquare } from "@medusajs/icons";
 import {
   ApplicationMethodTargetTypeValues,
@@ -20,6 +21,7 @@ type RuleProps = {
 };
 
 function RuleBlock({ rule }: RuleProps) {
+  const { t } = useTranslation();
   return (
     <div className="bg-ui-bg-subtle shadow-borders-base align-center flex justify-around rounded-md p-2">
       <div className="text-ui-fg-subtle txt-compact-xsmall flex items-center whitespace-nowrap">
@@ -28,11 +30,11 @@ function RuleBlock({ rule }: RuleProps) {
           key="rule-attribute"
           className="txt-compact-xsmall-plus tag-neutral-text mx-1 inline-block truncate"
         >
-          {rule.attribute_label}
+          {t(`promotions.ruleLabels.${rule.attribute}`, rule.attribute_label ?? "")}
         </Badge>
 
         <span className="txt-compact-2xsmall mx-1 inline-block">
-          {rule.operator_label}
+          {t(`promotions.ruleOperators.${rule.operator}`, rule.operator_label ?? "")}
         </span>
 
         <BadgeListSummary
@@ -41,7 +43,9 @@ function RuleBlock({ rule }: RuleProps) {
           list={
             rule.field_type === "number"
               ? [rule.values]
-              : rule.values?.map((v) => v.label)
+              : rule.values?.map(
+                  (v) => currencyNameLabel(v.value, v.label) ?? "",
+                )
           }
         />
       </div>

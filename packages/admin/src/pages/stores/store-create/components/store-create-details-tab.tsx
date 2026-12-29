@@ -1,3 +1,4 @@
+import { currencyCodeLabel } from "../../../../lib/data/currencies"
 import { usePermissionGate } from "@mercurjs/dashboard-shared";
 import { Heading, Input, Select } from "@medusajs/ui";
 import { useEffect } from "react";
@@ -126,7 +127,7 @@ const Root = () => {
                               key={sc.currency_code}
                               value={sc.currency_code}
                             >
-                              {sc.currency_code.toUpperCase()}
+                              {currencyCodeLabel(sc.currency_code)}
                             </Select.Item>
                           ))}
                         </Select.Content>
@@ -156,7 +157,7 @@ const Root = () => {
                         {...field}
                         disabled={field.disabled || regionsGate.denied}
                         options={(regions ?? []).map((region) => ({
-                          label: `${region.name} (${region.currency_code.toUpperCase()})`,
+                          label: `${region.name} (${currencyCodeLabel(region.currency_code)})`,
                           value: region.id,
                         }))}
                         placeholder={t("fields.selectPlaceholder")}

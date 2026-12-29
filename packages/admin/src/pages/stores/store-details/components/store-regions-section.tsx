@@ -1,3 +1,4 @@
+import { currencyCodeLabel } from "../../../../lib/data/currencies"
 import { MapPin, PlusMini, Trash } from "@medusajs/icons";
 import { Badge, Container, Heading, Text, toast, usePrompt } from "@medusajs/ui";
 import { useTranslation } from "react-i18next";
@@ -122,12 +123,12 @@ const RegionRow = ({
             {region.name}
           </Text>
           <Text size="small" leading="compact" className="text-ui-fg-subtle">
-            {region.currency_code.toUpperCase()}
+            {currencyCodeLabel(region.currency_code)}
           </Text>
         </div>
       </div>
       <div className="flex items-center gap-x-2">
-        <Badge size="2xsmall">{region.currency_code.toUpperCase()}</Badge>
+        <Badge size="2xsmall">{currencyCodeLabel(region.currency_code)}</Badge>
         <ActionMenu
           groups={[
             {

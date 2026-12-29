@@ -750,3 +750,10 @@ export const currencies: Record<string, CurrencyInfo> = {
 export function getCurrencySymbol(code: string) {
   return currencies[code.toUpperCase()].symbol_native
 }
+
+// The storage currency is IRR; the owner reads and says Toman, never Rial or the ISO code.
+export const currencyCodeLabel = (code?: string | null) =>
+  code?.toUpperCase() === "IRR" ? "تومان" : code?.toUpperCase()
+
+export const currencyNameLabel = (code?: string | null, name?: string) =>
+  code?.toUpperCase() === "IRR" ? "تومان" : name

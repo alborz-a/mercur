@@ -1,3 +1,4 @@
+import { currencyCodeLabel, currencyNameLabel } from "../../../../lib/data/currencies"
 import { HttpTypes } from "@medusajs/types"
 import { createColumnHelper } from "@tanstack/react-table"
 import { useMemo } from "react"
@@ -17,11 +18,13 @@ export const useCurrenciesTableColumns = () => {
     () => [
       columnHelper.accessor("code", {
         header: () => <TextHeader text={t("fields.code")} />,
-        cell: ({ getValue }) => <TextCell text={getValue().toUpperCase()} />,
+        cell: ({ getValue }) => <TextCell text={currencyCodeLabel(getValue())} />,
       }),
       columnHelper.accessor("name", {
         header: () => <TextHeader text={t("fields.name")} />,
-        cell: ({ getValue }) => <TextCell text={getValue()} />,
+        cell: ({ getValue, row }) => (
+          <TextCell text={currencyNameLabel(row.original.code, getValue())} />
+        ),
       }),
     ],
     [t]

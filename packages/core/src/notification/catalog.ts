@@ -301,9 +301,9 @@ function registerDefaultNotificationEvents(): void {
     audience: "customer",
     category: "commerce",
     priority: "info",
-    label: "Order placed",
+    label: "ثبت سفارش",
     description:
-      "Sent to the customer when their order is placed, and shown in their account feed.",
+      "هنگام ثبت سفارش برای مشتری فرستاده می‌شود و در صفحهٔ حساب او دیده می‌شود.",
     availableChannels: ["email", "sms", "customer_feed"],
     resolve: resolveOrderCustomer,
     emailTemplate: "order-placed",
@@ -312,14 +312,14 @@ function registerDefaultNotificationEvents(): void {
     // rather than a panel section that never shows anything.
     defaultFeedEnabled: true,
     variables: [
-      { key: "first_name", label: "First name", source: "recipient", example: "Sara" },
-      { key: "display_id", label: "Order number", source: "recipient", example: "1042" },
+      { key: "first_name", label: "نام", source: "recipient", example: "Sara" },
+      { key: "display_id", label: "شمارهٔ سفارش", source: "recipient", example: "1042" },
       // Examples are what the admin sees when wiring a template, so they show
       // the SHAPE actually sent: a grouped toman figure, the Persian unit, and
       // a count of units rather than of order rows.
-      { key: "total", label: "Order total", source: "recipient", example: "125,000" },
-      { key: "currency", label: "Currency", source: "recipient", example: "تومان" },
-      { key: "items_count", label: "Item count (units)", source: "recipient", example: "12" },
+      { key: "total", label: "مبلغ سفارش", source: "recipient", example: "125,000" },
+      { key: "currency", label: "واحد پول", source: "recipient", example: "تومان" },
+      { key: "items_count", label: "تعداد اقلام", source: "recipient", example: "12" },
     ],
   })
 

@@ -1,3 +1,4 @@
+import { currencyCodeLabel } from "../../../../../lib/data/currencies"
 import { zodResolver } from "@hookform/resolvers/zod"
 import i18n from "i18next"
 import { HttpTypes } from "@medusajs/types"
@@ -167,7 +168,7 @@ export const EditMarketplaceForm = ({ store }: EditMarketplaceFormProps) => {
                               value={currency.currency_code}
                               data-testid={`store-edit-form-currency-select-option-${currency.currency_code}`}
                             >
-                              {currency.currency_code.toUpperCase()}
+                              {currencyCodeLabel(currency.currency_code)}
                             </Select.Item>
                           ))}
                         </Select.Content>

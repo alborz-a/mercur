@@ -1,3 +1,4 @@
+import { currencyCodeLabel, currencyNameLabel } from "../../../../../lib/data/currencies"
 import { PencilSquare } from "@medusajs/icons"
 import { AdminStore } from "@medusajs/types"
 import { Badge, Container, Heading, Text } from "@medusajs/ui"
@@ -84,10 +85,10 @@ export const MarketplaceGeneralSection = ({ store }: MarketplaceGeneralSectionPr
         {defaultCurrency ? (
           <div className="flex items-center gap-x-2" data-testid="store-general-section-currency-value">
             <Badge size="2xsmall" data-testid="store-general-section-currency-badge">
-              {defaultCurrency.currency_code?.toUpperCase()}
+              {currencyCodeLabel(defaultCurrency.currency_code)}
             </Badge>
             <Text size="small" leading="compact" data-testid="store-general-section-currency-name">
-              {defaultCurrency.currency?.name}
+              {currencyNameLabel(defaultCurrency.currency_code, defaultCurrency.currency?.name)}
             </Text>
           </div>
         ) : (

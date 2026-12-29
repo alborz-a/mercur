@@ -39,8 +39,8 @@
 | 6.1 6.2 6.3 6.4 6.V | pass | a80e50549 | no |
 | seller-lock | pass | a80e50549 | no |
 | official-checks | pass | a80e50549 | no |
-7.1-7.6 7.V(verify) | pass | edf477f62 | no
-7.7 7.8 | pass | edf477f62 | yes
-8 | pass
-9 | pass
-10 | pass (Toman not seen on live: no toman data there)
+| 7.1-7.6 7.V | pass | edf477f62 | no |
+| 7.7 7.8 | pass | 425a6d3e2 | no |
+| 8 | pass | 425a6d3e2 | no |
+| 9 | pass | 425a6d3e2 | no |
+| 10 | pass | 425a6d3e2 | yes |

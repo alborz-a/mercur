@@ -42,34 +42,6 @@ export default function AvatarBox({ checked }: { checked?: boolean }) {
           </svg>
         </motion.div>
       )}
-      {config.logo ? (
-        <img
-          src={config.logo}
-          alt={config.name ?? ""}
-          className="h-full w-full rounded-[10px] object-cover"
-        />
-      ) : (
-        <svg
-          className="rounded-[10px]"
-          viewBox="0 0 400 400"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <rect width="400" height="400" rx="40" fill="#18181B" />
-          <text
-            x="200"
-            y="200"
-            textAnchor="middle"
-            dominantBaseline="central"
-            fill="white"
-            fontSize="200"
-            fontWeight="bold"
-            fontFamily="Inter, system-ui, sans-serif"
-          >
-            {fallbackLetter}
-          </text>
-        </svg>
-      )}
     </div>
   );
 }

@@ -35,7 +35,8 @@ export default defineConfig(({ mode }) => {
         name: 'darkhast.ir',
         logo: '/seller/logo.svg',
         topbar: { feedback: false, version: false },
-        ...(backendUrl ? { backendUrl } : {}),
+        // '' = the origin the panel is opened from (the dev server keeps localhost:9000).
+        backendUrl: backendUrl || (mode === 'production' ? '' : undefined),
       }),
       // The panel calls the origin it is opened from; nothing is baked in.
       { name: 'same-origin-api', config: () => ({ define: { __BACKEND_URL__: 'window.location.origin' } }) },

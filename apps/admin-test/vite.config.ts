@@ -19,7 +19,8 @@ export default defineConfig(({ mode }) => {
         name: 'darkhast.ir',
         logo: '/dashboard/logo.svg',
         topbar: { feedback: false, version: false },
-        ...(backendUrl ? { backendUrl } : {}),
+        // '' = the origin the panel is opened from (the dev server keeps localhost:9000).
+        backendUrl: backendUrl || (mode === 'production' ? '' : undefined),
         ...(vendorUrl ? { vendorUrl } : {}),
       }),
       // The panel calls the origin it is opened from; nothing is baked in.

@@ -86,7 +86,11 @@ export function loadVirtualModule({
 
 function loadConfigModule(mercurConfig: BuiltMercurConfig): string {
     const { ...configWithoutComponents } = mercurConfig
-    return `export default ${JSON.stringify(configWithoutComponents)}`
+    const json = JSON.stringify(configWithoutComponents)
+    // An empty backendUrl means "the origin the panel is opened from".
+    return configWithoutComponents.backendUrl === ""
+        ? `export default { ...${json}, backendUrl: window.location.origin }`
+        : `export default ${json}`
 }
 
 function loadComponentsModule(mercurConfig: BuiltMercurConfig, cwd: string): string {

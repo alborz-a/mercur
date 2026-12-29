@@ -985,7 +985,7 @@
       "edit": {
         "header": "Shipping Configuration",
         "toasts": {
-          "success": "Shipping configuration was successfully updated."
+          "success": "Shipping configuration for {{title}} was successfully updated."
         }
       },
       "create": {

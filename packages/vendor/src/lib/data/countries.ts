@@ -740,7 +740,7 @@ export const countries: StaticCountry[] = [
     iso_3: "irn",
     num_code: "364",
     name: "IRAN, ISLAMIC REPUBLIC OF",
-    display_name: "Iran, Islamic Republic of",
+    display_name: "ایران",
   },
   {
     iso_2: "iq",

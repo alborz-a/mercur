@@ -38,9 +38,9 @@ html body aside a[aria-current=page] svg{color:var(--fg-interactive)}
 .dk-lock{display:flex;flex-direction:row;direction:rtl;align-items:center;justify-content:center;gap:0;margin:0 auto 28px;height:132px;flex:none}
 .dk-mark{position:relative;width:120px;height:121px;flex:none}
 .dk-mark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.dk-word{font:900 52px/1.5 PanelHead,PanelText,sans-serif;color:var(--fg-base);white-space:nowrap;overflow:hidden;max-width:260px;padding-right:14px}
+.dk-word{font:900 52px/1.5 PanelHead,PanelText,sans-serif;color:var(--fg-base);white-space:nowrap;overflow:hidden;max-width:260px;padding-right:14px;padding-left:8px}
 .dk-word{animation:dk-word .7s 1.75s cubic-bezier(.2,.8,.2,1) both}
-@keyframes dk-word{from{max-width:0;padding-right:0;opacity:0}to{max-width:260px;padding-right:14px;opacity:1}}
+@keyframes dk-word{from{max-width:0;padding-right:0;padding-left:0;opacity:0}to{max-width:260px;padding-right:14px;padding-left:8px;opacity:1}}
 .dk-logo{animation:dk-in .25s .7s both}
 .dk-morph{animation:dk-out .3s .95s forwards}
 .dk-morph{opacity:1}@keyframes dk-in{from{opacity:0}}@keyframes dk-out{to{opacity:0}}

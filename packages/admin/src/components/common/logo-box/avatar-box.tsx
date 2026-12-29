@@ -1,16 +1,11 @@
 import { motion } from "motion/react";
 
-import { IconAvatar } from "../icon-avatar";
-import config from "virtual:mercur/config";
+import { BrandLockup } from "./brand-lockup";
 
 export default function AvatarBox({ checked }: { checked?: boolean }) {
-  const fallbackLetter = config.name?.charAt(0)?.toUpperCase() ?? "D";
-
   return (
-    <IconAvatar
-      size="xlarge"
-      className="bg-ui-button-neutral shadow-buttons-neutral after:button-neutral-gradient relative mb-4 flex h-[50px] w-[50px] items-center justify-center rounded-xl after:inset-0 after:content-['']"
-    >
+    <div className="relative">
+      <BrandLockup />
       {checked && (
         <motion.div
           className="absolute -end-[5px] -top-1 flex size-5 items-center justify-center rounded-full border-[0.5px] border-[rgba(3,7,18,0.2)] bg-[#3B82F6] bg-gradient-to-b from-white/0 to-white/20 shadow-[0px_1px_2px_0px_rgba(3,7,18,0.12),0px_1px_2px_0px_rgba(255,255,255,0.10)_inset,0px_-1px_5px_0px_rgba(255,255,255,0.10)_inset,0px_0px_0px_0px_rgba(3,7,18,0.06)_inset]"
@@ -75,6 +70,6 @@ export default function AvatarBox({ checked }: { checked?: boolean }) {
           </text>
         </svg>
       )}
-    </IconAvatar>
+    </div>
   );
 }

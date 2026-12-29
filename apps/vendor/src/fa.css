@@ -16,3 +16,44 @@ html[lang="fa"] body :is(input[type="email"],input[type="url"],input[type="passw
 html[lang="fa"] body :is(input[type="email"],input[type="url"],input[type="password"]){font-family:Inter,Tahoma,sans-serif}
 /* Switches: same idiom the upstream uses by hand (dir=ltr + rotate 180), for every switch that does not have it. */
 [dir="rtl"] button[role="switch"]:not([dir="ltr"]){direction:ltr;rotate:180deg}
+
+/* darkhast.ir look: the site's blue, taller controls, softer corners */
+:root{--fg-interactive:#0a45d6;--fg-interactive-hover:#0836a8;--bg-interactive:#0a45d6;--border-interactive:#0a45d6;
+ --bg-highlight:#eaf1ff;--bg-highlight-hover:#dbe8ff;--bg-subtle:#f4f8fe;--bg-subtle-hover:#eaf1ff;--fg-base:#0b2a55;
+ --button-inverted:#0a45d6;--button-inverted-hover:#0d51f0;--button-inverted-pressed:#0836a8;--contrast-bg-base:#0b2a55;
+ --buttons-inverted:0px .75px 0px 0px #ffffff33 inset,0px 1px 2px 0px #0a45d655,0px 0px 0px 1px #0a45d6;
+ --borders-interactive-with-active:0px 0px 0px 4px #0a45d633,0px 0px 0px 1px #0a45d6;--borders-focus:0px 0px 0px 1px #fff,0px 0px 0px 3px #1f86ff99}
+:root.dark,[data-mode=dark]{--fg-interactive:#6ea8ff;--fg-interactive-hover:#9cc4ff;--bg-interactive:#1f86ff;--border-interactive:#1f86ff;
+ --bg-highlight:#132f5e;--bg-subtle:#0d1a30;--bg-base:#12233f;--fg-base:#eef4ff;--button-inverted:#1f6fe8;--button-inverted-hover:#2f80f5;--button-inverted-pressed:#155bc4;--contrast-bg-base:#1b355c;
+ --buttons-inverted:0px 0px 0px 1px #2f80f5,0px 2px 2px 0px #0000003d;--fg-on-inverted:#fff}
+html body :is(button,[role=button],input,select,textarea,[role=combobox]).rounded-md,html body .shadow-buttons-neutral,html body .shadow-buttons-inverted{border-radius:10px}
+html body .rounded-lg{border-radius:14px}
+/* the sidebar's current page wears the brand */
+html body aside a[aria-current=page],html body nav a[aria-current=page]{background:var(--bg-highlight);color:var(--fg-interactive)}
+html body aside a[aria-current=page] svg{color:var(--fg-interactive)}
+/* phones: controls a thumb can hit, and no zoom-on-focus */
+@media(max-width:767px){html body input.h-8,html body button.h-8,html body .h-8[role=combobox]{height:44px}html body input,html body select,html body textarea{font-size:16px}html body .h-7:is(button,a){height:40px}}
+
+/* sign-in pages: the brand lockup and controls sized for a phone */
+.dk-lock{display:flex;flex-direction:row;direction:rtl;align-items:center;justify-content:center;gap:0;margin:0 auto 28px;height:132px;flex:none}
+.dk-mark{position:relative;width:120px;height:121px;flex:none}
+.dk-mark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dk-word{font:900 52px/1.5 PanelHead,PanelText,sans-serif;color:var(--fg-base);white-space:nowrap;overflow:hidden;max-width:260px;padding-right:14px}
+.dk-word{animation:dk-word .7s 1.75s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dk-word{from{max-width:0;padding-right:0;opacity:0}to{max-width:260px;padding-right:14px;opacity:1}}
+.dk-logo{animation:dk-in .25s .7s both}
+.dk-morph{animation:dk-out .3s .95s forwards}
+.dk-morph{opacity:1}@keyframes dk-in{from{opacity:0}}@keyframes dk-out{to{opacity:0}}
+.dk-lock .lf{animation:dk-petal .75s cubic-bezier(.3,1.35,.5,1) both}
+.dk-lock .f0{animation-delay:.85s}.dk-lock .f1{animation-delay:.93s}.dk-lock .f2{animation-delay:1.01s}.dk-lock .f3{animation-delay:1.09s}.dk-lock .f4{animation-delay:1.17s}.dk-lock .f5{animation-delay:1.25s}.dk-lock .f6{animation-delay:1.33s}
+@keyframes dk-petal{from{transform:rotate(-120deg) scale(0);opacity:0}}
+.dk-auth>div{width:100%;max-width:440px;margin-inline:auto;justify-content:safe center}
+.dk-auth [class*=mt-auto]{margin-top:24px;text-align:center}
+.dk-auth form input{height:52px;font-size:16px;border-radius:14px;padding-inline:16px}
+.dk-auth form input+div{height:52px;width:52px;border:0}
+.dk-auth form input+div button{height:44px;width:44px}
+.dk-auth form input[type=password]{padding-inline-end:52px}
+.dk-auth button[type=submit]{height:54px;font-size:17px;border-radius:14px}
+.dk-auth form label{font-size:15px}
+@media(max-width:1023px){.dk-auth>div>div{padding-inline:20px}}
+@media(prefers-reduced-motion:reduce){.dk-lock *{animation:none!important}.dk-lock .dk-morph{display:none}}

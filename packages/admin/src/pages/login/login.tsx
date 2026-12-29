@@ -17,7 +17,6 @@ import AvatarBox from "@components/common/logo-box/avatar-box";
 import { AuthLayout } from "@components/layout/auth-layout";
 import { useSignInWithEmailPass } from "@hooks/api";
 import { isFetchError } from "@lib/is-fetch-error";
-import config from "virtual:mercur/config";
 
 const LoginSchema = z.object({
   email: z
@@ -39,7 +38,7 @@ const LoginHeader = () => {
   return (
     <div className="mb-6 flex flex-col" data-testid="login-header">
       <Heading data-testid="login-title">
-        {t("login.title", { name: config.name ?? "darkhast.ir" })}
+        {t("login.title", { name: "درخواست" })}
       </Heading>
       <Text size="small" className="text-ui-fg-subtle" data-testid="login-hint">
         {t("login.hint")}

@@ -27,7 +27,7 @@ const RegisterHeader = () => {
 
   return (
     <div className="mb-6 flex flex-col">
-      <Heading>{t("register.title", { name: config.name ?? "darkhast.ir" })}</Heading>
+      <Heading>{t("register.title", { name: "درخواست" })}</Heading>
       <Text size="small" className="text-ui-fg-subtle">
         {t("register.hint", { name: config.name ?? "darkhast.ir" })}
       </Text>

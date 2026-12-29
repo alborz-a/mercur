@@ -47,13 +47,15 @@ html body aside a[aria-current=page] svg{color:var(--fg-interactive)}
 .dk-lock .lf{animation:dk-petal .75s cubic-bezier(.3,1.35,.5,1) both}
 .dk-lock .f0{animation-delay:.85s}.dk-lock .f1{animation-delay:.93s}.dk-lock .f2{animation-delay:1.01s}.dk-lock .f3{animation-delay:1.09s}.dk-lock .f4{animation-delay:1.17s}.dk-lock .f5{animation-delay:1.25s}.dk-lock .f6{animation-delay:1.33s}
 @keyframes dk-petal{from{transform:rotate(-120deg) scale(0);opacity:0}}
-.dk-auth>div{width:100%;max-width:440px;margin-inline:auto;justify-content:safe center}
-.dk-auth [class*=mt-auto]{margin-top:24px;text-align:center}
-.dk-auth form input{height:52px;font-size:16px;border-radius:14px;padding-inline:16px}
-.dk-auth form input+div{height:52px;width:52px;border:0}
-.dk-auth form input+div button{height:44px;width:44px}
-.dk-auth form input[type=password]{padding-inline-end:52px}
-.dk-auth button[type=submit]{height:54px;font-size:17px;border-radius:14px}
-.dk-auth form label{font-size:15px}
-@media(max-width:1023px){.dk-auth>div>div{padding-inline:20px}}
+html body .dk-auth>div:first-child>div{width:100%;max-width:440px;margin-inline:auto;justify-content:safe center}
+html body .dk-auth [class*=mt-auto]{margin-top:24px;text-align:center}
+html body .dk-auth form input{height:52px;font-size:16px;border-radius:14px;padding-inline:16px}
+html body .dk-auth form input+div{height:52px;width:52px;border:0}
+html body .dk-auth form input+div button{height:44px;width:44px}
+html body .dk-auth form input[type=password]{padding-inline-end:52px}
+html body .dk-auth button[type=submit]{height:54px;font-size:17px;border-radius:14px}
+html body .dk-auth .grid-cols-2>button{width:100%;height:44px;border-radius:12px;font-size:15px}
+html body .dk-auth form label{font-size:15px}
+html body .dk-auth :is(h1,h2),html body .dk-auth :is(h1,h2)+p{text-align:center}
+@media(max-width:1023px){html body .dk-auth>div:first-child>div{padding-inline:20px}}
 @media(prefers-reduced-motion:reduce){.dk-lock *{animation:none!important}.dk-lock .dk-morph{display:none}}

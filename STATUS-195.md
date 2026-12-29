@@ -36,3 +36,6 @@
 | seller-lock | restored, tests running | d304b2d41 | yes |
 | official-checks | restored, tests running | e5a288a78 | yes |
 | 6.1 6.2 6.V | fail, stopped | e5a288a78 | yes |
+| 6.1 6.2 6.3 6.4 6.V | pass | a80e50549 | no |
+| seller-lock | pass | a80e50549 | no |
+| official-checks | pass | a80e50549 | no |

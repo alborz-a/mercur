@@ -1,3 +1,4 @@
+import { BrandMark } from "../../common/logo-box/brand-lockup";
 import {
   BuildingStorefront,
   CogSixTooth,
@@ -376,16 +377,7 @@ const Header = () => {
           )}
           data-testid="sidebar-header-dropdown-trigger"
         >
-          {fallback ? (
-            <Avatar
-              variant="squared"
-              size="xsmall"
-              fallback={fallback}
-              data-testid="sidebar-header-dropdown-avatar"
-            />
-          ) : (
-            <Skeleton className="h-6 w-6 rounded-md" />
-          )}
+          <BrandMark />
           <div
             className={clx("block overflow-hidden whitespace-nowrap text-start", SIDEBAR_RAIL_FADE)}
             data-testid="sidebar-header-dropdown-store-name"
@@ -397,7 +389,7 @@ const Header = () => {
                 leading="compact"
                 className="truncate"
               >
-                {store.name}
+                درخواست
               </Text>
             ) : (
               <Skeleton className="h-[9px] w-[120px]" />

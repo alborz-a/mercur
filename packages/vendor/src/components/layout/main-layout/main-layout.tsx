@@ -1,3 +1,4 @@
+import { BrandMark } from "../../common/logo-box/brand-lockup";
 import {
   Buildings,
   CogSixTooth,
@@ -356,11 +357,7 @@ export const Header = () => {
             "focus-visible:shadow-borders-focus",
           )}
         >
-          {fallback ? (
-            <Avatar variant="squared" size="xsmall" fallback={fallback} />
-          ) : (
-            <Skeleton className="h-6 w-6 rounded-md" />
-          )}
+          <BrandMark />
           <div className={clx("block overflow-hidden whitespace-nowrap text-start", SIDEBAR_RAIL_FADE)}>
             {name ? (
               <Text

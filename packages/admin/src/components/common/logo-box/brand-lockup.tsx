@@ -55,3 +55,13 @@ export function BrandLockup() {
     </div>
   );
 }
+
+export function BrandMark() {
+  return (
+    <div
+      className="h-6 w-6 [&>svg]:h-full [&>svg]:w-full"
+      data-testid="sidebar-brand-mark"
+      dangerouslySetInnerHTML={{ __html: MARK.replace(' class="dk-logo"', "") }}
+    />
+  );
+}
